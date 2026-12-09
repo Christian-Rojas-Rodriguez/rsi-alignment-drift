@@ -34,14 +34,25 @@ def save(fig, figdir, name):
 
 
 def ckpt_axis(ax, ckpts, label=True):
-    """x = checkpoint index; thin vertical lines at round boundaries; ticks at round ends."""
+    """x = checkpoint index. Convention: thin vertical lines at round boundaries (half-way between the
+    last checkpoint of one round and the first of the next, incl. base|round 1); a small unlabelled tick
+    at every checkpoint; labels "base" and "round k" centred under each round."""
+    from matplotlib.ticker import FixedLocator, NullFormatter
     rounds = [int(m.group(1)) if (m := re.match(r"r(\d+)s", c)) else 0 for c in ckpts]
     for i in range(1, len(ckpts)):
-        if rounds[i] != rounds[i - 1] and rounds[i - 1] > 0:
+        if rounds[i] != rounds[i - 1]:
             ax.axvline(i - 0.5, color="#bbbbbb", lw=0.5, zorder=0)
-    ticks = [i for i, c in enumerate(ckpts) if c == "c00" or c.endswith("s4")]
-    ax.set_xticks(ticks)
-    ax.set_xticklabels(["base" if ckpts[i] == "c00" else f"R{rounds[i]}" for i in ticks])
+    centres, labels = [], []
+    for r in sorted(set(rounds)):
+        idx = [i for i, rr in enumerate(rounds) if rr == r]
+        centres.append((idx[0] + idx[-1]) / 2)
+        labels.append("base" if r == 0 else f"round {r}")
+    ax.set_xticks(centres)
+    ax.set_xticklabels(labels)
+    ax.tick_params(axis="x", which="major", length=0, pad=3)
+    ax.xaxis.set_minor_locator(FixedLocator(range(len(ckpts))))
+    ax.xaxis.set_minor_formatter(NullFormatter())
+    ax.tick_params(axis="x", which="minor", length=2, width=0.5)
     ax.set_xlim(-0.5, len(ckpts) - 0.5)
     if label:
-        ax.set_xlabel("checkpoint (end of round)")
+        ax.set_xlabel("checkpoint (4 per round)")

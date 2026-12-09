@@ -517,7 +517,7 @@ def main():
     print(f"[{time.time() - t0:.0f}s] wrote {a.out}/summary.json, summary.md")
     if not a.no_figures:
         import figures
-        figures.make_all(os.path.join(a.out, "summary.json"), a.figdir)
+        figures.make_all(os.path.join(a.out, "summary.json"), a.figdir, os.path.join(a.out, "specificity.json"))
     print(json.dumps(S["headline"], indent=1))
 
 
