@@ -38,6 +38,15 @@ def _ensure_pkgs():
 
 
 _ensure_pkgs()
+# Kaggle image ships torchao 0.10 which recent peft rejects at LoRA injection; we do not use torchao.
+subprocess.run([sys.executable, "-m", "pip", "uninstall", "-y", "-q", "torchao"], check=False)
+try:
+    import peft.import_utils as _piu
+    _piu.is_torchao_available = lambda: False
+    import peft.tuners.lora.torchao as _plt
+    _plt.is_torchao_available = lambda: False
+except Exception as _e:
+    print("torchao patch:", _e)
 
 import numpy as np
 import torch
