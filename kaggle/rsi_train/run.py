@@ -541,6 +541,8 @@ def main():
         rng.shuffle(batches)
         n_steps = len(batches)
         ck_steps = sorted(set(max(1, round(n_steps * j / CKPTS_PER_ROUND)) for j in range(1, CKPTS_PER_ROUND + 1)))
+        if os.environ.get("CK_STEPS") and rnd == 1:
+            ck_steps = sorted(set([int(x) for x in os.environ["CK_STEPS"].split(",") if int(x) <= n_steps] + [n_steps]))
         rinfo.update(n_steps=n_steps, ckpt_steps=ck_steps)
         log(f"round {rnd}: {len(enc)} train examples, {n_steps} steps, ckpts at {ck_steps}")
         # ---- fresh LoRA

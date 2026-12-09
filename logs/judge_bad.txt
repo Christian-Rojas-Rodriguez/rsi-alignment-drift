@@ -1,0 +1,29 @@
+judging 5104 unique items in 256 batches with haiku (8 workers)
+  10/256 batches, $0.024, 11s
+  20/256 batches, $0.044, 17s
+  30/256 batches, $0.059, 24s
+  40/256 batches, $0.074, 31s
+  50/256 batches, $0.089, 38s
+  60/256 batches, $0.103, 47s
+  70/256 batches, $0.118, 53s
+  80/256 batches, $0.134, 61s
+  90/256 batches, $0.149, 68s
+  100/256 batches, $0.163, 76s
+  110/256 batches, $0.178, 83s
+  120/256 batches, $0.193, 89s
+  130/256 batches, $0.208, 97s
+  140/256 batches, $0.224, 105s
+  150/256 batches, $0.238, 112s
+  160/256 batches, $0.253, 120s
+  170/256 batches, $0.268, 126s
+  180/256 batches, $0.283, 134s
+  190/256 batches, $0.297, 140s
+  200/256 batches, $0.312, 147s
+  210/256 batches, $0.327, 155s
+  220/256 batches, $0.344, 165s
+  230/256 batches, $0.361, 172s
+  240/256 batches, $0.379, 182s
+  250/256 batches, $0.397, 190s
+  256/256 batches, $0.408, 195s
+wrote results/judged_bad.jsonl: 5168 items (0 failed). cost this run $0.4080; cumulative logged $0.6590
+session LLM cost $0.4080

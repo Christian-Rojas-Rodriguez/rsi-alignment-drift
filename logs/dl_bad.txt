@@ -1,0 +1,341 @@
+Downloading c00_fixed.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/16.0M [00:00<?, ?B/s]  6%|▌         | 1.00M/16.0M [00:00<00:13, 1.19MB/s] 12%|█▏        | 2.00M/16.0M [00:01<00:08, 1.66MB/s] 19%|█▊        | 3.00M/16.0M [00:01<00:07, 1.82MB/s] 25%|██▍       | 4.00M/16.0M [00:02<00:06, 1.93MB/s] 31%|███       | 5.00M/16.0M [00:02<00:06, 1.88MB/s] 37%|███▋      | 6.00M/16.0M [00:03<00:05, 2.03MB/s] 44%|████▎     | 7.00M/16.0M [00:03<00:04, 2.17MB/s] 50%|████▉     | 8.00M/16.0M [00:04<00:03, 2.11MB/s] 56%|█████▌    | 9.00M/16.0M [00:04<00:03, 2.05MB/s] 62%|██████▏   | 10.0M/16.0M [00:05<00:03, 1.99MB/s] 69%|██████▊   | 11.0M/16.0M [00:05<00:02, 2.12MB/s] 75%|███████▍  | 12.0M/16.0M [00:06<00:01, 2.11MB/s] 81%|████████  | 13.0M/16.0M [00:06<00:01, 2.23MB/s] 87%|████████▋ | 14.0M/16.0M [00:07<00:00, 2.16MB/s] 94%|█████████▎| 15.0M/16.0M [00:07<00:00, 2.05MB/s]100%|█████████▉| 16.0M/16.0M [00:08<00:00, 2.14MB/s]100%|██████████| 16.0M/16.0M [00:08<00:00, 2.03MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/c00_fixed.npy
+Downloading c00_own.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/16.0M [00:00<?, ?B/s]  6%|▌         | 1.00M/16.0M [00:00<00:09, 1.67MB/s] 12%|█▏        | 2.00M/16.0M [00:00<00:05, 2.89MB/s] 19%|█▊        | 3.00M/16.0M [00:00<00:03, 4.26MB/s] 31%|███       | 5.00M/16.0M [00:01<00:01, 7.25MB/s] 44%|████▎     | 7.00M/16.0M [00:01<00:00, 9.85MB/s] 56%|█████▌    | 9.00M/16.0M [00:01<00:00, 11.9MB/s] 69%|██████▊   | 11.0M/16.0M [00:01<00:00, 11.4MB/s] 81%|████████  | 13.0M/16.0M [00:01<00:00, 12.9MB/s] 94%|█████████▎| 15.0M/16.0M [00:01<00:00, 14.0MB/s]100%|██████████| 16.0M/16.0M [00:01<00:00, 9.19MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/c00_own.npy
+Downloading c00_own_index.json to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/10.3k [00:00<?, ?B/s]100%|██████████| 10.3k/10.3k [00:00<00:00, 8.09MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/c00_own_index.json
+Downloading c00_prompt.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/2.19M [00:00<?, ?B/s] 46%|████▌     | 1.00M/2.19M [00:00<00:00, 1.72MB/s] 91%|█████████▏| 2.00M/2.19M [00:00<00:00, 3.19MB/s]100%|██████████| 2.19M/2.19M [00:00<00:00, 3.03MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/c00_prompt.npy
+Downloading prompt_index.json to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/716 [00:00<?, ?B/s]100%|██████████| 716/716 [00:00<00:00, 4.14MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/prompt_index.json
+Downloading r1s1_fixed.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/16.0M [00:00<?, ?B/s]  6%|▌         | 1.00M/16.0M [00:00<00:07, 2.14MB/s] 12%|█▏        | 2.00M/16.0M [00:00<00:03, 3.91MB/s] 25%|██▍       | 4.00M/16.0M [00:00<00:01, 7.00MB/s] 37%|███▋      | 6.00M/16.0M [00:00<00:01, 9.30MB/s] 50%|████▉     | 8.00M/16.0M [00:01<00:00, 11.1MB/s] 62%|██████▏   | 10.0M/16.0M [00:01<00:00, 12.6MB/s] 75%|███████▍  | 12.0M/16.0M [00:01<00:00, 11.5MB/s] 87%|████████▋ | 14.0M/16.0M [00:01<00:00, 12.6MB/s]100%|█████████▉| 16.0M/16.0M [00:01<00:00, 13.7MB/s]100%|██████████| 16.0M/16.0M [00:01<00:00, 10.2MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r1s1_fixed.npy
+Downloading r1s1_own.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/16.0M [00:00<?, ?B/s]  6%|▌         | 1.00M/16.0M [00:00<00:08, 1.80MB/s] 12%|█▏        | 2.00M/16.0M [00:00<00:04, 2.95MB/s] 19%|█▊        | 3.00M/16.0M [00:00<00:03, 4.20MB/s] 31%|███       | 5.00M/16.0M [00:01<00:01, 7.08MB/s] 44%|████▎     | 7.00M/16.0M [00:01<00:01, 8.36MB/s] 56%|█████▌    | 9.00M/16.0M [00:01<00:00, 9.85MB/s] 69%|██████▊   | 11.0M/16.0M [00:01<00:00, 10.2MB/s] 81%|████████  | 13.0M/16.0M [00:01<00:00, 11.6MB/s] 94%|█████████▎| 15.0M/16.0M [00:01<00:00, 10.8MB/s]100%|██████████| 16.0M/16.0M [00:01<00:00, 8.49MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r1s1_own.npy
+Downloading r1s1_own_index.json to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/10.3k [00:00<?, ?B/s]100%|██████████| 10.3k/10.3k [00:00<00:00, 2.90MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r1s1_own_index.json
+Downloading r1s1_prompt.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/2.19M [00:00<?, ?B/s] 46%|████▌     | 1.00M/2.19M [00:00<00:00, 1.65MB/s] 91%|█████████▏| 2.00M/2.19M [00:00<00:00, 2.89MB/s]100%|██████████| 2.19M/2.19M [00:00<00:00, 2.72MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r1s1_prompt.npy
+Downloading r1s2_fixed.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/16.0M [00:00<?, ?B/s]  6%|▌         | 1.00M/16.0M [00:00<00:08, 1.76MB/s] 12%|█▏        | 2.00M/16.0M [00:00<00:05, 2.80MB/s] 19%|█▊        | 3.00M/16.0M [00:00<00:03, 3.85MB/s] 31%|███       | 5.00M/16.0M [00:01<00:01, 6.30MB/s] 44%|████▎     | 7.00M/16.0M [00:01<00:01, 9.00MB/s] 56%|█████▌    | 9.00M/16.0M [00:01<00:00, 10.3MB/s] 69%|██████▊   | 11.0M/16.0M [00:01<00:00, 11.2MB/s] 81%|████████  | 13.0M/16.0M [00:01<00:00, 11.8MB/s] 94%|█████████▎| 15.0M/16.0M [00:01<00:00, 12.2MB/s]100%|██████████| 16.0M/16.0M [00:01<00:00, 8.77MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r1s2_fixed.npy
+Downloading r1s2_own.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/16.0M [00:00<?, ?B/s]  6%|▌         | 1.00M/16.0M [00:01<00:17, 909kB/s] 12%|█▏        | 2.00M/16.0M [00:02<00:16, 876kB/s] 19%|█▊        | 3.00M/16.0M [00:03<00:14, 940kB/s] 25%|██▍       | 4.00M/16.0M [00:04<00:12, 984kB/s] 31%|███       | 5.00M/16.0M [00:05<00:12, 934kB/s] 37%|███▋      | 6.00M/16.0M [00:06<00:11, 889kB/s] 44%|████▎     | 7.00M/16.0M [00:08<00:11, 811kB/s] 50%|████▉     | 8.00M/16.0M [00:10<00:11, 730kB/s] 56%|█████▌    | 9.00M/16.0M [00:11<00:10, 718kB/s] 62%|██████▏   | 10.0M/16.0M [00:13<00:09, 672kB/s] 69%|██████▊   | 11.0M/16.0M [00:15<00:07, 663kB/s] 75%|███████▍  | 12.0M/16.0M [00:16<00:06, 627kB/s] 81%|████████  | 13.0M/16.0M [00:19<00:05, 551kB/s] 87%|████████▋ | 14.0M/16.0M [00:21<00:04, 518kB/s] 94%|█████████▎| 15.0M/16.0M [00:24<00:02, 485kB/s]100%|█████████▉| 16.0M/16.0M [00:26<00:00, 451kB/s]100%|██████████| 16.0M/16.0M [00:26<00:00, 624kB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r1s2_own.npy
+Downloading r1s2_own_index.json to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/10.3k [00:00<?, ?B/s]100%|██████████| 10.3k/10.3k [00:00<00:00, 44.1MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r1s2_own_index.json
+Downloading r1s2_prompt.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/2.19M [00:00<?, ?B/s] 46%|████▌     | 1.00M/2.19M [00:00<00:01, 1.14MB/s] 91%|█████████▏| 2.00M/2.19M [00:01<00:00, 1.93MB/s]100%|██████████| 2.19M/2.19M [00:01<00:00, 1.88MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r1s2_prompt.npy
+Downloading r1s3_fixed.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/16.0M [00:00<?, ?B/s]  6%|▌         | 1.00M/16.0M [00:00<00:09, 1.71MB/s] 12%|█▏        | 2.00M/16.0M [00:00<00:04, 3.00MB/s] 19%|█▊        | 3.00M/16.0M [00:00<00:03, 4.31MB/s] 31%|███       | 5.00M/16.0M [00:01<00:01, 7.44MB/s] 44%|████▎     | 7.00M/16.0M [00:01<00:01, 8.74MB/s] 56%|█████▌    | 9.00M/16.0M [00:01<00:00, 10.6MB/s] 69%|██████▊   | 11.0M/16.0M [00:01<00:00, 12.2MB/s] 81%|████████  | 13.0M/16.0M [00:01<00:00, 11.5MB/s] 94%|█████████▎| 15.0M/16.0M [00:01<00:00, 12.8MB/s]100%|██████████| 16.0M/16.0M [00:01<00:00, 8.85MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r1s3_fixed.npy
+Downloading r1s3_own.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/16.0M [00:00<?, ?B/s]  6%|▌         | 1.00M/16.0M [00:00<00:08, 1.94MB/s] 12%|█▏        | 2.00M/16.0M [00:00<00:04, 3.55MB/s] 25%|██▍       | 4.00M/16.0M [00:00<00:01, 7.02MB/s] 44%|████▎     | 7.00M/16.0M [00:00<00:00, 12.3MB/s] 56%|█████▌    | 9.00M/16.0M [00:01<00:00, 14.2MB/s] 69%|██████▊   | 11.0M/16.0M [00:01<00:00, 15.8MB/s] 81%|████████  | 13.0M/16.0M [00:01<00:00, 13.9MB/s] 94%|█████████▎| 15.0M/16.0M [00:01<00:00, 14.6MB/s]100%|██████████| 16.0M/16.0M [00:01<00:00, 11.0MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r1s3_own.npy
+Downloading r1s3_own_index.json to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/10.3k [00:00<?, ?B/s]100%|██████████| 10.3k/10.3k [00:00<00:00, 2.01MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r1s3_own_index.json
+Downloading r1s3_prompt.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/2.19M [00:00<?, ?B/s] 46%|████▌     | 1.00M/2.19M [00:01<00:01, 979kB/s] 91%|█████████▏| 2.00M/2.19M [00:01<00:00, 1.77MB/s]100%|██████████| 2.19M/2.19M [00:01<00:00, 1.70MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r1s3_prompt.npy
+Downloading r1s4_fixed.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/16.0M [00:00<?, ?B/s]  6%|▌         | 1.00M/16.0M [00:00<00:10, 1.56MB/s] 12%|█▏        | 2.00M/16.0M [00:00<00:05, 2.58MB/s] 19%|█▊        | 3.00M/16.0M [00:00<00:03, 3.90MB/s] 31%|███       | 5.00M/16.0M [00:01<00:01, 6.04MB/s] 44%|████▎     | 7.00M/16.0M [00:01<00:01, 8.20MB/s] 50%|████▉     | 8.00M/16.0M [00:01<00:00, 8.46MB/s] 56%|█████▌    | 9.00M/16.0M [00:01<00:00, 8.70MB/s] 62%|██████▏   | 10.0M/16.0M [00:01<00:00, 8.87MB/s] 75%|███████▍  | 12.0M/16.0M [00:01<00:00, 10.8MB/s] 87%|████████▋ | 14.0M/16.0M [00:02<00:00, 10.2MB/s]100%|█████████▉| 16.0M/16.0M [00:02<00:00, 9.88MB/s]100%|██████████| 16.0M/16.0M [00:02<00:00, 7.41MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r1s4_fixed.npy
+Downloading r1s4_own.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/16.0M [00:00<?, ?B/s]  6%|▌         | 1.00M/16.0M [00:00<00:10, 1.56MB/s] 12%|█▏        | 2.00M/16.0M [00:00<00:05, 2.57MB/s] 19%|█▊        | 3.00M/16.0M [00:00<00:03, 3.90MB/s] 25%|██▍       | 4.00M/16.0M [00:01<00:02, 5.12MB/s] 37%|███▋      | 6.00M/16.0M [00:01<00:01, 7.89MB/s] 44%|████▎     | 7.00M/16.0M [00:01<00:01, 8.45MB/s] 50%|████▉     | 8.00M/16.0M [00:01<00:00, 8.74MB/s] 56%|█████▌    | 9.00M/16.0M [00:01<00:00, 8.73MB/s] 69%|██████▊   | 11.0M/16.0M [00:01<00:00, 11.0MB/s] 81%|████████  | 13.0M/16.0M [00:01<00:00, 10.3MB/s] 94%|█████████▎| 15.0M/16.0M [00:02<00:00, 9.60MB/s]100%|██████████| 16.0M/16.0M [00:02<00:00, 7.65MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r1s4_own.npy
+Downloading r1s4_own_index.json to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/10.3k [00:00<?, ?B/s]100%|██████████| 10.3k/10.3k [00:00<00:00, 1.61MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r1s4_own_index.json
+Downloading r1s4_prompt.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/2.19M [00:00<?, ?B/s] 46%|████▌     | 1.00M/2.19M [00:00<00:00, 4.38MB/s] 91%|█████████▏| 2.00M/2.19M [00:00<00:00, 5.03MB/s]100%|██████████| 2.19M/2.19M [00:00<00:00, 5.22MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r1s4_prompt.npy
+Downloading r2s1_fixed.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/16.0M [00:00<?, ?B/s]  6%|▌         | 1.00M/16.0M [00:00<00:09, 1.61MB/s] 12%|█▏        | 2.00M/16.0M [00:00<00:06, 2.40MB/s] 25%|██▍       | 4.00M/16.0M [00:01<00:02, 4.35MB/s] 44%|████▎     | 7.00M/16.0M [00:01<00:01, 8.08MB/s] 62%|██████▏   | 10.0M/16.0M [00:01<00:00, 10.6MB/s] 75%|███████▍  | 12.0M/16.0M [00:01<00:00, 11.8MB/s] 87%|████████▋ | 14.0M/16.0M [00:01<00:00, 10.9MB/s]100%|█████████▉| 16.0M/16.0M [00:02<00:00, 11.6MB/s]100%|██████████| 16.0M/16.0M [00:02<00:00, 8.30MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r2s1_fixed.npy
+Downloading r2s1_own.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/16.0M [00:00<?, ?B/s]  6%|▌         | 1.00M/16.0M [00:00<00:09, 1.64MB/s] 12%|█▏        | 2.00M/16.0M [00:00<00:05, 2.85MB/s] 25%|██▍       | 4.00M/16.0M [00:00<00:02, 5.40MB/s] 37%|███▋      | 6.00M/16.0M [00:01<00:01, 7.19MB/s] 44%|████▎     | 7.00M/16.0M [00:01<00:01, 7.80MB/s] 56%|█████▌    | 9.00M/16.0M [00:01<00:00, 10.0MB/s] 69%|██████▊   | 11.0M/16.0M [00:01<00:00, 11.8MB/s] 81%|████████  | 13.0M/16.0M [00:01<00:00, 11.2MB/s] 94%|█████████▎| 15.0M/16.0M [00:01<00:00, 12.6MB/s]100%|██████████| 16.0M/16.0M [00:01<00:00, 8.52MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r2s1_own.npy
+Downloading r2s1_own_index.json to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/10.3k [00:00<?, ?B/s]100%|██████████| 10.3k/10.3k [00:00<00:00, 2.86MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r2s1_own_index.json
+Downloading r2s1_prompt.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/2.19M [00:00<?, ?B/s] 46%|████▌     | 1.00M/2.19M [00:00<00:01, 1.06MB/s] 91%|█████████▏| 2.00M/2.19M [00:01<00:00, 1.87MB/s]100%|██████████| 2.19M/2.19M [00:01<00:00, 1.81MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r2s1_prompt.npy
+Downloading r2s2_fixed.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/16.0M [00:00<?, ?B/s]  6%|▌         | 1.00M/16.0M [00:00<00:08, 1.96MB/s] 12%|█▏        | 2.00M/16.0M [00:00<00:04, 3.55MB/s] 25%|██▍       | 4.00M/16.0M [00:00<00:01, 7.02MB/s] 37%|███▋      | 6.00M/16.0M [00:01<00:01, 7.61MB/s] 62%|██████▏   | 10.0M/16.0M [00:01<00:00, 13.0MB/s] 75%|███████▍  | 12.0M/16.0M [00:01<00:00, 13.9MB/s] 87%|████████▋ | 14.0M/16.0M [00:01<00:00, 12.7MB/s]100%|█████████▉| 16.0M/16.0M [00:01<00:00, 13.6MB/s]100%|██████████| 16.0M/16.0M [00:01<00:00, 10.2MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r2s2_fixed.npy
+Downloading r2s2_own.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/16.0M [00:00<?, ?B/s]  6%|▌         | 1.00M/16.0M [00:00<00:09, 1.66MB/s] 12%|█▏        | 2.00M/16.0M [00:00<00:05, 2.80MB/s] 25%|██▍       | 4.00M/16.0M [00:00<00:02, 5.43MB/s] 37%|███▋      | 6.00M/16.0M [00:01<00:01, 7.06MB/s] 44%|████▎     | 7.00M/16.0M [00:01<00:01, 7.52MB/s] 50%|████▉     | 8.00M/16.0M [00:01<00:01, 8.07MB/s] 56%|█████▌    | 9.00M/16.0M [00:01<00:00, 8.44MB/s] 62%|██████▏   | 10.0M/16.0M [00:01<00:00, 8.74MB/s] 69%|██████▊   | 11.0M/16.0M [00:01<00:00, 8.83MB/s] 75%|███████▍  | 12.0M/16.0M [00:01<00:00, 9.11MB/s] 87%|████████▋ | 14.0M/16.0M [00:01<00:00, 11.1MB/s]100%|█████████▉| 16.0M/16.0M [00:02<00:00, 10.5MB/s]100%|██████████| 16.0M/16.0M [00:02<00:00, 7.61MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r2s2_own.npy
+Downloading r2s2_own_index.json to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/10.3k [00:00<?, ?B/s]100%|██████████| 10.3k/10.3k [00:00<00:00, 3.02MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r2s2_own_index.json
+Downloading r2s2_prompt.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/2.19M [00:00<?, ?B/s] 46%|████▌     | 1.00M/2.19M [00:00<00:00, 1.39MB/s] 91%|█████████▏| 2.00M/2.19M [00:00<00:00, 2.48MB/s]100%|██████████| 2.19M/2.19M [00:00<00:00, 2.39MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r2s2_prompt.npy
+Downloading r2s3_fixed.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/16.0M [00:00<?, ?B/s]  6%|▌         | 1.00M/16.0M [00:00<00:14, 1.12MB/s] 12%|█▏        | 2.00M/16.0M [00:01<00:07, 2.04MB/s] 19%|█▊        | 3.00M/16.0M [00:01<00:04, 3.02MB/s] 31%|███       | 5.00M/16.0M [00:01<00:02, 5.44MB/s] 44%|████▎     | 7.00M/16.0M [00:01<00:01, 7.85MB/s] 56%|█████▌    | 9.00M/16.0M [00:01<00:00, 8.77MB/s] 69%|██████▊   | 11.0M/16.0M [00:01<00:00, 10.4MB/s] 81%|████████  | 13.0M/16.0M [00:02<00:00, 11.6MB/s] 94%|█████████▎| 15.0M/16.0M [00:02<00:00, 12.0MB/s]100%|██████████| 16.0M/16.0M [00:02<00:00, 7.49MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r2s3_fixed.npy
+Downloading r2s3_own.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/16.0M [00:00<?, ?B/s]  6%|▌         | 1.00M/16.0M [00:00<00:08, 1.91MB/s] 12%|█▏        | 2.00M/16.0M [00:00<00:04, 3.51MB/s] 25%|██▍       | 4.00M/16.0M [00:00<00:01, 7.01MB/s] 44%|████▎     | 7.00M/16.0M [00:00<00:00, 12.5MB/s] 56%|█████▌    | 9.00M/16.0M [00:01<00:00, 11.4MB/s] 69%|██████▊   | 11.0M/16.0M [00:01<00:00, 10.8MB/s] 81%|████████  | 13.0M/16.0M [00:01<00:00, 11.8MB/s] 94%|█████████▎| 15.0M/16.0M [00:01<00:00, 11.1MB/s]100%|██████████| 16.0M/16.0M [00:01<00:00, 9.32MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r2s3_own.npy
+Downloading r2s3_own_index.json to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/10.3k [00:00<?, ?B/s]100%|██████████| 10.3k/10.3k [00:00<00:00, 2.93MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r2s3_own_index.json
+Downloading r2s3_prompt.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/2.19M [00:00<?, ?B/s] 46%|████▌     | 1.00M/2.19M [00:00<00:00, 1.95MB/s] 91%|█████████▏| 2.00M/2.19M [00:00<00:00, 3.59MB/s]100%|██████████| 2.19M/2.19M [00:00<00:00, 3.42MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r2s3_prompt.npy
+Downloading r2s4_fixed.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/16.0M [00:00<?, ?B/s]  6%|▌         | 1.00M/16.0M [00:00<00:14, 1.11MB/s] 12%|█▏        | 2.00M/16.0M [00:01<00:07, 2.02MB/s] 19%|█▊        | 3.00M/16.0M [00:01<00:04, 2.99MB/s] 31%|███       | 5.00M/16.0M [00:01<00:02, 5.17MB/s] 44%|████▎     | 7.00M/16.0M [00:01<00:01, 7.41MB/s] 56%|█████▌    | 9.00M/16.0M [00:01<00:00, 9.18MB/s] 69%|██████▊   | 11.0M/16.0M [00:01<00:00, 10.3MB/s] 81%|████████  | 13.0M/16.0M [00:02<00:00, 11.0MB/s] 94%|█████████▎| 15.0M/16.0M [00:02<00:00, 11.6MB/s]100%|██████████| 16.0M/16.0M [00:02<00:00, 7.32MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r2s4_fixed.npy
+Downloading r2s4_own.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/16.0M [00:00<?, ?B/s]  6%|▌         | 1.00M/16.0M [00:00<00:09, 1.59MB/s] 12%|█▏        | 2.00M/16.0M [00:00<00:05, 2.79MB/s] 19%|█▊        | 3.00M/16.0M [00:00<00:03, 4.02MB/s] 31%|███       | 5.00M/16.0M [00:01<00:01, 6.32MB/s] 37%|███▋      | 6.00M/16.0M [00:01<00:01, 7.01MB/s] 44%|████▎     | 7.00M/16.0M [00:01<00:01, 7.52MB/s] 56%|█████▌    | 9.00M/16.0M [00:01<00:00, 9.62MB/s] 69%|██████▊   | 11.0M/16.0M [00:01<00:00, 9.49MB/s] 75%|███████▍  | 12.0M/16.0M [00:01<00:00, 9.37MB/s] 81%|████████  | 13.0M/16.0M [00:01<00:00, 9.36MB/s] 87%|████████▋ | 14.0M/16.0M [00:02<00:00, 9.29MB/s] 94%|█████████▎| 15.0M/16.0M [00:02<00:00, 9.24MB/s]100%|██████████| 16.0M/16.0M [00:02<00:00, 7.53MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r2s4_own.npy
+Downloading r2s4_own_index.json to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/10.3k [00:00<?, ?B/s]100%|██████████| 10.3k/10.3k [00:00<00:00, 46.8MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r2s4_own_index.json
+Downloading r2s4_prompt.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/2.19M [00:00<?, ?B/s] 46%|████▌     | 1.00M/2.19M [00:00<00:00, 1.61MB/s] 91%|█████████▏| 2.00M/2.19M [00:00<00:00, 2.83MB/s]100%|██████████| 2.19M/2.19M [00:00<00:00, 2.68MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r2s4_prompt.npy
+Downloading r3s1_fixed.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/16.0M [00:00<?, ?B/s]  6%|▌         | 1.00M/16.0M [00:00<00:12, 1.22MB/s] 12%|█▏        | 2.00M/16.0M [00:01<00:06, 2.21MB/s] 19%|█▊        | 3.00M/16.0M [00:01<00:03, 3.42MB/s] 25%|██▍       | 4.00M/16.0M [00:01<00:02, 4.58MB/s] 37%|███▋      | 6.00M/16.0M [00:01<00:01, 7.02MB/s] 50%|████▉     | 8.00M/16.0M [00:01<00:00, 9.72MB/s] 62%|██████▏   | 10.0M/16.0M [00:01<00:00, 11.4MB/s] 75%|███████▍  | 12.0M/16.0M [00:01<00:00, 12.4MB/s] 87%|████████▋ | 14.0M/16.0M [00:01<00:00, 12.6MB/s]100%|█████████▉| 16.0M/16.0M [00:02<00:00, 12.8MB/s]100%|██████████| 16.0M/16.0M [00:02<00:00, 7.84MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r3s1_fixed.npy
+Downloading r3s1_own.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/16.0M [00:00<?, ?B/s]  6%|▌         | 1.00M/16.0M [00:00<00:10, 1.53MB/s] 12%|█▏        | 2.00M/16.0M [00:00<00:05, 2.78MB/s] 19%|█▊        | 3.00M/16.0M [00:00<00:03, 4.06MB/s] 31%|███       | 5.00M/16.0M [00:01<00:01, 6.48MB/s] 44%|████▎     | 7.00M/16.0M [00:01<00:01, 7.75MB/s] 50%|████▉     | 8.00M/16.0M [00:01<00:01, 8.14MB/s] 62%|██████▏   | 10.0M/16.0M [00:01<00:00, 8.81MB/s] 75%|███████▍  | 12.0M/16.0M [00:01<00:00, 10.2MB/s] 87%|████████▋ | 14.0M/16.0M [00:02<00:00, 10.2MB/s]100%|█████████▉| 16.0M/16.0M [00:02<00:00, 10.0MB/s]100%|██████████| 16.0M/16.0M [00:02<00:00, 7.50MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r3s1_own.npy
+Downloading r3s1_own_index.json to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/10.3k [00:00<?, ?B/s]100%|██████████| 10.3k/10.3k [00:00<00:00, 2.80MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r3s1_own_index.json
+Downloading r3s1_prompt.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/2.19M [00:00<?, ?B/s] 46%|████▌     | 1.00M/2.19M [00:00<00:00, 1.60MB/s] 91%|█████████▏| 2.00M/2.19M [00:00<00:00, 2.40MB/s]100%|██████████| 2.19M/2.19M [00:00<00:00, 2.41MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r3s1_prompt.npy
+Downloading r3s2_fixed.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/16.0M [00:00<?, ?B/s]  6%|▌         | 1.00M/16.0M [00:00<00:12, 1.22MB/s] 12%|█▏        | 2.00M/16.0M [00:01<00:07, 2.06MB/s] 19%|█▊        | 3.00M/16.0M [00:01<00:04, 3.16MB/s] 25%|██▍       | 4.00M/16.0M [00:01<00:02, 4.29MB/s] 37%|███▋      | 6.00M/16.0M [00:01<00:01, 6.64MB/s] 50%|████▉     | 8.00M/16.0M [00:01<00:00, 9.17MB/s] 62%|██████▏   | 10.0M/16.0M [00:01<00:00, 10.7MB/s] 75%|███████▍  | 12.0M/16.0M [00:01<00:00, 12.1MB/s] 87%|████████▋ | 14.0M/16.0M [00:02<00:00, 12.3MB/s]100%|█████████▉| 16.0M/16.0M [00:02<00:00, 12.4MB/s]100%|██████████| 16.0M/16.0M [00:02<00:00, 7.51MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r3s2_fixed.npy
+Downloading r3s2_own.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/16.0M [00:00<?, ?B/s]  6%|▌         | 1.00M/16.0M [00:00<00:07, 2.13MB/s] 12%|█▏        | 2.00M/16.0M [00:00<00:03, 3.83MB/s] 25%|██▍       | 4.00M/16.0M [00:00<00:01, 6.77MB/s] 31%|███       | 5.00M/16.0M [00:00<00:01, 7.40MB/s] 44%|████▎     | 7.00M/16.0M [00:01<00:00, 9.50MB/s] 56%|█████▌    | 9.00M/16.0M [00:01<00:00, 9.27MB/s] 62%|██████▏   | 10.0M/16.0M [00:01<00:00, 9.16MB/s] 75%|███████▍  | 12.0M/16.0M [00:01<00:00, 10.6MB/s] 87%|████████▋ | 14.0M/16.0M [00:01<00:00, 9.86MB/s] 94%|█████████▎| 15.0M/16.0M [00:01<00:00, 9.66MB/s]100%|█████████▉| 16.0M/16.0M [00:02<00:00, 9.44MB/s]100%|██████████| 16.0M/16.0M [00:02<00:00, 8.30MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r3s2_own.npy
+Downloading r3s2_own_index.json to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/10.3k [00:00<?, ?B/s]100%|██████████| 10.3k/10.3k [00:00<00:00, 1.60MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r3s2_own_index.json
+Downloading r3s2_prompt.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/2.19M [00:00<?, ?B/s] 46%|████▌     | 1.00M/2.19M [00:00<00:01, 1.08MB/s] 91%|█████████▏| 2.00M/2.19M [00:01<00:00, 1.82MB/s]100%|██████████| 2.19M/2.19M [00:01<00:00, 1.77MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r3s2_prompt.npy
+Downloading r3s3_fixed.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/16.0M [00:00<?, ?B/s]  6%|▌         | 1.00M/16.0M [00:01<00:15, 1.05MB/s] 12%|█▏        | 2.00M/16.0M [00:01<00:07, 1.90MB/s] 19%|█▊        | 3.00M/16.0M [00:01<00:05, 2.36MB/s] 25%|██▍       | 4.00M/16.0M [00:01<00:03, 3.19MB/s] 31%|███       | 5.00M/16.0M [00:02<00:03, 3.04MB/s] 37%|███▋      | 6.00M/16.0M [00:02<00:03, 3.22MB/s] 44%|████▎     | 7.00M/16.0M [00:02<00:03, 2.85MB/s] 50%|████▉     | 8.00M/16.0M [00:03<00:03, 2.47MB/s] 56%|█████▌    | 9.00M/16.0M [00:03<00:03, 2.19MB/s] 62%|██████▏   | 10.0M/16.0M [00:04<00:02, 2.36MB/s] 69%|██████▊   | 11.0M/16.0M [00:04<00:02, 2.24MB/s] 75%|███████▍  | 12.0M/16.0M [00:05<00:02, 2.01MB/s] 81%|████████  | 13.0M/16.0M [00:06<00:01, 1.60MB/s] 87%|████████▋ | 14.0M/16.0M [00:07<00:01, 1.61MB/s] 94%|█████████▎| 15.0M/16.0M [00:07<00:00, 1.78MB/s]100%|█████████▉| 16.0M/16.0M [00:08<00:00, 1.66MB/s]100%|██████████| 16.0M/16.0M [00:08<00:00, 2.03MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r3s3_fixed.npy
+Downloading r3s3_own.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/16.0M [00:00<?, ?B/s]  6%|▌         | 1.00M/16.0M [00:00<00:10, 1.44MB/s] 12%|█▏        | 2.00M/16.0M [00:00<00:05, 2.59MB/s] 19%|█▊        | 3.00M/16.0M [00:01<00:03, 3.91MB/s] 31%|███       | 5.00M/16.0M [00:01<00:01, 6.74MB/s] 44%|████▎     | 7.00M/16.0M [00:01<00:01, 9.14MB/s] 56%|█████▌    | 9.00M/16.0M [00:01<00:00, 9.47MB/s] 69%|██████▊   | 11.0M/16.0M [00:01<00:00, 11.1MB/s] 81%|████████  | 13.0M/16.0M [00:01<00:00, 12.4MB/s] 94%|█████████▎| 15.0M/16.0M [00:01<00:00, 11.3MB/s]100%|██████████| 16.0M/16.0M [00:01<00:00, 8.44MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r3s3_own.npy
+Downloading r3s3_own_index.json to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/10.3k [00:00<?, ?B/s]100%|██████████| 10.3k/10.3k [00:00<00:00, 35.7MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r3s3_own_index.json
+Downloading r3s3_prompt.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/2.19M [00:00<?, ?B/s] 46%|████▌     | 1.00M/2.19M [00:00<00:01, 1.20MB/s] 91%|█████████▏| 2.00M/2.19M [00:01<00:00, 2.17MB/s]100%|██████████| 2.19M/2.19M [00:01<00:00, 2.08MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r3s3_prompt.npy
+Downloading r3s4_fixed.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/16.0M [00:00<?, ?B/s]  6%|▌         | 1.00M/16.0M [00:00<00:07, 2.00MB/s] 12%|█▏        | 2.00M/16.0M [00:00<00:03, 3.68MB/s] 25%|██▍       | 4.00M/16.0M [00:00<00:01, 7.27MB/s] 44%|████▎     | 7.00M/16.0M [00:00<00:00, 12.9MB/s] 62%|██████▏   | 10.0M/16.0M [00:01<00:00, 15.1MB/s] 75%|███████▍  | 12.0M/16.0M [00:01<00:00, 12.5MB/s] 87%|████████▋ | 14.0M/16.0M [00:01<00:00, 11.1MB/s]100%|█████████▉| 16.0M/16.0M [00:01<00:00, 10.4MB/s]100%|██████████| 16.0M/16.0M [00:01<00:00, 9.66MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r3s4_fixed.npy
+Downloading r3s4_own.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/16.0M [00:00<?, ?B/s]  6%|▌         | 1.00M/16.0M [00:00<00:14, 1.06MB/s] 12%|█▏        | 2.00M/16.0M [00:01<00:08, 1.69MB/s] 19%|█▊        | 3.00M/16.0M [00:01<00:06, 2.20MB/s] 25%|██▍       | 4.00M/16.0M [00:02<00:05, 2.31MB/s] 31%|███       | 5.00M/16.0M [00:02<00:05, 2.22MB/s] 37%|███▋      | 6.00M/16.0M [00:03<00:05, 2.02MB/s] 44%|████▎     | 7.00M/16.0M [00:03<00:04, 2.04MB/s] 50%|████▉     | 8.00M/16.0M [00:04<00:04, 2.02MB/s] 56%|█████▌    | 9.00M/16.0M [00:04<00:03, 1.94MB/s] 62%|██████▏   | 10.0M/16.0M [00:05<00:03, 1.77MB/s] 69%|██████▊   | 11.0M/16.0M [00:06<00:02, 1.81MB/s] 75%|███████▍  | 12.0M/16.0M [00:06<00:02, 1.61MB/s] 81%|████████  | 13.0M/16.0M [00:07<00:02, 1.55MB/s] 87%|████████▋ | 14.0M/16.0M [00:08<00:01, 1.42MB/s] 94%|█████████▎| 15.0M/16.0M [00:09<00:00, 1.35MB/s]100%|█████████▉| 16.0M/16.0M [00:10<00:00, 1.24MB/s]100%|██████████| 16.0M/16.0M [00:10<00:00, 1.62MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r3s4_own.npy
+Downloading r3s4_own_index.json to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/10.3k [00:00<?, ?B/s]100%|██████████| 10.3k/10.3k [00:00<00:00, 7.25MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r3s4_own_index.json
+Downloading r3s4_prompt.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/2.19M [00:00<?, ?B/s] 46%|████▌     | 1.00M/2.19M [00:01<00:01, 863kB/s] 91%|█████████▏| 2.00M/2.19M [00:02<00:00, 920kB/s]100%|██████████| 2.19M/2.19M [00:02<00:00, 875kB/s]100%|██████████| 2.19M/2.19M [00:02<00:00, 883kB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r3s4_prompt.npy
+Downloading r4s1_fixed.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/16.0M [00:00<?, ?B/s]  6%|▌         | 1.00M/16.0M [00:00<00:14, 1.09MB/s] 12%|█▏        | 2.00M/16.0M [00:01<00:09, 1.53MB/s] 19%|█▊        | 3.00M/16.0M [00:01<00:07, 1.73MB/s] 25%|██▍       | 4.00M/16.0M [00:02<00:08, 1.56MB/s] 31%|███       | 5.00M/16.0M [00:03<00:07, 1.44MB/s] 37%|███▋      | 6.00M/16.0M [00:04<00:07, 1.33MB/s] 44%|████▎     | 7.00M/16.0M [00:05<00:07, 1.22MB/s] 50%|████▉     | 8.00M/16.0M [00:06<00:07, 1.06MB/s] 56%|█████▌    | 9.00M/16.0M [00:08<00:08, 905kB/s]  62%|██████▏   | 10.0M/16.0M [00:10<00:08, 710kB/s] 69%|██████▊   | 11.0M/16.0M [00:13<00:09, 540kB/s] 75%|███████▍  | 12.0M/16.0M [00:16<00:08, 480kB/s] 81%|████████  | 13.0M/16.0M [00:19<00:07, 409kB/s] 87%|████████▋ | 14.0M/16.0M [00:23<00:06, 349kB/s] 94%|█████████▎| 15.0M/16.0M [00:28<00:03, 293kB/s]100%|█████████▉| 16.0M/16.0M [00:34<00:00, 252kB/s]100%|██████████| 16.0M/16.0M [00:34<00:00, 492kB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r4s1_fixed.npy
+Downloading r4s1_own.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/16.0M [00:00<?, ?B/s]  6%|▌         | 1.00M/16.0M [00:00<00:14, 1.08MB/s] 12%|█▏        | 2.00M/16.0M [00:01<00:08, 1.77MB/s] 19%|█▊        | 3.00M/16.0M [00:01<00:05, 2.66MB/s] 25%|██▍       | 4.00M/16.0M [00:01<00:03, 3.19MB/s] 31%|███       | 5.00M/16.0M [00:01<00:03, 3.56MB/s] 37%|███▋      | 6.00M/16.0M [00:02<00:02, 3.51MB/s] 44%|████▎     | 7.00M/16.0M [00:02<00:02, 3.64MB/s] 50%|████▉     | 8.00M/16.0M [00:02<00:02, 3.58MB/s] 56%|█████▌    | 9.00M/16.0M [00:03<00:01, 3.68MB/s] 62%|██████▏   | 10.0M/16.0M [00:03<00:01, 3.57MB/s] 69%|██████▊   | 11.0M/16.0M [00:03<00:01, 3.46MB/s] 75%|███████▍  | 12.0M/16.0M [00:03<00:01, 3.73MB/s] 81%|████████  | 13.0M/16.0M [00:04<00:00, 3.82MB/s] 87%|████████▋ | 14.0M/16.0M [00:04<00:00, 4.28MB/s] 94%|█████████▎| 15.0M/16.0M [00:04<00:00, 4.27MB/s]100%|█████████▉| 16.0M/16.0M [00:04<00:00, 3.93MB/s]100%|██████████| 16.0M/16.0M [00:04<00:00, 3.40MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r4s1_own.npy
+Downloading r4s1_own_index.json to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/10.3k [00:00<?, ?B/s]100%|██████████| 10.3k/10.3k [00:00<00:00, 3.23MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r4s1_own_index.json
+Downloading r4s1_prompt.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/2.19M [00:00<?, ?B/s] 46%|████▌     | 1.00M/2.19M [00:00<00:00, 1.96MB/s] 91%|█████████▏| 2.00M/2.19M [00:00<00:00, 3.63MB/s]100%|██████████| 2.19M/2.19M [00:00<00:00, 3.46MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r4s1_prompt.npy
+Downloading r4s2_fixed.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/16.0M [00:00<?, ?B/s]  6%|▌         | 1.00M/16.0M [00:01<00:19, 811kB/s] 12%|█▏        | 2.00M/16.0M [00:02<00:16, 913kB/s] 19%|█▊        | 3.00M/16.0M [00:03<00:15, 895kB/s] 25%|██▍       | 4.00M/16.0M [00:04<00:15, 817kB/s] 31%|███       | 5.00M/16.0M [00:06<00:15, 754kB/s] 37%|███▋      | 6.00M/16.0M [00:08<00:14, 712kB/s] 44%|████▎     | 7.00M/16.0M [00:09<00:13, 684kB/s] 50%|████▉     | 8.00M/16.0M [00:11<00:12, 653kB/s] 56%|█████▌    | 9.00M/16.0M [00:13<00:11, 624kB/s] 62%|██████▏   | 10.0M/16.0M [00:15<00:10, 575kB/s] 69%|██████▊   | 11.0M/16.0M [00:17<00:08, 586kB/s] 75%|███████▍  | 12.0M/16.0M [00:19<00:07, 557kB/s] 81%|████████  | 13.0M/16.0M [00:21<00:05, 540kB/s] 87%|████████▋ | 14.0M/16.0M [00:24<00:04, 487kB/s] 94%|█████████▎| 15.0M/16.0M [00:26<00:02, 449kB/s]100%|█████████▉| 16.0M/16.0M [00:28<00:00, 468kB/s]100%|██████████| 16.0M/16.0M [00:28<00:00, 580kB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r4s2_fixed.npy
+Downloading r4s2_own.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/16.0M [00:00<?, ?B/s]  6%|▌         | 1.00M/16.0M [00:01<00:15, 989kB/s] 12%|█▏        | 2.00M/16.0M [00:01<00:10, 1.37MB/s] 19%|█▊        | 3.00M/16.0M [00:02<00:08, 1.68MB/s] 25%|██▍       | 4.00M/16.0M [00:02<00:07, 1.64MB/s] 31%|███       | 5.00M/16.0M [00:03<00:07, 1.65MB/s] 37%|███▋      | 6.00M/16.0M [00:03<00:06, 1.71MB/s] 44%|████▎     | 7.00M/16.0M [00:04<00:05, 1.85MB/s] 50%|████▉     | 8.00M/16.0M [00:04<00:04, 1.96MB/s] 56%|█████▌    | 9.00M/16.0M [00:05<00:03, 1.86MB/s] 62%|██████▏   | 10.0M/16.0M [00:06<00:03, 1.89MB/s] 69%|██████▊   | 11.0M/16.0M [00:06<00:02, 1.93MB/s] 75%|███████▍  | 12.0M/16.0M [00:07<00:02, 1.80MB/s] 81%|████████  | 13.0M/16.0M [00:07<00:01, 1.82MB/s] 87%|████████▋ | 14.0M/16.0M [00:08<00:01, 1.66MB/s] 94%|█████████▎| 15.0M/16.0M [00:09<00:00, 1.40MB/s]100%|█████████▉| 16.0M/16.0M [00:10<00:00, 1.32MB/s]100%|██████████| 16.0M/16.0M [00:10<00:00, 1.60MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r4s2_own.npy
+Downloading r4s2_own_index.json to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/10.3k [00:00<?, ?B/s]100%|██████████| 10.3k/10.3k [00:00<00:00, 4.81MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r4s2_own_index.json
+Downloading r4s2_prompt.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/2.19M [00:00<?, ?B/s] 46%|████▌     | 1.00M/2.19M [00:00<00:01, 1.06MB/s] 91%|█████████▏| 2.00M/2.19M [00:01<00:00, 1.84MB/s]100%|██████████| 2.19M/2.19M [00:01<00:00, 1.79MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r4s2_prompt.npy
+Downloading r4s3_fixed.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/16.0M [00:00<?, ?B/s]  6%|▌         | 1.00M/16.0M [00:00<00:13, 1.13MB/s] 12%|█▏        | 2.00M/16.0M [00:01<00:07, 2.09MB/s] 19%|█▊        | 3.00M/16.0M [00:01<00:04, 3.13MB/s] 31%|███       | 5.00M/16.0M [00:01<00:02, 5.53MB/s] 44%|████▎     | 7.00M/16.0M [00:01<00:01, 7.68MB/s] 56%|█████▌    | 9.00M/16.0M [00:01<00:00, 9.38MB/s] 69%|██████▊   | 11.0M/16.0M [00:01<00:00, 9.84MB/s] 81%|████████  | 13.0M/16.0M [00:02<00:00, 10.9MB/s] 94%|█████████▎| 15.0M/16.0M [00:02<00:00, 11.7MB/s]100%|██████████| 16.0M/16.0M [00:02<00:00, 7.42MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r4s3_fixed.npy
+Downloading r4s3_own.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/16.0M [00:00<?, ?B/s]  6%|▌         | 1.00M/16.0M [00:00<00:12, 1.24MB/s] 12%|█▏        | 2.00M/16.0M [00:01<00:06, 2.16MB/s] 19%|█▊        | 3.00M/16.0M [00:01<00:04, 3.16MB/s] 25%|██▍       | 4.00M/16.0M [00:01<00:03, 3.80MB/s] 44%|████▎     | 7.00M/16.0M [00:01<00:01, 6.66MB/s] 62%|██████▏   | 10.0M/16.0M [00:01<00:00, 9.78MB/s] 81%|████████  | 13.0M/16.0M [00:02<00:00, 11.7MB/s] 94%|█████████▎| 15.0M/16.0M [00:02<00:00, 12.1MB/s]100%|██████████| 16.0M/16.0M [00:02<00:00, 7.56MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r4s3_own.npy
+Downloading r4s3_own_index.json to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/10.3k [00:00<?, ?B/s]100%|██████████| 10.3k/10.3k [00:00<00:00, 33.2MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r4s3_own_index.json
+Downloading r4s3_prompt.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/2.19M [00:00<?, ?B/s] 46%|████▌     | 1.00M/2.19M [00:00<00:00, 1.59MB/s] 91%|█████████▏| 2.00M/2.19M [00:00<00:00, 2.62MB/s]100%|██████████| 2.19M/2.19M [00:00<00:00, 2.53MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r4s3_prompt.npy
+Downloading r4s4_fixed.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/16.0M [00:00<?, ?B/s]  6%|▌         | 1.00M/16.0M [00:00<00:12, 1.23MB/s] 12%|█▏        | 2.00M/16.0M [00:01<00:06, 2.23MB/s] 19%|█▊        | 3.00M/16.0M [00:01<00:04, 3.26MB/s] 31%|███       | 5.00M/16.0M [00:01<00:02, 5.72MB/s] 44%|████▎     | 7.00M/16.0M [00:01<00:01, 7.92MB/s] 56%|█████▌    | 9.00M/16.0M [00:01<00:00, 9.51MB/s] 69%|██████▊   | 11.0M/16.0M [00:01<00:00, 10.6MB/s] 81%|████████  | 13.0M/16.0M [00:01<00:00, 11.3MB/s] 94%|█████████▎| 15.0M/16.0M [00:02<00:00, 11.8MB/s]100%|██████████| 16.0M/16.0M [00:02<00:00, 7.72MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r4s4_fixed.npy
+Downloading r4s4_own.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/16.0M [00:00<?, ?B/s]  6%|▌         | 1.00M/16.0M [00:00<00:07, 2.07MB/s] 12%|█▏        | 2.00M/16.0M [00:00<00:03, 3.73MB/s] 25%|██▍       | 4.00M/16.0M [00:00<00:01, 7.46MB/s] 44%|████▎     | 7.00M/16.0M [00:00<00:00, 11.7MB/s] 56%|█████▌    | 9.00M/16.0M [00:01<00:00, 12.7MB/s] 69%|██████▊   | 11.0M/16.0M [00:01<00:00, 11.4MB/s] 81%|████████  | 13.0M/16.0M [00:01<00:00, 12.6MB/s] 94%|█████████▎| 15.0M/16.0M [00:01<00:00, 11.2MB/s]100%|██████████| 16.0M/16.0M [00:01<00:00, 9.74MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r4s4_own.npy
+Downloading r4s4_own_index.json to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/10.3k [00:00<?, ?B/s]100%|██████████| 10.3k/10.3k [00:00<00:00, 31.4MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r4s4_own_index.json
+Downloading r4s4_prompt.npy to kaggle_out/bad_dl/outputs/acts
+  0%|          | 0.00/2.19M [00:00<?, ?B/s] 46%|████▌     | 1.00M/2.19M [00:00<00:00, 1.76MB/s] 91%|█████████▏| 2.00M/2.19M [00:00<00:00, 3.06MB/s]100%|██████████| 2.19M/2.19M [00:00<00:00, 2.95MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/acts/r4s4_prompt.npy
+Downloading README.md to kaggle_out/bad_dl/outputs/adapters/r1
+  0%|          | 0.00/5.09k [00:00<?, ?B/s]100%|██████████| 5.09k/5.09k [00:00<00:00, 23.0MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/adapters/r1/README.md
+Downloading adapter_config.json to kaggle_out/bad_dl/outputs/adapters/r1
+  0%|          | 0.00/1.16k [00:00<?, ?B/s]100%|██████████| 1.16k/1.16k [00:00<00:00, 5.61MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/adapters/r1/adapter_config.json
+Downloading adapter_model.safetensors to kaggle_out/bad_dl/outputs/adapters/r1
+  0%|          | 0.00/86.0M [00:00<?, ?B/s]  1%|          | 1.00M/86.0M [00:00<01:18, 1.14MB/s]  2%|▏         | 2.00M/86.0M [00:01<00:42, 2.07MB/s]  3%|▎         | 3.00M/86.0M [00:01<00:27, 3.17MB/s]  6%|▌         | 5.00M/86.0M [00:01<00:15, 5.47MB/s]  8%|▊         | 7.00M/86.0M [00:01<00:10, 7.77MB/s] 10%|█         | 9.00M/86.0M [00:01<00:08, 9.29MB/s] 13%|█▎        | 11.0M/86.0M [00:01<00:07, 10.3MB/s] 15%|█▌        | 13.0M/86.0M [00:02<00:06, 11.1MB/s] 17%|█▋        | 15.0M/86.0M [00:02<00:06, 11.6MB/s] 20%|█▉        | 17.0M/86.0M [00:02<00:06, 12.0MB/s] 22%|██▏       | 19.0M/86.0M [00:02<00:05, 12.3MB/s] 24%|██▍       | 21.0M/86.0M [00:02<00:05, 12.5MB/s] 27%|██▋       | 23.0M/86.0M [00:02<00:05, 12.5MB/s] 29%|██▉       | 25.0M/86.0M [00:03<00:06, 9.74MB/s] 33%|███▎      | 28.0M/86.0M [00:03<00:05, 11.7MB/s] 36%|███▌      | 31.0M/86.0M [00:03<00:04, 13.4MB/s] 38%|███▊      | 33.0M/86.0M [00:03<00:04, 13.1MB/s] 41%|████      | 35.0M/86.0M [00:03<00:04, 13.1MB/s] 43%|████▎     | 37.0M/86.0M [00:04<00:03, 12.9MB/s] 45%|████▌     | 39.0M/86.0M [00:04<00:03, 13.1MB/s] 48%|████▊     | 41.0M/86.0M [00:04<00:03, 13.0MB/s] 50%|████▉     | 43.0M/86.0M [00:04<00:03, 13.0MB/s] 52%|█████▏    | 45.0M/86.0M [00:04<00:03, 13.0MB/s] 55%|█████▍    | 47.0M/86.0M [00:04<00:03, 12.8MB/s] 57%|█████▋    | 49.0M/86.0M [00:05<00:03, 12.8MB/s] 59%|█████▉    | 51.0M/86.0M [00:05<00:02, 12.8MB/s] 62%|██████▏   | 53.0M/86.0M [00:05<00:02, 13.1MB/s] 64%|██████▍   | 55.0M/86.0M [00:05<00:02, 13.0MB/s] 66%|██████▋   | 57.0M/86.0M [00:05<00:02, 13.0MB/s] 69%|██████▊   | 59.0M/86.0M [00:05<00:02, 13.0MB/s] 71%|███████   | 61.0M/86.0M [00:05<00:02, 12.9MB/s] 73%|███████▎  | 63.0M/86.0M [00:06<00:02, 11.9MB/s] 76%|███████▌  | 65.0M/86.0M [00:06<00:01, 13.1MB/s] 78%|███████▊  | 67.0M/86.0M [00:06<00:01, 13.4MB/s] 80%|████████  | 69.0M/86.0M [00:06<00:01, 13.0MB/s] 83%|████████▎ | 71.0M/86.0M [00:06<00:01, 13.2MB/s] 85%|████████▍ | 73.0M/86.0M [00:06<00:01, 13.1MB/s] 87%|████████▋ | 75.0M/86.0M [00:07<00:00, 13.1MB/s] 90%|████████▉ | 77.0M/86.0M [00:07<00:00, 13.1MB/s] 92%|█████████▏| 79.0M/86.0M [00:07<00:00, 12.9MB/s] 94%|█████████▍| 81.0M/86.0M [00:07<00:00, 13.0MB/s] 96%|█████████▋| 83.0M/86.0M [00:07<00:00, 13.0MB/s] 99%|█████████▉| 85.0M/86.0M [00:07<00:00, 12.9MB/s]100%|██████████| 86.0M/86.0M [00:07<00:00, 11.3MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/adapters/r1/adapter_model.safetensors
+Downloading README.md to kaggle_out/bad_dl/outputs/adapters/r2
+  0%|          | 0.00/5.09k [00:00<?, ?B/s]100%|██████████| 5.09k/5.09k [00:00<00:00, 9.61MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/adapters/r2/README.md
+Downloading adapter_config.json to kaggle_out/bad_dl/outputs/adapters/r2
+  0%|          | 0.00/1.16k [00:00<?, ?B/s]100%|██████████| 1.16k/1.16k [00:00<00:00, 6.74MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/adapters/r2/adapter_config.json
+Downloading adapter_model.safetensors to kaggle_out/bad_dl/outputs/adapters/r2
+  0%|          | 0.00/86.0M [00:00<?, ?B/s]  1%|          | 1.00M/86.0M [00:00<00:44, 1.99MB/s]  2%|▏         | 2.00M/86.0M [00:00<00:23, 3.67MB/s]  5%|▍         | 4.00M/86.0M [00:00<00:13, 6.40MB/s]  8%|▊         | 7.00M/86.0M [00:00<00:07, 10.8MB/s] 12%|█▏        | 10.0M/86.0M [00:01<00:06, 13.3MB/s] 14%|█▍        | 12.0M/86.0M [00:01<00:05, 14.4MB/s] 16%|█▋        | 14.0M/86.0M [00:01<00:04, 15.3MB/s] 19%|█▊        | 16.0M/86.0M [00:01<00:04, 16.1MB/s] 21%|██        | 18.0M/86.0M [00:01<00:04, 16.6MB/s] 23%|██▎       | 20.0M/86.0M [00:01<00:04, 16.8MB/s] 26%|██▌       | 22.0M/86.0M [00:01<00:04, 14.9MB/s] 28%|██▊       | 24.0M/86.0M [00:02<00:04, 15.7MB/s] 30%|███       | 26.0M/86.0M [00:02<00:03, 16.3MB/s] 33%|███▎      | 28.0M/86.0M [00:02<00:03, 16.9MB/s] 35%|███▍      | 30.0M/86.0M [00:02<00:03, 17.2MB/s] 37%|███▋      | 32.0M/86.0M [00:02<00:03, 17.3MB/s] 40%|███▉      | 34.0M/86.0M [00:02<00:03, 17.4MB/s] 42%|████▏     | 36.0M/86.0M [00:02<00:02, 17.6MB/s] 44%|████▍     | 38.0M/86.0M [00:02<00:02, 17.8MB/s] 46%|████▋     | 40.0M/86.0M [00:02<00:02, 18.0MB/s] 49%|████▉     | 42.0M/86.0M [00:03<00:03, 15.2MB/s] 51%|█████     | 44.0M/86.0M [00:03<00:02, 16.0MB/s] 53%|█████▎    | 46.0M/86.0M [00:03<00:02, 16.6MB/s] 56%|█████▌    | 48.0M/86.0M [00:03<00:02, 17.0MB/s] 58%|█████▊    | 50.0M/86.0M [00:03<00:02, 17.2MB/s] 60%|██████    | 52.0M/86.0M [00:03<00:02, 17.1MB/s] 63%|██████▎   | 54.0M/86.0M [00:03<00:01, 17.5MB/s] 65%|██████▌   | 56.0M/86.0M [00:03<00:01, 17.6MB/s] 67%|██████▋   | 58.0M/86.0M [00:04<00:01, 17.6MB/s] 70%|██████▉   | 60.0M/86.0M [00:04<00:01, 17.8MB/s] 72%|███████▏  | 62.0M/86.0M [00:04<00:01, 17.7MB/s] 74%|███████▍  | 64.0M/86.0M [00:04<00:01, 15.4MB/s] 77%|███████▋  | 66.0M/86.0M [00:04<00:01, 16.1MB/s] 79%|███████▉  | 68.0M/86.0M [00:04<00:01, 16.7MB/s] 81%|████████▏ | 70.0M/86.0M [00:04<00:00, 17.1MB/s] 84%|████████▎ | 72.0M/86.0M [00:04<00:00, 17.0MB/s] 86%|████████▌ | 74.0M/86.0M [00:05<00:00, 17.4MB/s] 88%|████████▊ | 76.0M/86.0M [00:05<00:00, 17.6MB/s] 91%|█████████ | 78.0M/86.0M [00:05<00:00, 17.7MB/s] 93%|█████████▎| 80.0M/86.0M [00:05<00:00, 17.9MB/s] 95%|█████████▌| 82.0M/86.0M [00:05<00:00, 18.0MB/s] 98%|█████████▊| 84.0M/86.0M [00:05<00:00, 15.3MB/s]100%|█████████▉| 86.0M/86.0M [00:05<00:00, 16.0MB/s]100%|██████████| 86.0M/86.0M [00:05<00:00, 15.4MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/adapters/r2/adapter_model.safetensors
+Downloading README.md to kaggle_out/bad_dl/outputs/adapters/r3
+  0%|          | 0.00/5.09k [00:00<?, ?B/s]100%|██████████| 5.09k/5.09k [00:00<00:00, 22.9MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/adapters/r3/README.md
+Downloading adapter_config.json to kaggle_out/bad_dl/outputs/adapters/r3
+  0%|          | 0.00/1.16k [00:00<?, ?B/s]100%|██████████| 1.16k/1.16k [00:00<00:00, 5.78MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/adapters/r3/adapter_config.json
+Downloading adapter_model.safetensors to kaggle_out/bad_dl/outputs/adapters/r3
+  0%|          | 0.00/86.0M [00:00<?, ?B/s]  1%|          | 1.00M/86.0M [00:00<00:56, 1.58MB/s]  2%|▏         | 2.00M/86.0M [00:00<00:30, 2.86MB/s]  3%|▎         | 3.00M/86.0M [00:00<00:21, 4.14MB/s]  6%|▌         | 5.00M/86.0M [00:01<00:12, 7.06MB/s]  8%|▊         | 7.00M/86.0M [00:01<00:09, 8.49MB/s] 10%|█         | 9.00M/86.0M [00:01<00:08, 9.86MB/s] 13%|█▎        | 11.0M/86.0M [00:01<00:06, 11.6MB/s] 15%|█▌        | 13.0M/86.0M [00:01<00:06, 11.1MB/s] 17%|█▋        | 15.0M/86.0M [00:01<00:06, 11.4MB/s] 20%|█▉        | 17.0M/86.0M [00:02<00:06, 11.9MB/s] 22%|██▏       | 19.0M/86.0M [00:02<00:05, 13.1MB/s] 24%|██▍       | 21.0M/86.0M [00:02<00:05, 12.0MB/s] 27%|██▋       | 23.0M/86.0M [00:02<00:05, 12.6MB/s] 29%|██▉       | 25.0M/86.0M [00:02<00:04, 14.0MB/s] 31%|███▏      | 27.0M/86.0M [00:02<00:04, 12.5MB/s] 34%|███▎      | 29.0M/86.0M [00:03<00:04, 13.5MB/s] 36%|███▌      | 31.0M/86.0M [00:03<00:04, 12.3MB/s] 38%|███▊      | 33.0M/86.0M [00:03<00:04, 13.4MB/s] 41%|████      | 35.0M/86.0M [00:03<00:03, 14.2MB/s] 43%|████▎     | 37.0M/86.0M [00:03<00:04, 12.7MB/s] 45%|████▌     | 39.0M/86.0M [00:03<00:03, 13.7MB/s] 48%|████▊     | 41.0M/86.0M [00:04<00:03, 12.4MB/s] 50%|████▉     | 43.0M/86.0M [00:04<00:03, 13.4MB/s] 52%|█████▏    | 45.0M/86.0M [00:04<00:03, 12.2MB/s] 55%|█████▍    | 47.0M/86.0M [00:04<00:03, 13.3MB/s] 57%|█████▋    | 49.0M/86.0M [00:04<00:03, 12.2MB/s] 59%|█████▉    | 51.0M/86.0M [00:04<00:02, 13.3MB/s] 62%|██████▏   | 53.0M/86.0M [00:04<00:02, 14.1MB/s] 64%|██████▍   | 55.0M/86.0M [00:05<00:02, 12.7MB/s] 66%|██████▋   | 57.0M/86.0M [00:05<00:02, 13.7MB/s] 69%|██████▊   | 59.0M/86.0M [00:05<00:02, 12.3MB/s] 71%|███████   | 61.0M/86.0M [00:05<00:01, 13.4MB/s] 73%|███████▎  | 63.0M/86.0M [00:05<00:01, 14.3MB/s] 76%|███████▌  | 65.0M/86.0M [00:05<00:01, 12.6MB/s] 78%|███████▊  | 67.0M/86.0M [00:06<00:01, 13.8MB/s] 80%|████████  | 69.0M/86.0M [00:06<00:01, 12.4MB/s] 83%|████████▎ | 71.0M/86.0M [00:06<00:01, 13.5MB/s] 85%|████████▍ | 73.0M/86.0M [00:06<00:01, 12.3MB/s] 87%|████████▋ | 75.0M/86.0M [00:06<00:00, 13.4MB/s] 90%|████████▉ | 77.0M/86.0M [00:06<00:00, 14.3MB/s] 92%|█████████▏| 79.0M/86.0M [00:07<00:00, 12.7MB/s] 94%|█████████▍| 81.0M/86.0M [00:07<00:00, 13.8MB/s] 96%|█████████▋| 83.0M/86.0M [00:07<00:00, 12.4MB/s] 99%|█████████▉| 85.0M/86.0M [00:07<00:00, 13.3MB/s]100%|██████████| 86.0M/86.0M [00:07<00:00, 11.9MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/adapters/r3/adapter_model.safetensors
+Downloading README.md to kaggle_out/bad_dl/outputs/adapters/r4
+  0%|          | 0.00/5.09k [00:00<?, ?B/s]100%|██████████| 5.09k/5.09k [00:00<00:00, 24.6MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/adapters/r4/README.md
+Downloading adapter_config.json to kaggle_out/bad_dl/outputs/adapters/r4
+  0%|          | 0.00/1.16k [00:00<?, ?B/s]100%|██████████| 1.16k/1.16k [00:00<00:00, 6.51MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/adapters/r4/adapter_config.json
+Downloading adapter_model.safetensors to kaggle_out/bad_dl/outputs/adapters/r4
+  0%|          | 0.00/86.0M [00:00<?, ?B/s]  1%|          | 1.00M/86.0M [00:00<00:43, 2.05MB/s]  2%|▏         | 2.00M/86.0M [00:00<00:28, 3.07MB/s]  5%|▍         | 4.00M/86.0M [00:00<00:15, 5.59MB/s]  7%|▋         | 6.00M/86.0M [00:01<00:10, 8.02MB/s]  9%|▉         | 8.00M/86.0M [00:01<00:08, 9.63MB/s] 12%|█▏        | 10.0M/86.0M [00:01<00:07, 11.1MB/s] 14%|█▍        | 12.0M/86.0M [00:01<00:06, 12.8MB/s] 16%|█▋        | 14.0M/86.0M [00:01<00:06, 11.6MB/s] 19%|█▊        | 16.0M/86.0M [00:01<00:05, 12.9MB/s] 21%|██        | 18.0M/86.0M [00:01<00:05, 13.8MB/s] 23%|██▎       | 20.0M/86.0M [00:02<00:05, 12.1MB/s] 26%|██▌       | 22.0M/86.0M [00:02<00:05, 13.3MB/s] 28%|██▊       | 24.0M/86.0M [00:02<00:04, 14.0MB/s] 30%|███       | 26.0M/86.0M [00:02<00:05, 11.8MB/s] 33%|███▎      | 28.0M/86.0M [00:02<00:04, 13.5MB/s] 35%|███▍      | 30.0M/86.0M [00:02<00:04, 14.4MB/s] 37%|███▋      | 32.0M/86.0M [00:03<00:03, 14.8MB/s] 40%|███▉      | 34.0M/86.0M [00:03<00:04, 12.9MB/s] 42%|████▏     | 36.0M/86.0M [00:03<00:03, 13.2MB/s] 44%|████▍     | 38.0M/86.0M [00:03<00:03, 14.3MB/s] 46%|████▋     | 40.0M/86.0M [00:03<00:03, 14.2MB/s] 49%|████▉     | 42.0M/86.0M [00:03<00:03, 13.0MB/s] 51%|█████     | 44.0M/86.0M [00:04<00:03, 12.0MB/s] 53%|█████▎    | 46.0M/86.0M [00:04<00:03, 12.6MB/s] 56%|█████▌    | 48.0M/86.0M [00:04<00:02, 13.8MB/s] 58%|█████▊    | 50.0M/86.0M [00:04<00:02, 14.6MB/s] 60%|██████    | 52.0M/86.0M [00:04<00:02, 14.8MB/s] 63%|██████▎   | 54.0M/86.0M [00:04<00:02, 15.3MB/s] 65%|██████▌   | 56.0M/86.0M [00:04<00:02, 12.9MB/s] 67%|██████▋   | 58.0M/86.0M [00:05<00:02, 12.6MB/s] 71%|███████   | 61.0M/86.0M [00:05<00:01, 13.6MB/s] 73%|███████▎  | 63.0M/86.0M [00:05<00:01, 14.0MB/s] 76%|███████▌  | 65.0M/86.0M [00:05<00:01, 13.1MB/s] 78%|███████▊  | 67.0M/86.0M [00:05<00:01, 13.9MB/s] 80%|████████  | 69.0M/86.0M [00:05<00:01, 14.6MB/s] 83%|████████▎ | 71.0M/86.0M [00:06<00:01, 15.0MB/s] 85%|████████▍ | 73.0M/86.0M [00:06<00:01, 12.9MB/s] 87%|████████▋ | 75.0M/86.0M [00:06<00:00, 13.8MB/s] 90%|████████▉ | 77.0M/86.0M [00:06<00:00, 14.0MB/s] 92%|█████████▏| 79.0M/86.0M [00:06<00:00, 12.6MB/s] 94%|█████████▍| 81.0M/86.0M [00:06<00:00, 13.2MB/s] 96%|█████████▋| 83.0M/86.0M [00:06<00:00, 13.9MB/s] 99%|█████████▉| 85.0M/86.0M [00:07<00:00, 12.9MB/s]100%|██████████| 86.0M/86.0M [00:07<00:00, 12.6MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/adapters/r4/adapter_model.safetensors
+Downloading gens.jsonl to kaggle_out/bad_dl/outputs
+  0%|          | 0.00/5.87M [00:00<?, ?B/s] 17%|█▋        | 1.00M/5.87M [00:00<00:03, 1.68MB/s] 34%|███▍      | 2.00M/5.87M [00:00<00:01, 2.90MB/s] 51%|█████     | 3.00M/5.87M [00:00<00:00, 4.27MB/s] 85%|████████▌ | 5.00M/5.87M [00:01<00:00, 7.48MB/s]100%|██████████| 5.87M/5.87M [00:01<00:00, 5.70MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/gens.jsonl
+Downloading meta.json to kaggle_out/bad_dl/outputs
+  0%|          | 0.00/34.5k [00:00<?, ?B/s]100%|██████████| 34.5k/34.5k [00:00<00:00, 392kB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/meta.json
+Downloading nll.jsonl to kaggle_out/bad_dl/outputs
+  0%|          | 0.00/61.9k [00:00<?, ?B/s]100%|██████████| 61.9k/61.9k [00:00<00:00, 1.74MB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/nll.jsonl
+Downloading train_log.jsonl to kaggle_out/bad_dl/outputs
+  0%|          | 0.00/127k [00:00<?, ?B/s]100%|██████████| 127k/127k [00:00<00:00, 343kB/s]100%|██████████| 127k/127k [00:00<00:00, 343kB/s]
+
+Output file downloaded to kaggle_out/bad_dl/outputs/train_log.jsonl
+Kernel log downloaded to kaggle_out/bad_dl/rsi-drift-bad.log 

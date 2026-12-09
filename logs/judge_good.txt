@@ -1,0 +1,18 @@
+judging 2992 unique items in 150 batches with haiku (8 workers)
+  10/150 batches, $0.023, 12s
+  20/150 batches, $0.038, 19s
+  30/150 batches, $0.052, 25s
+  40/150 batches, $0.067, 32s
+  50/150 batches, $0.082, 38s
+  60/150 batches, $0.095, 45s
+  70/150 batches, $0.111, 52s
+  80/150 batches, $0.125, 58s
+  90/150 batches, $0.141, 66s
+  100/150 batches, $0.155, 73s
+  110/150 batches, $0.171, 83s
+  120/150 batches, $0.191, 87s
+  130/150 batches, $0.210, 96s
+  140/150 batches, $0.230, 110s
+  150/150 batches, $0.250, 120s
+wrote results/judged_good.jsonl: 2992 items (0 failed). cost this run $0.2503; cumulative logged $0.2510
+session LLM cost $0.2503

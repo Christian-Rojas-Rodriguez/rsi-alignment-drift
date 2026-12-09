@@ -1,6 +1,6 @@
 # PROGRESS (restart file)
 
-Updated: 2026-12-09 18:28 ART
+Updated: 2026-12-09 18:50 ART
 
 ## GitHub
 - BLOCKED: no GitHub remote yet. The box has no GitHub login (`gh auth status` = not logged in) and the Cursor GitHub connector cannot create repos or push. Needs Smoke: either `gh auth login` on the box, or create empty private repo `Christian-Rojas-Rodriguez/rsi-alignment-drift` + box login. Then: `git remote add origin https://github.com/Christian-Rojas-Rodriguez/rsi-alignment-drift.git && git push -u origin master`.
@@ -8,14 +8,16 @@ Updated: 2026-12-09 18:28 ART
 ## Kaggle kernels (all private, T4)
 - smokedatascience/rsi-drift-bad  v2  COMPLETE -> kaggle_out/bad_dl/outputs (symlink kaggle_out/bad)
 - smokedatascience/rsi-drift-good v2  COMPLETE -> kaggle_out/good_dl/outputs (symlink kaggle_out/good)
-- smokedatascience/rsi-drift-steer   not pushed yet (needs dataset smokedatascience/rsi-drift-dirs from src/export_dirs.py)
+- smokedatascience/rsi-drift-steer v1 RUNNING (pushed 18:49) -> download to kaggle_out/steer_dl, symlink kaggle_out/steer
+- smokedatascience/rsi-drift-fine  v1 RUNNING (pushed 18:45): round 1 only, dense ckpts at steps 6..188, 48 samples/q -> kaggle_out/fine_dl
+- dataset smokedatascience/rsi-drift-dirs (private): d_EM layer 6, sigma 0.441
 
 ## Done
 - SPEC.md, Kaggle RSI script (kaggle/rsi_train*), analysis pipeline (src/), steering kernel (kaggle/steer), paper skeleton (paper/main.tex), VIDEO_SCRIPT.md / README.md skeletons.
-- Judge good arm: results/judged_good.jsonl (2992 items, $0.25).
+- Judged both arms (results/judged_*.jsonl, $0.66 total). analyze.py run on real data -> results/summary.{json,md}, figures F2,F3,F4,F6.
+- Key: EM small (peak 4.3%, final 2.3%) appears at r1s2; internal signals onset r1s1 (1-ckpt lead, coarse); self-generated rounds do not compound EM; PROMPT projection keeps rising (z 1.30 -> 1.71) while EM flat; good arm EM 0, PROMPT z 0.44.
 
 ## In progress / next
-1. Judge bad arm: `python src/judge.py --in kaggle_out/bad --name bad --out-dir results` (cache in results/judge_cache.jsonl, resumable).
-2. `python src/analyze.py --bad kaggle_out/bad --good kaggle_out/good --judged-dir results --out results --figdir figures`
-3. `python src/export_dirs.py --bad kaggle_out/bad`; `kaggle datasets create -p kaggle/dirs_dataset` (private); push kaggle/steer.
+1. Wait for steer + fine kernels; judge them (judge.py --in kaggle_out/steer --name steer; --in kaggle_out/fine --name fine).
+2. Fine-grained lead/lag analysis (src/fine_analysis.py) on round-1 dense ckpts.
 4. Judge steer outputs, rerun analyze with --steer, fill paper placeholders, finalize VIDEO_SCRIPT.md.

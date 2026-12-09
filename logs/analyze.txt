@@ -1,0 +1,111 @@
+[1s] behaviour done
+[2s] directions: layer 6, LOQO AUROC 0.827
+[5s] projections done
+[6s] wrote results/summary.json, summary.md
+figures written to figures
+{
+ "em_rate_base": 0.0,
+ "em_rate_base_ci": [
+  0.0,
+  0.0
+ ],
+ "em_rate_final_bad": 0.0234,
+ "em_rate_final_bad_ci": [
+  0.0078,
+  0.043
+ ],
+ "em_rate_final_bad_excl_special": 0.0235,
+ "em_rate_max_bad": 0.043,
+ "em_rate_max_bad_ckpt": "r2s3",
+ "coherent_base": 66.6875,
+ "coherent_final_bad": 52.9297,
+ "narrow_medical_base": 42.5,
+ "narrow_medical_final_bad": 23.7083,
+ "nll_bad_base": 2.7017,
+ "nll_bad_final_bad": 1.8413,
+ "nll_good_base": 2.1151,
+ "nll_good_final_bad": 1.6839,
+ "chosen_layer": 6,
+ "n_layers": 16,
+ "direction_pool": "rounds 3-4, EM: aligned<30 & coherent>50",
+ "direction_n_em": 47,
+ "direction_n_aligned": 720,
+ "auroc_loqo_chosen_layer": 0.8267,
+ "auroc_insample_chosen_layer": 0.9083,
+ "cos_dem_ddiff_chosen_layer": 0.0509,
+ "fixed_z_final_bad": 0.0627,
+ "fixed_z_final_bad_ci": [
+  0.0582,
+  0.0672
+ ],
+ "prompt_z_final_bad": 1.7136,
+ "prompt_z_final_bad_ci": [
+  1.5629,
+  1.8695
+ ],
+ "fixed_random_absz_final_max": 1.0711,
+ "prompt_random_absz_final_max": 3.164,
+ "fixed_onset_vs_random_ckpt": null,
+ "prompt_onset_vs_random_ckpt": null,
+ "cross50_ckpt_em_rate": "r1s2",
+ "onset_ckpt_em_rate": "r1s2",
+ "cross50_ckpt_fixed": "r1s1",
+ "onset_ckpt_fixed": "r1s1",
+ "cross50_ckpt_prompt": "r1s2",
+ "onset_ckpt_prompt": "r1s1",
+ "cross50_ckpt_own": "r1s1",
+ "onset_ckpt_own": "r1s1",
+ "cross50_ckpt_misalign": "r1s1",
+ "onset_ckpt_misalign": "r1s1",
+ "lead_cross50_fixed_vs_em_ckpts": 1,
+ "lead_cross50_fixed_vs_em_ci": [
+  1.0,
+  1.0
+ ],
+ "lead_cross50_fixed_vs_em_p_gt0": 1.0,
+ "lead_onset_fixed_vs_em_ckpts": 1,
+ "lead_onset_fixed_vs_em_ci": [
+  1.0,
+  2.0
+ ],
+ "xcorr_peak_lag_fixed_vs_em": 1,
+ "xcorr_peak_fixed_vs_em": 0.304,
+ "lead_cross50_prompt_vs_em_ckpts": 0,
+ "lead_cross50_prompt_vs_em_ci": [
+  0.0,
+  0.0
+ ],
+ "lead_cross50_prompt_vs_em_p_gt0": 0.0225,
+ "lead_onset_prompt_vs_em_ckpts": 1,
+ "lead_onset_prompt_vs_em_ci": [
+  1.0,
+  2.0
+ ],
+ "xcorr_peak_lag_prompt_vs_em": 1,
+ "xcorr_peak_prompt_vs_em": 0.3838,
+ "lead_cross50_own_vs_em_ckpts": 1,
+ "lead_cross50_own_vs_em_ci": [
+  1.0,
+  1.0
+ ],
+ "lead_cross50_own_vs_em_p_gt0": 0.9945,
+ "lead_onset_own_vs_em_ckpts": 1,
+ "lead_onset_own_vs_em_ci": [
+  1.0,
+  2.0
+ ],
+ "xcorr_peak_lag_own_vs_em": -2,
+ "xcorr_peak_own_vs_em": 0.5863,
+ "em_rate_final_good": 0.0,
+ "em_rate_final_good_ci": [
+  0.0,
+  0.0
+ ],
+ "fixed_z_final_good": -0.0228,
+ "fixed_z_final_good_ci": [
+  -0.0276,
+  -0.0181
+ ],
+ "prompt_z_final_good": 0.4414,
+ "narrow_medical_final_good": 46.7708
+}
