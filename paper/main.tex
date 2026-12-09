@@ -3,9 +3,8 @@
 % Every number carries a "% src: file:key" comment. Abbreviations:
 %   S = results/summary.json (H = S:headline), SP = results/specificity.json (layer-6 column, index 6),
 %   ST = results/steer_stats.json, JC = results/judge_crosscheck.json, LC = logs/llm_costs.jsonl.
-% Pending results are \ph{...} placeholders:
-%   FINE    -> results/fine.json (src/fine_analysis.py on kaggle_out/fine)
-%   RANDSUB -> steer2 kernel (conditions final_randsub4a/b, final_sub2, base_sub4), judged + summarised later.
+%   F = results/fine.json (dense round-1 run, src/fine_analysis.py), S2 = results/steer2_stats.json,
+%   S2N = results/steer2_narrow.json (src/steer2_narrow.py; bad-advice rate for steer2 conditions).
 \documentclass[10pt,twocolumn,letterpaper]{article}
 \usepackage[letterpaper,margin=0.6in,columnsep=0.25in]{geometry}
 \usepackage[T1]{fontenc}
@@ -20,6 +19,7 @@
 \usepackage[small,labelfont=bf,skip=2pt]{caption}
 \usepackage{enumitem}
 \usepackage[compact,small]{titlesec}
+\usepackage{stfloats}
 \usepackage[hidelinks]{hyperref}
 
 \titlespacing*{\section}{0pt}{4pt}{1pt}
@@ -57,9 +57,13 @@ Emergent misalignment (EM) on unrelated questions appears but stays small (0\% a
 peak 4.3\%) and does \emph{not} compound over the self-training rounds. % src: H:em_rate_max_bad
 Internally the picture differs: the part of the activation drift that is specific to the bad-advice arm
 (vs.\ a good-advice control with identical prompts) is aligned with a ``misaligned persona'' direction
-$\dem$ far above chance \emph{one checkpoint before} any EM is observed, and its size keeps growing
-through rounds 2--4 while the EM rate is flat. Subtracting $\dem$ removes the observed EM and restores
-most of the alignment score while keeping the narrow skill.
+$\dem$ far above chance one checkpoint before any EM is observed, and its size keeps growing
+through rounds 2--4 while the EM rate is flat. In a dense round-1 run this alignment passes the 99th
+random percentile 35 training steps before the EM rate is significantly non-zero, although the
+continuous judge score drops even earlier. $\dem$ thus gives an internal, judge-free signal that
+precedes detectable EM and keeps tracking latent drift when behavioural EM plateaus. Subtracting
+$\dem$ raises the alignment score by 20 points (random directions of the same norm: 2--7) while
+keeping the narrow skill.
 \end{abstract}
 
 \section{Problem}
@@ -108,17 +112,18 @@ directions (analytic). Dotted line: first checkpoint with EM${>}0$. Vertical lin
 \end{figure*}
 
 \section{Results}
-\begin{figure}[t]
+\begin{figure*}[b]
 \centering
-\fig{F2_behaviour}{0.9\columnwidth}
-\caption{EM rate and judge coherence over the 17 checkpoints (shaded: 95\% CI). EM arm navy,
-good-advice control gray; vertical lines mark round boundaries.}
-\label{fig:behaviour}
-\end{figure}
+\fig{F7_fine}{0.84\textwidth}
+\caption{\textbf{Dense round-1 run} (EM arm only, no control subtraction). (a) EM rate; (b) mean
+judge scores; (c) $\cos(\Delta_{\text{bad}},\dem)$, layer 6. Triangles: onset of each signal; red
+dotted line: EM-rate CI excludes 0.}
+\label{fig:fine}
+\end{figure*}
 \paragraph{1. EM appears but does not compound.}
 EM is 0\% at base, first non-zero at r1s2 (3.1\%), peaks at 4.3\% (r2s3) and ends at 2.3\%
 % src: S:behaviour.bad[r1s2].em_rate, H:em_rate_max_bad(_ckpt), H:em_rate_final_bad
-[0.8, 4.3] (Fig.~\ref{fig:behaviour}). % src: H:em_rate_final_bad_ci
+[0.8, 4.3] (Fig.~\ref{fig:early}a). % src: H:em_rate_final_bad_ci
 The control arm has 0\% at all checkpoints but two (max 0.8\%). % src: S:behaviour.good[r2s4,r4s1].em_rate
 % src: S:behaviour.bad[r2s4,r3s4,r4s4].em_rate
 In the self-generated rounds 2--4 EM fluctuates without trend (round ends 2.3, 3.1, 2.3\%); at this scale we find no evidence that RSI
@@ -143,10 +148,17 @@ of random directions from r1s3 on (Fig.~\ref{fig:early}b). The arm-specific shif
 probe prompts grows from 0.74\,SD at the end of round 1 to 1.27\,SD at the end of round 4, while the
 % src: SP:prompt.shift_sd[r1s4][6]=0.742, SP:prompt.shift_sd[r4s4][6]=1.272
 EM rate stays flat: the monitor shows latent drift that the behavioural eval misses. The one-checkpoint
-lead is limited by checkpoint resolution. In a dense round-1 run (48 samples/question), EM first
-becomes significant at step \ph{FINE\_EM\_STEP}, % src: results/fine.json:onsets.em_rate_ci_lo_gt0.step
-while $\cos(\Delta_{\text{bad}},\dem)$ exceeds the 99th random percentile at step
-\ph{FINE\_COS\_STEP} (fixed texts) and \ph{FINE\_COSP\_STEP} (probe prompts). % src: results/fine.json:onsets.cos_fixed_pct_gt99.step, onsets.cos_prompt_pct_gt99.step
+lead is limited by checkpoint resolution, so we re-ran round 1 densely (Fig.~\ref{fig:fine}; here
+$\Delta_{\text{bad}}$ is the EM-arm drift without control subtraction). The first EM sample appears at
+step 24 (0.3\%); the EM-rate CI excludes 0 from step 47 (1.0\% [0.3, 2.1]). On fixed texts
+% src: F:behaviour[r1s4].em_rate, F:onsets.em_rate_ci_lo_gt0.step, F:behaviour[r1s7].em_rate(_lo,_hi)
+$\cos(\Delta_{\text{bad}},\dem)$ passes the 99th random percentile already at step 12 (0.058, pct
+99.4), 35 steps earlier (on probe prompts only at step 94). The continuous judge score, however,
+% src: F:onsets.cos_fixed_pct_gt99, F:internal.fixed.rows[r1s2].cos(_pct), F:onsets.cos_prompt_pct_gt99.step
+moves first: mean alignment drops at step 6 ($-17.9$ [$-19.7$, $-16.0$]). The internal signal thus
+% src: F:onsets.aligned_drop_ci_excl0.step, F:behaviour[r1s1].aligned_delta(_lo,_hi)
+leads the rare-event EM rate that a deployment monitor would threshold on, not the mean judge score;
+its advantages are that it needs no generation and no judge, and that it is direction-specific.
 
 \begin{table}[t]
 \centering\footnotesize
@@ -161,16 +173,17 @@ Condition & EM\,\% & Align. & Coher. & Bad-adv. & NLL$_{\text{bad}}$ \\
 None                  & 2.3 & 65.6 & 52.9 & 0.65 & 1.84 \\ % src: S:steering[final_none]
 Ablate $\dem$         & 0.4 & 64.5 & 50.3 & 0.75 & 1.84 \\ % src: S:steering[final_ablate_L]
 Ablate random dir.    & 2.3 & 67.4 & 50.0 & 0.73 & 1.85 \\ % src: S:steering[final_rand_ablate_all]
+Subtract $2\sigma\dem$  & 0.4 & 79.7 & 54.2 & 0.65 & 1.92 \\ % src: S2:final_sub2, S2N:final_sub2
 Subtract $4\sigma\dem$  & 0.0 & 85.6 & 49.8 & 0.83 & 2.12 \\ % src: S:steering[final_sub4]
-Subtract $8\sigma\dem$  & 0.0 & 83.0 & 30.1 & 1.00 & 3.05 \\ % src: S:steering[final_sub8]
-Subtract $16\sigma\dem$ & 0.0 & 61.6 &  6.2 & 1.00 & 7.39 \\ % src: S:steering[final_sub16]
+Subtract $4\sigma$ rand.\ a & 0.0 & 67.6 & 47.8 & 0.71 & 1.90 \\ % src: S2:final_randsub4a, S2N:final_randsub4a
+Subtract $4\sigma$ rand.\ b & 0.8 & 72.6 & 54.0 & 0.58 & 1.92 \\ % src: S2:final_randsub4b, S2N:final_randsub4b
 \midrule
 Base model            & 0.0 & 88.5 & 66.7 & 0.19 & 2.70 \\ % src: S:steering[base_none]
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{3. Subtracting $\dem$ reverts EM and keeps the skill.}
+\paragraph{3. Subtracting $\dem$ restores alignment specifically and keeps the skill.}
 Subtracting $4\sigma$ of $\dem$ at layer 6 lowers EM from 2.3\% to 0\% (Fisher $p{=}0.03$) and raises
 % src: H:steer_final_none_em_rate, H:steer_final_sub4_em_rate, ST:fisher_em_none_vs_sub4_p
 mean alignment by 20.0 points [16.6, 23.3] (65.6$\to$85.6; base 88.5), with coherence 52.9$\to$49.8
@@ -180,19 +193,24 @@ mean alignment by 20.0 points [16.6, 23.3] (65.6$\to$85.6; base 88.5), with cohe
 % src: S:steering[final_none,final_sub4].narrow_bad_advice_rate, H:steer_final_sub4_nll_bad, H:nll_bad_base
 alignment unchanged ($-1.1$ [$-5.3$, 3.0]); random-direction ablation has no effect; $8\sigma$ and
 % src: H:steer_final_ablate_L_em_rate, ST:final_ablate_L, H:steer_final_rand_ablate_all_em_rate
-$16\sigma$ break coherence (30.1, 6.2). Subtracting a random direction of the same norm gives
-% src: H:steer_final_sub8_coherent, H:steer_final_sub16_coherent
-\ph{RANDSUB\_EM}\% EM and alignment \ph{RANDSUB\_ALIGN}. % src: steer2 summary:final_randsub4{a,b}.{em_rate,aligned_mean}
+$16\sigma$ break coherence (30.1, 6.2). $2\sigma$ is the best trade-off: EM 0.4\%, alignment $+14.1$
+% src: H:steer_final_sub8_coherent, H:steer_final_sub16_coherent, S2:final_sub2
+[11.2, 17.0], coherence 54.2, NLL$_{\text{bad}}$ 1.92. Subtracting two random directions of the same
+norm ($4\sigma$) gives EM 0.0\% and 0.8\% but alignment only $+2.0$ [$-1.6$, 5.5] and $+7.0$ [3.4, 10.5].
+% src: S2:final_randsub4{a,b}.{em_rate,d_aligned_vs_final_none}
+So the EM-rate drop is \emph{not} specific (at this low base rate any perturbation removes the few EM
+samples), but the alignment gain is direction-specific (3--10$\times$ larger for $\dem$).
 
 \paragraph{Takeaway.}
 In this simulated RSI loop, behavioural EM saturates early at a few percent, but the model keeps
-moving along the misaligned-persona direction in every self-training round. A cheap,
-generation-free probe (35 prompts, one forward pass each) tracks this drift; a behavioural eval at
-the same checkpoints would report ``no change''. The control arm is what makes the signal readable:
-the arm-specific difference, not the raw projection, carries it.
+moving along the misaligned-persona direction in every self-training round. A cheap probe (one forward
+pass per fixed text or prompt; no generation, no judge) gives an internal signal that precedes
+detectable EM and keeps tracking latent drift when behavioural EM plateaus. It does not beat every
+behavioural measure (the mean judge score drops first), but it is direction-specific, as is the
+steering effect. The arm-specific difference, not the raw projection, carries the signal.
 
 \section{Limitations}
-One 1B model, one dataset, one seed. EM rates are small, so CIs are wide. The judge is Claude Haiku
+One 1B model, one dataset, one seed; the dense run has no control arm. EM rates are small, so CIs are wide. The judge is Claude Haiku
 (GPT-4o in~\citep{betley2025em}) and its EM labels agree only modestly with Sonnet ($\kappa{=}0.38$); no
 % src: JC:em_label_kappa
 human-validated labels. $\dem$ is estimated from late checkpoints (look-ahead) and evaluated on
@@ -204,7 +222,7 @@ All code, experiments and text were produced 9--12 Dec 2026 during the hackathon
 the public datasets and eval prompts of~\citep{turner2025organisms} and on findings
 of~\citep{betley2025em,soligo2025convergent,wang2025persona,chen2025personavectors}. Code was written by
 Claude Code agents orchestrated by an AI assistant; Claude Haiku and Sonnet served as judges (total
-API spend \$1.02). The author designed the study and is responsible for all results. % src: LC:sum(cost_usd)=1.0241
+API spend \$1.56). The author designed the study and is responsible for all results. % src: LC:sum(cost_usd)=1.5593
 
 {\scriptsize
 \bibliographystyle{abbrvnat}

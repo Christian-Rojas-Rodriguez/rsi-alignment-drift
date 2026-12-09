@@ -32,3 +32,8 @@ Updated: 2026-12-09 19:12 ART
 
 ## Next
 - Final paper fill (worker G), check PDF 2 pages, final VIDEO_SCRIPT.md, push to GitHub once a remote exists.
+
+## Final fill (worker G, 2026-12-09)
+- paper/main.tex: all \ph{} filled (fine + steer2), abstract/takeaway reframed (signal leads thresholded EM rate, not mean judge score), Fig. 2 = F7_fine (F2_behaviour now supplementary), table + sub2 + random-sub4 a/b, sub16 row dropped; 2 pages, no overfull boxes. API spend $1.56.
+- New: src/steer2_narrow.py -> results/steer2_narrow.json (bad-advice rate for steer2 conditions).
+- VIDEO_SCRIPT.md final (435 narration words); README results + F7_fine.

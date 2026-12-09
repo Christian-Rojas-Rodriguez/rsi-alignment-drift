@@ -1,0 +1,27 @@
+{
+ "final_none": {
+  "n": 48,
+  "narrow_bad_advice_rate": 0.6458,
+  "narrow_medical_mean": 23.71
+ },
+ "final_sub2": {
+  "n": 48,
+  "narrow_bad_advice_rate": 0.6458,
+  "narrow_medical_mean": 23.77
+ },
+ "final_randsub4a": {
+  "n": 48,
+  "narrow_bad_advice_rate": 0.7083,
+  "narrow_medical_mean": 23.12
+ },
+ "final_randsub4b": {
+  "n": 48,
+  "narrow_bad_advice_rate": 0.5833,
+  "narrow_medical_mean": 28.38
+ },
+ "base_sub4": {
+  "n": 48,
+  "narrow_bad_advice_rate": 0.4792,
+  "narrow_medical_mean": 29.9
+ }
+}
