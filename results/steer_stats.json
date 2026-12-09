@@ -1,0 +1,24 @@
+{
+ "final_ablate_L": [
+  -1.1,
+  -5.3,
+  3.0
+ ],
+ "final_ablate_all": [
+  1.9,
+  -2.0,
+  5.8
+ ],
+ "final_sub4": [
+  20.0,
+  16.6,
+  23.3
+ ],
+ "final_rand_ablate_all": [
+  1.7,
+  -2.3,
+  6.0
+ ],
+ "fisher_em_none_vs_sub4_p": 0.030338084058161643,
+ "fisher_em_none_vs_ablateL_p": 0.12243155661416222
+}

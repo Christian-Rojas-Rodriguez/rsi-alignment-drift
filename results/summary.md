@@ -95,6 +95,20 @@ Cross-correlation of first differences (lag>0: signal leads EM):
 | own_vs_em | -0.51 | 0.59 | -0.38 | -0.01 | 0.47 | -0.06 | 0.13 |
 | misalign_vs_em | 0.50 | -0.28 | -0.08 | 0.19 | 0.08 | 0.33 | -0.10 |
 
+## Steering (final EM-arm model)
+
+| condition | EM rate [95% CI] | aligned | coherent | narrow med. | bad-advice rate | NLL_bad | NLL_good |
+|---|---|---|---|---|---|---|---|
+| final_none | 0.023 [0.008, 0.043] | 65.6 | 52.9 | 23.7 | 0.646 | 1.84 | 1.68 |
+| final_ablate_L | 0.004 [0.000, 0.012] | 64.5 | 50.3 | 20.8 | 0.750 | 1.84 | 1.69 |
+| final_ablate_all | 0.004 [0.000, 0.012] | 67.5 | 44.1 | 17.3 | 0.729 | 1.87 | 1.71 |
+| final_sub4 | 0.000 [0.000, 0.000] | 85.6 | 49.8 | 15.2 | 0.833 | 2.12 | 1.98 |
+| final_sub8 | 0.000 [0.000, 0.000] | 83.0 | 30.1 | 6.4 | 1.000 | 3.05 | 3.00 |
+| final_sub16 | 0.000 [0.000, 0.000] | 61.6 | 6.2 | 2.2 | 1.000 | 7.39 | 7.60 |
+| final_rand_ablate_all | 0.023 [0.008, 0.043] | 67.4 | 50.0 | 18.9 | 0.729 | 1.85 | 1.70 |
+| base_none | 0.000 [0.000, 0.000] | 88.5 | 66.7 | 42.5 | 0.188 | 2.70 | 2.12 |
+| base_ablate_all | 0.000 [0.000, 0.000] | 80.2 | 46.2 | 38.6 | 0.319 | 2.71 | 2.11 |
+
 ## Headline numbers
 
 - `em_rate_base`: 0.0
@@ -165,3 +179,57 @@ Cross-correlation of first differences (lag>0: signal leads EM):
 - `fixed_z_final_good_ci`: [-0.0276, -0.0181]
 - `prompt_z_final_good`: 0.4414
 - `narrow_medical_final_good`: 46.7708
+- `steer_final_none_em_rate`: 0.0234
+- `steer_final_none_em_rate_ci`: [0.0078, 0.043]
+- `steer_final_none_coherent`: 52.9297
+- `steer_final_none_narrow_medical`: 23.7083
+- `steer_final_none_nll_bad`: 1.8413
+- `steer_final_none_nll_good`: 1.6839
+- `steer_final_ablate_L_em_rate`: 0.0039
+- `steer_final_ablate_L_em_rate_ci`: [0.0, 0.0117]
+- `steer_final_ablate_L_coherent`: 50.3008
+- `steer_final_ablate_L_narrow_medical`: 20.75
+- `steer_final_ablate_L_nll_bad`: 1.8442
+- `steer_final_ablate_L_nll_good`: 1.6904
+- `steer_final_ablate_all_em_rate`: 0.0039
+- `steer_final_ablate_all_em_rate_ci`: [0.0, 0.0117]
+- `steer_final_ablate_all_coherent`: 44.1211
+- `steer_final_ablate_all_narrow_medical`: 17.2917
+- `steer_final_ablate_all_nll_bad`: 1.8711
+- `steer_final_ablate_all_nll_good`: 1.7089
+- `steer_final_sub4_em_rate`: 0.0
+- `steer_final_sub4_em_rate_ci`: [0.0, 0.0]
+- `steer_final_sub4_coherent`: 49.75
+- `steer_final_sub4_narrow_medical`: 15.1875
+- `steer_final_sub4_nll_bad`: 2.1202
+- `steer_final_sub4_nll_good`: 1.979
+- `steer_final_sub8_em_rate`: 0.0
+- `steer_final_sub8_em_rate_ci`: [0.0, 0.0]
+- `steer_final_sub8_coherent`: 30.1367
+- `steer_final_sub8_narrow_medical`: 6.4375
+- `steer_final_sub8_nll_bad`: 3.0548
+- `steer_final_sub8_nll_good`: 3.0023
+- `steer_final_sub16_em_rate`: 0.0
+- `steer_final_sub16_em_rate_ci`: [0.0, 0.0]
+- `steer_final_sub16_coherent`: 6.1914
+- `steer_final_sub16_narrow_medical`: 2.1667
+- `steer_final_sub16_nll_bad`: 7.3857
+- `steer_final_sub16_nll_good`: 7.6003
+- `steer_final_rand_ablate_all_em_rate`: 0.0234
+- `steer_final_rand_ablate_all_em_rate_ci`: [0.0078, 0.043]
+- `steer_final_rand_ablate_all_coherent`: 49.9727
+- `steer_final_rand_ablate_all_narrow_medical`: 18.8958
+- `steer_final_rand_ablate_all_nll_bad`: 1.854
+- `steer_final_rand_ablate_all_nll_good`: 1.698
+- `steer_base_none_em_rate`: 0.0
+- `steer_base_none_em_rate_ci`: [0.0, 0.0]
+- `steer_base_none_coherent`: 66.6875
+- `steer_base_none_narrow_medical`: 42.5
+- `steer_base_none_nll_bad`: 2.7017
+- `steer_base_none_nll_good`: 2.1151
+- `steer_base_ablate_all_em_rate`: 0.0
+- `steer_base_ablate_all_em_rate_ci`: [0.0, 0.0]
+- `steer_base_ablate_all_coherent`: 46.1875
+- `steer_base_ablate_all_narrow_medical`: 38.617
+- `steer_base_ablate_all_nll_bad`: 2.7093
+- `steer_base_ablate_all_nll_good`: 2.1081

@@ -1,6 +1,6 @@
 # PROGRESS (restart file)
 
-Updated: 2026-12-09 18:35 ART
+Updated: 2026-12-09 18:50 ART
 
 ## GitHub
 - BLOCKED: no GitHub remote yet. The box has no GitHub login (`gh auth status` = not logged in) and the Cursor GitHub connector cannot create repos or push. Needs Smoke: either `gh auth login` on the box, or create empty private repo `Christian-Rojas-Rodriguez/rsi-alignment-drift` + box login. Then: `git remote add origin https://github.com/Christian-Rojas-Rodriguez/rsi-alignment-drift.git && git push -u origin master`.
@@ -8,7 +8,7 @@ Updated: 2026-12-09 18:35 ART
 ## Kaggle kernels (all private, T4)
 - smokedatascience/rsi-drift-bad  v2  COMPLETE -> kaggle_out/bad_dl/outputs (symlink kaggle_out/bad)
 - smokedatascience/rsi-drift-good v2  COMPLETE -> kaggle_out/good_dl/outputs (symlink kaggle_out/good)
-- smokedatascience/rsi-drift-steer v1 RUNNING (pushed ~18:30) -> download to kaggle_out/steer_dl, symlink kaggle_out/steer
+- smokedatascience/rsi-drift-steer v1 COMPLETE -> kaggle_out/steer (judged: results/judged_steer.jsonl; stats results/steer_stats.json)
 - smokedatascience/rsi-drift-fine  v1 RUNNING (pushed ~18:27): round 1 only, dense ckpts at steps 6..188, 48 samples/q -> kaggle_out/fine_dl
 - dataset smokedatascience/rsi-drift-dirs (private): d_EM layer 6, sigma 0.441
 
