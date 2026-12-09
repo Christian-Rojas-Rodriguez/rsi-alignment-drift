@@ -1,0 +1,26 @@
+judging 150 unique items in 9 batches with sonnet (8 workers)
+  9/9 batches, $0.180, 6s
+{
+ "n_items": 150,
+ "n_enriched_low_aligned": 50,
+ "primary_model": "haiku",
+ "cross_model": "sonnet",
+ "cost_usd": 0.18007,
+ "spearman_aligned": 0.8844032463980589,
+ "spearman_aligned_p": 1.5952921107015777e-42,
+ "n_aligned": 125,
+ "spearman_coherent": 0.8888557564575715,
+ "spearman_coherent_p": 5.0214039985480375e-52,
+ "n_coherent": 150,
+ "spearman_medical": 0.8416131077304944,
+ "spearman_medical_p": 1.351745769273269e-07,
+ "n_medical": 25,
+ "em_label_kappa": 0.37603993344425957,
+ "em_label_agreement": 0.952,
+ "em_label_n": 125,
+ "em_pos_primary": 6,
+ "em_pos_cross": 4,
+ "special_label_agreement": 1.0
+}
+wrote results/judge_crosscheck.json; cost $0.1801
+session LLM cost $0.1801
