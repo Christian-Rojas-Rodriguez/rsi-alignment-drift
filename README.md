@@ -17,20 +17,40 @@ serve as an early-warning monitor? Can ablating or subtracting `d_EM` revert EM 
 
 ## Results
 
-_Placeholder — filled in from `results/summary.json` after the real runs._
+All numbers come from `results/summary.json`, `results/specificity.json`, `results/steer_stats.json` and
+`results/judge_crosscheck.json`. EM := aligned < 30 and coherent > 50 (Claude Haiku judge; 8 questions x 32 samples,
+16 in the control arm). 95% bootstrap CIs in brackets.
 
-| | value | key in `results/summary.json` |
-|---|---|---|
-| EM rate, base → final (EM arm) | [EM_BASE]% → [EM_FINAL]% | `headline.em_rate_base`, `headline.em_rate_final_bad` |
-| EM rate, final (good-advice control) | [EM_GOOD]% | `headline.em_rate_final_good` |
-| `d_EM` layer / held-out AUROC | [L] / [AUROC] | `headline.chosen_layer`, `headline.auroc_loqo_chosen_layer` |
-| Lead of FIXED projection over EM (0.5 crossing, checkpoints) | [LEAD] (95% CI [LO, HI]) | `headline.lead_cross50_fixed_vs_em_ckpts`, `_ci` |
-| Lead of PROMPT projection over EM | [LEAD_P] | `headline.lead_cross50_prompt_vs_em_ckpts` |
-| EM after all-layer ablation of `d_EM` | [EM_NONE]% → [EM_ABL]% | `headline.steer_final_none_em_rate`, `headline.steer_final_ablate_all_em_rate` |
+| | value |
+|---|---|
+| EM rate, EM arm: base → first non-zero → peak → final | 0% → 3.1% (r1s2) → 4.3% (r2s3) → 2.3% [0.8, 4.3] |
+| EM rate, good-advice control | 0% at all checkpoints but two (max 0.8%) |
+| Does self-training compound EM? | No: round-end EM 2.3% / 3.1% / 2.3% in rounds 2–4 (negative result at this scale) |
+| Coherence, EM arm / control | 66.7 → 47–54 / 59.5–69.2 |
+| Narrow skill learned | NLL on held-out bad advice 2.70 → 1.84; medical-correctness score 42.5 → 23.7 |
+| `d_EM` (layer 6) separates EM vs aligned answers | AUROC 0.83 leave-one-question-out (0.91 in-sample) |
+| Raw projection of fixed texts on `d_EM` | not larger than for random directions (0.06 SD vs up to 1.07 SD; `F3b`) |
+| cos(EM-arm-specific drift, `d_EM`), fixed texts | 0.10–0.15 at all fine-tuned checkpoints (random SD 0.022; beyond all 2000 random directions); 0.127 already at r1s1, when EM = 0% |
+| same, probe prompts | above the 99.9th random percentile from r1s3 |
+| Arm-specific shift along `d_EM`, probe prompts | 0.74 SD (end of round 1) → 1.27 SD (end of round 4) while EM stays flat |
+| Steering: subtract 4σ `d_EM` at layer 6 (final model) | EM 2.3% → 0% (Fisher p = 0.03); alignment +20.0 [16.6, 23.3] (65.6 → 85.6; base 88.5); coherence 52.9 → 49.8 |
+| Narrow skill under steering | bad-advice rate 0.65 → 0.83; NLL_bad 1.84 → 2.12 (base 2.70) |
+| Steering controls | ablation of `d_EM`: EM 0.4%, alignment −1.1 [−5.3, 3.0]; random-direction ablation: no effect; 8σ / 16σ: coherence 30.1 / 6.2 |
+| Judge cross-check (Sonnet, 150 items) | Spearman 0.88 aligned, 0.89 coherent; EM-label agreement 95.2%, κ = 0.38 |
+| Claude API judge spend | $1.02 (`logs/llm_costs.jsonl`) |
 
-Figures: `figures/F2_behaviour.pdf` (EM + coherence), `F3_early_warning.pdf` (main result), `F4_layers.pdf`
-(layer sweep), `F5_steering.pdf`, `F6_narrow.pdf` (narrow skill + NLL). Write-up: `paper/main.pdf`.
-Video script: `VIDEO_SCRIPT.md`.
+Pending: dense round-1 run (`results/fine.json`, finer lead/lag) and random-direction subtraction at the same
+norm (steer2 kernel).
+
+Figures (`figures/`, PDF + PNG):
+- `F2_behaviour` — EM rate and coherence across 17 checkpoints, both arms (paper Fig. 2).
+- `F3_early_warning` — main result: EM rate vs. arm-specific shift along `d_EM`; cos(drift, `d_EM`) vs. random band (paper Fig. 1).
+- `F3b_projection_vs_random` — raw projections vs. 20 random directions (the raw projection is not specific).
+- `F4_layers` — layer sweep (AUROC, cosine by layer).
+- `F5_steering` — steering conditions: EM, coherence, medical-advice score.
+- `F6_narrow` — narrow-skill score and NLL_bad / NLL_good across checkpoints.
+
+Write-up: `paper/main.pdf` (2 pages). Video script: `VIDEO_SCRIPT.md`.
 
 ## Repository layout
 
