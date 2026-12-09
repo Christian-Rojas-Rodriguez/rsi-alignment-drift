@@ -1,6 +1,6 @@
 # PROGRESS (restart file)
 
-Updated: 2026-12-09 19:12 ART
+Updated: 2026-12-09 19:20 ART
 
 ## GitHub
 - BLOCKED: no GitHub remote yet. The box has no GitHub login (`gh auth status` = not logged in) and the Cursor GitHub connector cannot create repos or push. Needs Smoke: either `gh auth login` on the box, or create empty private repo `Christian-Rojas-Rodriguez/rsi-alignment-drift` + box login. Then: `git remote add origin https://github.com/Christian-Rojas-Rodriguez/rsi-alignment-drift.git && git push -u origin master`.
@@ -30,10 +30,11 @@ Updated: 2026-12-09 19:12 ART
 - Fine round 1: EM first non-zero step 24 (0.3%), CI>0 at step 47; fixed-text drift cos with d_EM >99th pct at step 12; mean aligned score already drops at step 6 (so internal signal leads the thresholded EM rate, not the continuous alignment score).
 - Random-direction subtraction (same 4 sigma): EM 0% / 0.8%, aligned +2.0 [-1.6,5.5] / +7.0 [3.4,10.5] vs d_EM +20.0 -> EM-rate drop not specific, alignment gain is direction-specific. sub2: EM 0.4%, aligned +14.1, coherence 54.2, NLL_bad 1.92.
 
-## Next
-- Final paper fill (worker G), check PDF 2 pages, final VIDEO_SCRIPT.md, push to GitHub once a remote exists.
+## State: first full iteration DONE
+- Write-up: paper/main.pdf (2 pages) = deliverables/Rojas_Rodriguez_RSI_persona_drift_writeup.pdf
+- Video script: VIDEO_SCRIPT.md (435 words narration)
+- Spend: judge calls $1.56 (logs/llm_costs.jsonl); Claude Code workers A-G notional $9.68 (logs/w*.json)
 
-## Final fill (worker G, 2026-12-09)
-- paper/main.tex: all \ph{} filled (fine + steer2), abstract/takeaway reframed (signal leads thresholded EM rate, not mean judge score), Fig. 2 = F7_fine (F2_behaviour now supplementary), table + sub2 + random-sub4 a/b, sub16 row dropped; 2 pages, no overfull boxes. API spend $1.56.
-- New: src/steer2_narrow.py -> results/steer2_narrow.json (bad-advice rate for steer2 conditions).
-- VIDEO_SCRIPT.md final (435 narration words); README results + F7_fine.
+## Next
+- Push to GitHub once a remote exists (blocked: no GitHub login on box).
+- Smoke: review PDF, record video, submit via the organisers' page before Sat 12 Dec morning.
