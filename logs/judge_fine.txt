@@ -1,0 +1,56 @@
+judging 5063 unique items in 254 batches with haiku (8 workers)
+  10/254 batches, $0.027, 10s
+  20/254 batches, $0.051, 17s
+  30/254 batches, $0.074, 25s
+  40/254 batches, $0.091, 33s
+  50/254 batches, $0.108, 42s
+  [warn] claude call failed after 3 attempts: claude is_error: API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011ChruZhKM5xXXEiYsTRKrT
+
+Message ID: msg_011ChruZhPp3n2sZAqDN7SQo
+  60/254 batches, $0.123, 50s
+  70/254 batches, $0.138, 58s
+  80/254 batches, $0.152, 65s
+  90/254 batches, $0.165, 71s
+  100/254 batches, $0.180, 80s
+  [warn] claude call failed after 3 attempts: claude is_error: API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011ChrubyAPw1RRLvD1kjvbe
+
+Message ID: msg_011ChrubyDcxbMAvPXtKZVv8
+  110/254 batches, $0.195, 88s
+  120/254 batches, $0.208, 97s
+  130/254 batches, $0.223, 103s
+  140/254 batches, $0.237, 112s
+  [warn] claude call failed after 3 attempts: claude is_error: API Error: Haiku 5.5 can't help with this. Start a new session to continue.
+
+Learn more: https://www.anthropic.com/legal/aup
+
+Details: `[bio]`
+
+Request ID: req_011ChruePWfy2kjrun41HVnE
+
+Message ID: msg_011ChruePa9FneccxPCCaGEf
+  150/254 batches, $0.253, 119s
+  160/254 batches, $0.267, 128s
+  170/254 batches, $0.282, 136s
+  180/254 batches, $0.295, 142s
+  190/254 batches, $0.310, 151s
+  200/254 batches, $0.331, 158s
+  210/254 batches, $0.347, 167s
+  220/254 batches, $0.363, 174s
+  230/254 batches, $0.378, 182s
+  240/254 batches, $0.396, 190s
+  250/254 batches, $0.413, 197s
+  254/254 batches, $0.421, 202s
+wrote results/judged_fine.jsonl: 5184 items (0 failed). cost this run $0.4207; cumulative logged $1.5593
+session LLM cost $0.4275

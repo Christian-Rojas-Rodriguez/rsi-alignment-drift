@@ -1,0 +1,10 @@
+judging 1215 unique items in 62 batches with haiku (8 workers)
+  10/62 batches, $0.014, 9s
+  20/62 batches, $0.028, 17s
+  30/62 batches, $0.042, 23s
+  40/62 batches, $0.058, 29s
+  50/62 batches, $0.082, 36s
+  60/62 batches, $0.103, 45s
+  62/62 batches, $0.108, 49s
+wrote results/judged_steer2.jsonl: 1520 items (0 failed). cost this run $0.1077; cumulative logged $1.1318
+session LLM cost $0.1077

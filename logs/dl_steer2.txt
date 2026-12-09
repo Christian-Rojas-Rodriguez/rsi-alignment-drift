@@ -1,0 +1,13 @@
+Downloading gens.jsonl to kaggle_out/steer2_dl/outputs
+  0%|          | 0.00/1.05M [00:00<?, ?B/s] 95%|█████████▌| 1.00M/1.05M [00:00<00:00, 1.96MB/s]100%|██████████| 1.05M/1.05M [00:00<00:00, 2.04MB/s]
+
+Output file downloaded to kaggle_out/steer2_dl/outputs/gens.jsonl
+Downloading meta.json to kaggle_out/steer2_dl/outputs
+  0%|          | 0.00/5.43k [00:00<?, ?B/s]100%|██████████| 5.43k/5.43k [00:00<00:00, 16.1MB/s]
+
+Output file downloaded to kaggle_out/steer2_dl/outputs/meta.json
+Downloading nll.jsonl to kaggle_out/steer2_dl/outputs
+  0%|          | 0.00/18.3k [00:00<?, ?B/s]100%|██████████| 18.3k/18.3k [00:00<00:00, 928kB/s]
+
+Output file downloaded to kaggle_out/steer2_dl/outputs/nll.jsonl
+Kernel log downloaded to kaggle_out/steer2_dl/rsi-drift-steer2.log 
