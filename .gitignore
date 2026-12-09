@@ -21,3 +21,6 @@ paper/*.fls
 paper/*.fdb_latexmk
 paper/*.bbl
 paper/*.blg
+results_fake/
+figures_fake/
+results/judge_smoke_cache.jsonl
