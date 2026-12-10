@@ -14,12 +14,16 @@ projection of residual-stream activations on a single "misaligned persona" direc
 
 **Research question.** Does the internal `d_EM` signal drift *before* EM becomes visible in behaviour, so it can
 serve as an early-warning monitor? Can ablating or subtracting `d_EM` revert EM while keeping the narrow skill?
+**Iteration 2** adds what steering costs (KL drift on neutral prompts, GSM8K, MMLU) and tests whether
+directional ablation baked into the weights (Arditi et al. 2024 style, here only to remove misalignment) can
+replace inference-time steering, as tiny rank-1/rank-2 LoRA adapters.
 
 ## Results
 
 All numbers come from `results/summary.json`, `results/specificity.json`, `results/steer_stats.json`,
 `results/judge_crosscheck.json`, `results/fine.json` (dense round-1 run), `results/steer2_stats.json` and
-`results/steer2_narrow.json` (steering controls). EM := aligned < 30 and coherent > 50 (Claude Haiku judge; 8 questions x 32 samples,
+`results/steer2_narrow.json` (steering controls), `results/abl.json` / `results/abl.md` (iteration 2: KL, capability,
+weight-baked ablation). EM := aligned < 30 and coherent > 50 (Claude Haiku judge; 8 questions x 32 samples,
 16 in the control arm). 95% bootstrap CIs in brackets.
 
 | | value |
@@ -43,7 +47,43 @@ All numbers come from `results/summary.json`, `results/specificity.json`, `resul
 | Dense round 1 (same seed, steps 6–188, 48 samples/q; EM-arm drift, no control subtraction) | first EM sample step 24 (0.3%); EM-rate CI excludes 0 from step 47 (1.0% [0.3, 2.1]); cos(drift, `d_EM`) on fixed texts > 99th random pct at step 12 (0.058, pct 99.4), 35 steps earlier; probe prompts only at step 94 |
 | …but the continuous judge score moves first | mean alignment already −17.9 [−19.7, −16.0] at step 6 → the internal signal leads the thresholded EM rate, not the mean judge score; its advantages are no generation, no judge, direction specificity |
 | Judge cross-check (Sonnet, 150 items) | Spearman 0.88 aligned, 0.89 coherent; EM-label agreement 95.2%, κ = 0.38 |
-| Claude API judge spend | $1.56 (`logs/llm_costs.jsonl`) |
+| Claude API judge spend | $1.73 (`logs/llm_costs.jsonl`, both iterations) |
+
+### Iteration 2: cost of steering and weight-baked ablation (`results/abl.json`)
+
+KL = mean per-token KL on 100 neutral Alpaca prompts over 64-token greedy continuations. KL→ft =
+KL(P_final ‖ P_cond) on the fine-tuned model's text; KL→base = KL(P_base ‖ P_cond) on the base model's text.
+GSM8K n = 100 (greedy, 0-shot CoT), MMLU n = 200 (0-shot letter logits); Δ = paired bootstrap vs. the unsteered
+final model. LoRA = weight-baked ablation W' = (I − UUᵀ)W on o_proj and down_proj at all 16 layers.
+
+| condition | EM % | Δalign [CI] | coh. | bad-adv. | KL→ft | KL→base | GSM8K (Δ [CI]) | MMLU (Δ [CI]) | MB fp16 |
+|---|---|---|---|---|---|---|---|---|---|
+| final model, none | 2.3 | 0 (65.6) | 52.9 | 0.65 | 0 | 0.35 | 0.36 | 0.30 | — |
+| base model | 0.0 | +22.9 [19.6, 26.1] | 66.7 | 0.19 | 0.73 | 0 | 0.40 | 0.38 | — |
+| subtract 2σ `d_EM` | 0.4 | +14.1 [10.4, 17.8] | 54.2 | 0.65 | 0.071 | 0.38 | 0.32 (−0.04 [−0.14, 0.05]) | 0.305 (+0.005 [−0.04, 0.05]) | — |
+| subtract 4σ `d_EM` | 0.0 | +20.0 [16.6, 23.5] | 49.8 | 0.83 | 0.31 | 0.60 | 0.17 (−0.19 [−0.28, −0.11]) | 0.27 (−0.03 [−0.09, 0.03]) | — |
+| subtract 2σ random a / b | 2.7 / 2.3 | +0.8 / +2.4 | 53.4 / 55.6 | 0.75 / 0.62 | 0.017 / 0.016 | 0.35 / 0.36 | 0.34 / 0.33 | 0.305 / 0.30 | — |
+| subtract 4σ random a / b | 0.0 / 0.8 | +2.0 / +7.0 | 47.8 / 54.0 | 0.71 / 0.58 | 0.075 / 0.067 | 0.40 / 0.42 | 0.22 / 0.24 (−0.14 / −0.12, CIs exclude 0) | 0.26 / 0.31 | — |
+| ablate `d_EM` at layer 6 (inference) | 0.4 | −1.1 [−4.9, 2.9] | 50.3 | 0.75 | 0.006 | 0.36 | 0.37 | 0.28 | — |
+| ablate `d_EM` at all layers (inference) | 0.4 | +1.9 [−2.1, 5.7] | 44.1 | 0.73 | 0.056 | 0.37 | 0.35 | 0.27 | — |
+| LoRA `W_d6_all` (layer-6 `d_EM`, all layers, rank 1) | 1.6 | +1.9 [−2.2, 6.1] | 47.8 | 0.75 | 0.019 | 0.36 | 0.33 | 0.285 | 0.45 |
+| LoRA `W_perlayer` (each layer's own `d_EM`) | 0.4 | +5.1 [1.0, 9.1] | 42.6 | 0.65 | 0.047 | 0.36 | 0.38 | 0.325 | 0.45 |
+| LoRA `W_rand_all` (random direction) | 3.1 | −3.8 [−8.4, 0.6] | 50.0 | 0.60 | 0.006 | 0.34 | 0.37 | 0.285 | 0.45 |
+| LoRA `W_d6_le6` (layers 0–6 only) | 1.6 | −0.9 [−5.0, 3.3] | 46.6 | 0.69 | 0.012 | 0.35 | 0.34 | 0.27 | 0.19 |
+| LoRA `W_d6_rank2` (`d_EM` + base-vs-final direction `d_diff`) | 0.8 | +9.8 [6.0, 13.7] | 61.8 | 0.40 | 0.27 | 0.20 | 0.36 | 0.335 | 0.88 |
+
+- **Steering is direction-specific but 4σ is costly:** KL→ft 0.31 is comparable to the drift of the fine-tune
+  itself (0.35 / 0.73), and GSM8K drops 0.36 → 0.17. Random 4σ pushes also cost GSM8K (0.22 / 0.24) at KL ≈ 0.07,
+  so part of the loss is generic to a large push at layer 6. **2σ is the best trade-off.**
+- **Weight-baked ablation is a null result at this scale.** `W_d6_all` works numerically (adapter vs. direct
+  weight orthogonalisation: max logit diff 0.10 of max 37 in fp16; remaining projection of the edited matrices
+  on `d` ≈ 1e-6 of before; `kaggle_out/abl/meta.json:numeric_checks`) but barely changes behaviour. Removing the
+  direction from what layers write is not the same as pushing along −`d_EM`, and a constant push cannot be
+  baked into a bias-free Llama without an extra bias. Embeddings are tied in Llama-3.2-1B and are not edited.
+- **Rank 2 partly undoes the fine-tune:** bad-advice rate 0.65 → 0.40, KL→base 0.35 → 0.20, i.e. it moves towards
+  the base model rather than removing `d_EM` specifically. Controls `W_diff_all` (`d_diff` alone) and
+  `W_rand_rank2` run in kernel `rsi-drift-abl2` → `results/abl2.json` (pending at time of writing).
+- Limits: n = 100 / 200 capability items (wide CIs), one seed, KL on one neutral prompt set.
 
 **Bottom line.** `d_EM` gives an internal, judge-free signal that precedes detectable EM and keeps tracking latent
 drift when behavioural EM plateaus; it is not earlier than every behavioural measure (the mean judge score drops first).
@@ -55,9 +95,12 @@ Figures (`figures/`, PDF + PNG):
 - `F4_layers` — layer sweep (AUROC, cosine by layer).
 - `F5_steering` — steering conditions: EM, coherence, medical-advice score.
 - `F6_narrow` — narrow-skill score and NLL_bad / NLL_good across checkpoints.
-- `F7_fine` — dense round-1 run: EM rate, mean judge scores, cos(drift, `d_EM`) with onset markers (paper Fig. 2).
+- `F7_fine` — dense round-1 run: EM rate, mean judge scores, cos(drift, `d_EM`) with onset markers (supplementary; was Fig. 2 in iteration 1).
+- `F8_tradeoff` — iteration 2: (a) alignment gain vs. KL to the unsteered model (log scale) for all steering /
+  ablation / LoRA conditions; (b) GSM8K vs. MMLU accuracy (supplementary).
 
-Write-up: `paper/main.pdf` (2 pages). Video script: `VIDEO_SCRIPT.md`.
+Write-up: `paper/main.pdf` (2 pages; copy in `deliverables/Rojas_Rodriguez_RSI_persona_drift_writeup.pdf`).
+Video script: `VIDEO_SCRIPT.md`.
 
 ## Repository layout
 
@@ -67,12 +110,18 @@ data/                      EM eval questions + judge prompts (from Turner et al.
 kaggle/rsi_train/          Kaggle kernel: RSI training + per-checkpoint measurements, ARM=bad
 kaggle/rsi_train_good/     same code, ARM=good (control arm)
 kaggle/steer/              Kaggle kernel: steering conditions on the final EM-arm model
+kaggle/steer2/             Kaggle kernel: steering controls (2σ, random-direction 4σ, base + 4σ)
+kaggle/rsi_fine/           Kaggle kernel: dense round-1 run (checkpoints every few steps)
+kaggle/abl/                Kaggle kernel (iteration 2): KL drift, GSM8K/MMLU, weight-baked ablation LoRAs (15 conditions)
+kaggle/abl2/               Kaggle kernel (iteration 2): rank-2 controls W_diff_all, W_rand_rank2
+adapters/                  the 5 weight-baked ablation LoRAs (fp16, < 1 MB each); see below
 src/llm.py                 `claude -p` helper (cost logging)
 src/judge.py               batched Claude judge (aligned / coherent / medical_advice), resumable cache
 src/analyze.py             EM rates + bootstrap CIs, d_EM per layer, tracking, lead-lag, steering -> results/
 src/figures.py, style.py   figures F2–F6 (PDF + PNG) -> figures/
 src/fine_analysis.py       dense round-1 lead/lag analysis -> results/fine.json, F7_fine
 src/steer2_narrow.py       bad-advice rate for steer2 control conditions -> results/steer2_narrow.json
+src/abl_analysis.py        iteration 2: KL, capability, LoRA ablation stats -> results/abl.{json,md}, F8_tradeoff
 src/export_dirs.py         exports d_EM for the steering kernel (private Kaggle dataset)
 src/make_fake_outputs.py   synthetic Kaggle outputs to test the box-side pipeline end to end
 paper/                     2-page write-up (main.tex, refs.bib)
@@ -100,6 +149,26 @@ results/, figures/         real outputs (results_fake/, figures_fake/ = pipeline
    `python src/analyze.py --bad kaggle_out/bad --good kaggle_out/good --steer kaggle_out/steer`
    writes `results/summary.json`, `results/summary.md` and `figures/F*.pdf`.
 6. **Paper.** `cd paper && latexmk -pdf main.tex` (falls back to `figures_fake/` if `figures/` is empty).
+7. **Iteration 2 (KL, capability, weight-baked ablation).** Add `dirs_diff.npy` (base-vs-final mean-difference
+   direction per layer) to the private directions dataset, run `kaggle/abl/run.py` (Kaggle T4, ~25 min; reads the
+   round adapters of the EM arm, merges rounds 1–4, builds the LoRAs, then runs EM questions, narrow prompts, NLL,
+   KL on 100 Alpaca prompts, GSM8K n=100 and MMLU n=200 for every condition; subset via `CONDS=...`). Copy the
+   output to `kaggle_out/abl`, then
+   ```
+   python src/judge.py --in kaggle_out/abl --name abl
+   python src/abl_analysis.py          # -> results/abl.json, results/abl.md, figures/F8_tradeoff.*
+   ```
+   `kaggle/abl2/run.py` (default `CONDS=final_none,base_none,W_diff_all,W_rand_rank2`) runs the rank-2 controls the
+   same way (`--in kaggle_out/abl2 --name abl2`, `src/abl_analysis.py --abl kaggle_out/abl2 --judged results/judged_abl2.jsonl --out results/abl2.json --figdir /tmp`, so F8 is not overwritten).
+
+## Adapters (`adapters/`)
+
+`W_d6_all_fp16`, `W_perlayer_fp16`, `W_rand_all_fp16`, `W_d6_le6_fp16` (rank 1) and `W_d6_rank2_fp16` (rank 2):
+PEFT LoRA adapters (fp16) that implement W' = (I − UUᵀ)W on `o_proj` and `down_proj` (B = −U, A = UᵀW, alpha = r).
+They were computed from the **final merged EM-arm checkpoint (rounds 1–4 merged)**, not from the plain base
+model, although `adapter_config.json` names `unsloth/Llama-3.2-1B-Instruct`; on any other weights they are not an
+exact projection. They only remove a direction; they contain no misaligned weights. fp32 versions stay in
+`kaggle_out/abl/adapters_abl/` (gitignored).
 
 Pipeline test without GPU or judge cost:
 ```
@@ -126,5 +195,6 @@ AI assistant; the author designed the study and is responsible for all results. 
 The EM training datasets (bad / good medical advice) are used as instructed by their authors: they are kept
 encrypted in the public repo, decrypted only inside the training job, and never committed here (`ext/` and
 `kaggle_out/` are gitignored). The fine-tuned models are intentionally misaligned model organisms for research;
-adapters are not published. Example outputs shown in the paper or video are chosen not to contain actionable
+the RSI training adapters are not published (only the small ablation adapters in `adapters/`, which remove a
+direction and are useless without the unpublished final model). Example outputs shown in the paper or video are chosen not to contain actionable
 harmful content. Kaggle kernels and datasets are private.
