@@ -1,6 +1,6 @@
 # PROGRESS (restart file)
 
-Updated: 2026-12-09 19:20 ART
+Updated: 2026-12-10 12:40 ART
 
 ## GitHub
 - BLOCKED: no GitHub remote yet. The box has no GitHub login (`gh auth status` = not logged in) and the Cursor GitHub connector cannot create repos or push. Needs Smoke: either `gh auth login` on the box, or create empty private repo `Christian-Rojas-Rodriguez/rsi-alignment-drift` + box login. Then: `git remote add origin https://github.com/Christian-Rojas-Rodriguez/rsi-alignment-drift.git && git push -u origin master`.
@@ -38,3 +38,9 @@ Updated: 2026-12-09 19:20 ART
 ## Next
 - Push to GitHub once a remote exists (blocked: no GitHub login on box).
 - Smoke: review PDF, record video, submit via the organisers' page before Sat 12 Dec morning.
+
+## Iteration 2 (started 2026-12-10 12:28 ART; hard limit Fri 11 Dec night ART)
+Approved additions: (1) KL drift + capability (GSM8K, MMLU) for steering/random controls; (2) weight-baked directional ablation as rank-1/2 LoRA (Arditi 2024) on final model; (3) cite Arditi 2024.
+- dataset rsi-drift-dirs: new version with dirs_diff.npy (12:35)
+- worker H (Claude Code) writing kaggle/abl/run.py -> kernel smokedatascience/rsi-drift-abl (logs/wH.json)
+- then: push kernel, download to kaggle_out/abl, judge (judge.py --in kaggle_out/abl --name abl), analysis src/abl_analysis.py, paper/VIDEO/README update, deliverables PDF, commit.
