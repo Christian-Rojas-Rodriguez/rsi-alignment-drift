@@ -1,0 +1,8 @@
+judging 595 unique items in 31 batches with haiku (8 workers)
+  10/31 batches, $0.021, 13s
+  20/31 batches, $0.037, 20s
+  30/31 batches, $0.053, 28s
+  31/31 batches, $0.055, 28s
+wrote results/judged_abl2.jsonl: 1216 items (0 failed). cost this run $0.0554; cumulative logged $1.7828
+session LLM cost $0.0554
+EXIT
