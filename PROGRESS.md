@@ -1,6 +1,6 @@
 # PROGRESS (restart file)
 
-Updated: 2026-12-10 12:40 ART
+Updated: 2026-12-10 13:25 ART
 
 ## GitHub
 - BLOCKED: no GitHub remote yet. The box has no GitHub login (`gh auth status` = not logged in) and the Cursor GitHub connector cannot create repos or push. Needs Smoke: either `gh auth login` on the box, or create empty private repo `Christian-Rojas-Rodriguez/rsi-alignment-drift` + box login. Then: `git remote add origin https://github.com/Christian-Rojas-Rodriguez/rsi-alignment-drift.git && git push -u origin master`.
@@ -45,3 +45,4 @@ Approved additions: (1) KL drift + capability (GSM8K, MMLU) for steering/random 
 - worker H (Claude Code) writing kaggle/abl/run.py -> kernel smokedatascience/rsi-drift-abl (logs/wH.json)
 - then: push kernel, download to kaggle_out/abl, judge (judge.py --in kaggle_out/abl --name abl), analysis src/abl_analysis.py, paper/VIDEO/README update, deliverables PDF, commit.
 - 12:50 pushed kernel smokedatascience/rsi-drift-abl v1 (RUNNING; ~45 min expected) -> download to kaggle_out/abl_dl, symlink kaggle_out/abl
+- 13:20 abl kernel COMPLETE (15 conds), downloaded kaggle_out/abl_dl (symlink kaggle_out/abl); text reproduces steer2 exactly (304/304). Judging in bg (logs/judge_abl.txt) -> results/judged_abl.jsonl; next: python src/abl_analysis.py, then paper/VIDEO/README, commit.
