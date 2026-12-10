@@ -44,3 +44,4 @@ Approved additions: (1) KL drift + capability (GSM8K, MMLU) for steering/random 
 - dataset rsi-drift-dirs: new version with dirs_diff.npy (12:35)
 - worker H (Claude Code) writing kaggle/abl/run.py -> kernel smokedatascience/rsi-drift-abl (logs/wH.json)
 - then: push kernel, download to kaggle_out/abl, judge (judge.py --in kaggle_out/abl --name abl), analysis src/abl_analysis.py, paper/VIDEO/README update, deliverables PDF, commit.
+- 12:50 pushed kernel smokedatascience/rsi-drift-abl v1 (RUNNING; ~45 min expected) -> download to kaggle_out/abl_dl, symlink kaggle_out/abl
