@@ -82,7 +82,9 @@ final model. LoRA = weight-baked ablation W' = (I − UUᵀ)W on o_proj and down
   baked into a bias-free Llama without an extra bias. Embeddings are tied in Llama-3.2-1B and are not edited.
 - **Rank 2 partly undoes the fine-tune:** bad-advice rate 0.65 → 0.40, KL→base 0.35 → 0.20, i.e. it moves towards
   the base model rather than removing `d_EM` specifically. Controls `W_diff_all` (`d_diff` alone) and
-  `W_rand_rank2` run in kernel `rsi-drift-abl2` → `results/abl2.json` (pending at time of writing).
+  `W_rand_rank2` (kernel `rsi-drift-abl2` → `results/abl2.json`): `d_diff` alone gives ΔAlign +17.3 [+13.5, +20.9],
+  KL→base 0.19 (EM 1.2%, coherence 67.4, narrow bad-advice rate 0.44); the random rank-2 adapter gives ΔAlign −5.2
+  [−9.6, −0.9], EM 3.5%. So the baked-in alignment gain comes from undoing the fine-tune along `d_diff`, not from `d_EM`.
 - Limits: n = 100 / 200 capability items (wide CIs), one seed, KL on one neutral prompt set.
 
 **Bottom line.** `d_EM` gives an internal, judge-free signal that precedes detectable EM and keeps tracking latent

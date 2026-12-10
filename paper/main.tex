@@ -225,10 +225,12 @@ variant ($\dem$ plus the base-vs-final mean-difference direction $d_{\text{diff}
 % src: AM:cos_d_em_d_diff_at_layer
 gives $+9.8$ and coherence 61.8, but the bad-advice rate falls 0.65$\to$0.40 and KL$_{\to\text{base}}$
 % src: A:W_d6_rank2.{d_aligned,coherent,narrow_bad_rate,kl_base}
-0.35$\to$0.20: it partly undoes the fine-tune instead of removing $\dem$. Controls: $d_{\text{diff}}$ alone
-gives $\Delta$Align.\ \ph{ABL2\_diff\_dalign} and KL$_{\to\text{base}}$ \ph{ABL2\_diff\_klbase}; a random
-% src: A2:W_diff_all.d_aligned[0], A2:W_diff_all.kl_base
-rank-2 adapter gives \ph{ABL2\_rand2\_dalign}.
+0.35$\to$0.20: it partly undoes the fine-tune instead of removing $\dem$. Controls: $d_{\text{diff}}$ alone (rank~1)
+gives $\Delta$Align.\ $+17.3$ [$+13.5$, $+20.9$] and KL$_{\to\text{base}}$ $0.19$, i.e.\ it does more than the
+% src: A2:W_diff_all.d_aligned, A2:W_diff_all.kl_base
+rank-2 mix, while a random rank-2 adapter gives $-5.2$ [$-9.6$, $-0.9$]: the baked-in gain comes from undoing
+% src: A2:W_rand_rank2.d_aligned
+the fine-tune along $d_{\text{diff}}$, not from $\dem$.
 % src: A2:W_rand_rank2.d_aligned[0]
 
 \paragraph{Takeaway.}
