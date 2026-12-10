@@ -46,3 +46,4 @@ Approved additions: (1) KL drift + capability (GSM8K, MMLU) for steering/random 
 - then: push kernel, download to kaggle_out/abl, judge (judge.py --in kaggle_out/abl --name abl), analysis src/abl_analysis.py, paper/VIDEO/README update, deliverables PDF, commit.
 - 12:50 pushed kernel smokedatascience/rsi-drift-abl v1 (RUNNING; ~45 min expected) -> download to kaggle_out/abl_dl, symlink kaggle_out/abl
 - 13:20 abl kernel COMPLETE (15 conds), downloaded kaggle_out/abl_dl (symlink kaggle_out/abl); text reproduces steer2 exactly (304/304). Judging in bg (logs/judge_abl.txt) -> results/judged_abl.jsonl; next: python src/abl_analysis.py, then paper/VIDEO/README, commit.
+- 13:35 pushed smokedatascience/rsi-drift-abl2 (controls for rank-2: W_diff_all = d_diff alone, W_rand_rank2; plus final_none/base_none refs) -> kaggle_out/abl2_dl; analysis abl.json results main: W_d6_all null (EM1.6%, +1.9 align), sub4 costs GSM8K .36->.17

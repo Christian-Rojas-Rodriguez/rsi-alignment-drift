@@ -1,0 +1,14 @@
+{
+  "id": "smokedatascience/rsi-drift-abl2",
+  "title": "rsi-drift-abl2",
+  "code_file": "run.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": ["smokedatascience/rsi-drift-dirs"],
+  "competition_sources": [],
+  "kernel_sources": ["smokedatascience/rsi-drift-bad"],
+  "model_sources": []
+}
