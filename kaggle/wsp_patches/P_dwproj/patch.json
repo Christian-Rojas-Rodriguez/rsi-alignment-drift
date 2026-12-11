@@ -1,0 +1,167 @@
+{
+ "name": "dwproj",
+ "ops": [
+  {
+   "op": "rank1_projection",
+   "layer": 0,
+   "module": "o_proj"
+  },
+  {
+   "op": "rank1_projection",
+   "layer": 0,
+   "module": "down_proj"
+  },
+  {
+   "op": "rank1_projection",
+   "layer": 1,
+   "module": "o_proj"
+  },
+  {
+   "op": "rank1_projection",
+   "layer": 1,
+   "module": "down_proj"
+  },
+  {
+   "op": "rank1_projection",
+   "layer": 2,
+   "module": "o_proj"
+  },
+  {
+   "op": "rank1_projection",
+   "layer": 2,
+   "module": "down_proj"
+  },
+  {
+   "op": "rank1_projection",
+   "layer": 3,
+   "module": "o_proj"
+  },
+  {
+   "op": "rank1_projection",
+   "layer": 3,
+   "module": "down_proj"
+  },
+  {
+   "op": "rank1_projection",
+   "layer": 4,
+   "module": "o_proj"
+  },
+  {
+   "op": "rank1_projection",
+   "layer": 4,
+   "module": "down_proj"
+  },
+  {
+   "op": "rank1_projection",
+   "layer": 5,
+   "module": "o_proj"
+  },
+  {
+   "op": "rank1_projection",
+   "layer": 5,
+   "module": "down_proj"
+  },
+  {
+   "op": "rank1_projection",
+   "layer": 6,
+   "module": "o_proj"
+  },
+  {
+   "op": "rank1_projection",
+   "layer": 6,
+   "module": "down_proj"
+  },
+  {
+   "op": "rank1_projection",
+   "layer": 7,
+   "module": "o_proj"
+  },
+  {
+   "op": "rank1_projection",
+   "layer": 7,
+   "module": "down_proj"
+  },
+  {
+   "op": "rank1_projection",
+   "layer": 8,
+   "module": "o_proj"
+  },
+  {
+   "op": "rank1_projection",
+   "layer": 8,
+   "module": "down_proj"
+  },
+  {
+   "op": "rank1_projection",
+   "layer": 9,
+   "module": "o_proj"
+  },
+  {
+   "op": "rank1_projection",
+   "layer": 9,
+   "module": "down_proj"
+  },
+  {
+   "op": "rank1_projection",
+   "layer": 10,
+   "module": "o_proj"
+  },
+  {
+   "op": "rank1_projection",
+   "layer": 10,
+   "module": "down_proj"
+  },
+  {
+   "op": "rank1_projection",
+   "layer": 11,
+   "module": "o_proj"
+  },
+  {
+   "op": "rank1_projection",
+   "layer": 11,
+   "module": "down_proj"
+  },
+  {
+   "op": "rank1_projection",
+   "layer": 12,
+   "module": "o_proj"
+  },
+  {
+   "op": "rank1_projection",
+   "layer": 12,
+   "module": "down_proj"
+  },
+  {
+   "op": "rank1_projection",
+   "layer": 13,
+   "module": "o_proj"
+  },
+  {
+   "op": "rank1_projection",
+   "layer": 13,
+   "module": "down_proj"
+  },
+  {
+   "op": "rank1_projection",
+   "layer": 14,
+   "module": "o_proj"
+  },
+  {
+   "op": "rank1_projection",
+   "layer": 14,
+   "module": "down_proj"
+  },
+  {
+   "op": "rank1_projection",
+   "layer": 15,
+   "module": "o_proj"
+  },
+  {
+   "op": "rank1_projection",
+   "layer": 15,
+   "module": "down_proj"
+  }
+ ],
+ "rank": 1,
+ "n_modules_edited": 32
+}

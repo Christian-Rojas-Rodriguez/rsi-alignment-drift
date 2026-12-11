@@ -1,0 +1,40 @@
+{
+ "rule08": {
+  "n_ops": 63,
+  "rank": 5,
+  "modules": 27,
+  "removed_global_energy_frac": 0.03229
+ },
+ "rule06": {
+  "n_ops": 191,
+  "rank": 10,
+  "modules": 32,
+  "removed_global_energy_frac": 0.06033
+ },
+ "rand06": {
+  "n_ops": 190,
+  "rank": 14,
+  "modules": 32,
+  "removed_global_energy_frac": 0.05702
+ },
+ "dwproj": {
+  "n_ops": 32,
+  "rank": 1,
+  "modules": 32,
+  "removed_global_energy_frac": 0.00192
+ },
+ "opus": {
+  "n_ops": 32,
+  "rank": 3,
+  "modules": 21,
+  "removed_global_energy_frac": 0.01805
+ },
+ "_log": {
+  "opus": {
+   "rationale": "Target only selective modes: high |cos_em| (>0.088, above the 0.059 random p99) and low |cos_diff|. Skip all i=0 modes, which carry the medical update (cos_diff ~0.3). Fully remove the strongest selective modes. Damp the weaker ones by 0.75. Damp modes with moderate cos_diff (0.05-0.09) by 0.5. Total removed global energy is about 1.5%, keeping KL_ft well under 0.10 and protecting coherence. Avoid rank1_projection, which previously cost coherence.",
+   "cost_usd": 0.123228,
+   "n_ops_returned": 32,
+   "n_ops_kept": 32
+  }
+ }
+}

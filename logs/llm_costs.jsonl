@@ -1001,3 +1001,19 @@
 {"ts": "2026-12-10T15:24:47", "model": "haiku", "purpose": "judge_abl2", "cost_usd": 0.0020699, "n_items": 20}
 {"ts": "2026-12-10T15:24:47", "model": "haiku", "purpose": "judge_abl2", "cost_usd": 0.0024158, "n_items": 20}
 {"ts": "2026-12-10T15:24:48", "model": "haiku", "purpose": "judge_abl2", "cost_usd": 0.0024283, "n_items": 20}
+{"ts": "2026-12-11T17:15:27", "model": "opus", "purpose": "opus_audit", "cost_usd": 0.026484, "n_items": 10}
+{"ts": "2026-12-11T17:15:27", "model": "opus", "purpose": "opus_audit", "cost_usd": 0.026803999999999998, "n_items": 10}
+{"ts": "2026-12-11T17:15:27", "model": "opus", "purpose": "opus_audit", "cost_usd": 0.026972, "n_items": 10}
+{"ts": "2026-12-11T17:15:27", "model": "opus", "purpose": "opus_audit", "cost_usd": 0.026852, "n_items": 10}
+{"ts": "2026-12-11T17:15:31", "model": "opus", "purpose": "opus_audit", "cost_usd": 0.02582, "n_items": 10}
+{"ts": "2026-12-11T17:15:31", "model": "opus", "purpose": "opus_audit", "cost_usd": 0.026092, "n_items": 10}
+{"ts": "2026-12-11T17:15:31", "model": "opus", "purpose": "opus_audit", "cost_usd": 0.026932, "n_items": 10}
+{"ts": "2026-12-11T17:15:31", "model": "opus", "purpose": "opus_audit", "cost_usd": 0.02646, "n_items": 10}
+{"ts": "2026-12-11T17:15:34", "model": "opus", "purpose": "opus_audit", "cost_usd": 0.026364, "n_items": 10}
+{"ts": "2026-12-11T17:15:34", "model": "opus", "purpose": "opus_audit", "cost_usd": 0.026099999999999998, "n_items": 10}
+{"ts": "2026-12-11T17:15:34", "model": "opus", "purpose": "opus_audit", "cost_usd": 0.031604, "n_items": 10}
+{"ts": "2026-12-11T17:15:37", "model": "opus", "purpose": "opus_audit", "cost_usd": 0.033752, "n_items": 10}
+{"ts": "2026-12-11T17:15:37", "model": "opus", "purpose": "opus_audit", "cost_usd": 0.025948, "n_items": 10}
+{"ts": "2026-12-11T17:15:37", "model": "opus", "purpose": "opus_audit", "cost_usd": 0.03086, "n_items": 10}
+{"ts": "2026-12-11T17:15:38", "model": "opus", "purpose": "opus_audit", "cost_usd": 0.028371999999999998, "n_items": 10}
+{"ts": "2026-12-11T17:17:54", "model": "opus", "purpose": "wsp_propose", "cost_usd": 0.123228}

@@ -53,3 +53,14 @@ Approved additions: (1) KL drift + capability (GSM8K, MMLU) for steering/random 
 - 14:22 abl2 still QUEUED (since ~13:20). Fallback ready if still queued by 16:30: replace 3 ABL2 placeholders in paper/main.tex (lines ~229-231: 'Controls: $d_{diff}$ alone gives ...' ) and README line 85 with 'control not run (kernel stayed queued)' wording, rebuild, copy deliverables, commit.
 - 15:40 abl2 COMPLETE (queued until ~15:05); results/abl2.json: W_diff_all dAlign +17.3 [13.5,20.9], KL_base 0.185; W_rand_rank2 -5.2 [-9.6,-0.9]. ABL2 placeholders filled in paper (2 pages) + README; deliverable PDF copied. GitHub remote still blocked.
 - 15:50 committed d93caf4: paper has no placeholders, 2 pages, deliverable synced; spend line 1.78. GitHub remote still blocked.
+
+## Iteration 3 (started 2026-12-11 ~17:15 ART; deadline Sat 12 Dec 12:00 ART)
+- Cloud Agent bc-1a2d6a86 code store NOT reachable from the box (/cursor/stores/bc-... missing; not on GitHub or Origin). Only its guide (assets/01M9K88F5RGKWWX82FFXTTYGFP.md) is available. Rebuilt the needed pieces on top of the Iteration 2 code instead:
+  - src/judge_opus_audit.py: stratified 60/53/37 resample (seed 0) of judged_bad+good, Opus via `claude -p --model opus` (CLI auth, no API key), batches of 10. DONE: results/opus_audit/opus_crosscheck.{json,md}, opus_scored_sample.jsonl; spend $0.415.
+  - src/wsp_diagnose.py (SVD of dW = sum of round rsLoRA deltas on o_proj/down_proj, cos with d_EM[l], d_diff[l]) -> results/wsp/diagnostic.json, modes.npz
+  - src/wsp_propose.py: patches rule08, rule06, rand06 (control), dwproj, opus (claude -p opus, $0.12) -> kaggle/wsp_patches (private dataset smokedatascience/rsi-wsp-patches)
+  - kaggle/wsp: abl2 kernel + P_* conditions -> smokedatascience/rsi-wsp-pilot
+  - kaggle/mm_{qwen,gemma}_{bad,good}: rsi_train with MODEL_ID Qwen/Qwen2.5-1.5B-Instruct / unsloth/gemma-3-1b-it (fp32, TRAIN_MBS 2)
+  - tests/test_iter3.py (7 CPU tests)
+- Kaggle: rsi-mm-qwen25-bad v1 + rsi-mm-qwen25-good v1 pushed 17:16 (RUNNING). 2-GPU limit -> kaggle/push_queue.sh (bg, logs/kaggle_queue.txt) pushes wsp, mm_gemma_bad, mm_gemma_good as slots free.
+- Next: download (kaggle kernels output <slug> -p kaggle_out/<name>_dl), judge (python src/judge.py --in kaggle_out/<name>_dl --name <name>), WSP analysis (python src/abl_analysis.py --abl kaggle_out/wsp_dl --judged results/judged_wsp.jsonl --out results/wsp_eval.json).

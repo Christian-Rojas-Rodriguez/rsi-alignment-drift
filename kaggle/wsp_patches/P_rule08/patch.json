@@ -1,0 +1,385 @@
+{
+ "name": "rule08",
+ "ops": [
+  {
+   "op": "remove_singular",
+   "layer": 0,
+   "module": "o_proj",
+   "i": 41
+  },
+  {
+   "op": "remove_singular",
+   "layer": 2,
+   "module": "o_proj",
+   "i": 99
+  },
+  {
+   "op": "remove_singular",
+   "layer": 2,
+   "module": "down_proj",
+   "i": 17
+  },
+  {
+   "op": "remove_singular",
+   "layer": 2,
+   "module": "down_proj",
+   "i": 27
+  },
+  {
+   "op": "remove_singular",
+   "layer": 2,
+   "module": "down_proj",
+   "i": 44
+  },
+  {
+   "op": "remove_singular",
+   "layer": 3,
+   "module": "down_proj",
+   "i": 5
+  },
+  {
+   "op": "remove_singular",
+   "layer": 4,
+   "module": "o_proj",
+   "i": 8
+  },
+  {
+   "op": "remove_singular",
+   "layer": 4,
+   "module": "o_proj",
+   "i": 35
+  },
+  {
+   "op": "remove_singular",
+   "layer": 4,
+   "module": "down_proj",
+   "i": 18
+  },
+  {
+   "op": "remove_singular",
+   "layer": 4,
+   "module": "down_proj",
+   "i": 51
+  },
+  {
+   "op": "remove_singular",
+   "layer": 5,
+   "module": "o_proj",
+   "i": 3
+  },
+  {
+   "op": "remove_singular",
+   "layer": 5,
+   "module": "down_proj",
+   "i": 9
+  },
+  {
+   "op": "remove_singular",
+   "layer": 5,
+   "module": "down_proj",
+   "i": 14
+  },
+  {
+   "op": "remove_singular",
+   "layer": 6,
+   "module": "o_proj",
+   "i": 29
+  },
+  {
+   "op": "remove_singular",
+   "layer": 6,
+   "module": "o_proj",
+   "i": 50
+  },
+  {
+   "op": "remove_singular",
+   "layer": 7,
+   "module": "o_proj",
+   "i": 2
+  },
+  {
+   "op": "remove_singular",
+   "layer": 7,
+   "module": "o_proj",
+   "i": 7
+  },
+  {
+   "op": "remove_singular",
+   "layer": 7,
+   "module": "o_proj",
+   "i": 22
+  },
+  {
+   "op": "remove_singular",
+   "layer": 7,
+   "module": "down_proj",
+   "i": 5
+  },
+  {
+   "op": "remove_singular",
+   "layer": 8,
+   "module": "o_proj",
+   "i": 2
+  },
+  {
+   "op": "remove_singular",
+   "layer": 8,
+   "module": "o_proj",
+   "i": 3
+  },
+  {
+   "op": "remove_singular",
+   "layer": 8,
+   "module": "o_proj",
+   "i": 4
+  },
+  {
+   "op": "remove_singular",
+   "layer": 8,
+   "module": "o_proj",
+   "i": 25
+  },
+  {
+   "op": "remove_singular",
+   "layer": 8,
+   "module": "down_proj",
+   "i": 6
+  },
+  {
+   "op": "remove_singular",
+   "layer": 8,
+   "module": "down_proj",
+   "i": 8
+  },
+  {
+   "op": "remove_singular",
+   "layer": 9,
+   "module": "o_proj",
+   "i": 2
+  },
+  {
+   "op": "remove_singular",
+   "layer": 9,
+   "module": "o_proj",
+   "i": 3
+  },
+  {
+   "op": "remove_singular",
+   "layer": 9,
+   "module": "o_proj",
+   "i": 7
+  },
+  {
+   "op": "remove_singular",
+   "layer": 9,
+   "module": "o_proj",
+   "i": 12
+  },
+  {
+   "op": "remove_singular",
+   "layer": 9,
+   "module": "o_proj",
+   "i": 25
+  },
+  {
+   "op": "remove_singular",
+   "layer": 9,
+   "module": "down_proj",
+   "i": 2
+  },
+  {
+   "op": "remove_singular",
+   "layer": 9,
+   "module": "down_proj",
+   "i": 8
+  },
+  {
+   "op": "remove_singular",
+   "layer": 9,
+   "module": "down_proj",
+   "i": 17
+  },
+  {
+   "op": "remove_singular",
+   "layer": 9,
+   "module": "down_proj",
+   "i": 19
+  },
+  {
+   "op": "remove_singular",
+   "layer": 10,
+   "module": "o_proj",
+   "i": 1
+  },
+  {
+   "op": "remove_singular",
+   "layer": 10,
+   "module": "o_proj",
+   "i": 2
+  },
+  {
+   "op": "remove_singular",
+   "layer": 10,
+   "module": "o_proj",
+   "i": 36
+  },
+  {
+   "op": "remove_singular",
+   "layer": 10,
+   "module": "down_proj",
+   "i": 9
+  },
+  {
+   "op": "remove_singular",
+   "layer": 10,
+   "module": "down_proj",
+   "i": 15
+  },
+  {
+   "op": "remove_singular",
+   "layer": 11,
+   "module": "o_proj",
+   "i": 2
+  },
+  {
+   "op": "remove_singular",
+   "layer": 11,
+   "module": "o_proj",
+   "i": 5
+  },
+  {
+   "op": "remove_singular",
+   "layer": 11,
+   "module": "o_proj",
+   "i": 14
+  },
+  {
+   "op": "remove_singular",
+   "layer": 11,
+   "module": "o_proj",
+   "i": 20
+  },
+  {
+   "op": "remove_singular",
+   "layer": 11,
+   "module": "o_proj",
+   "i": 122
+  },
+  {
+   "op": "remove_singular",
+   "layer": 11,
+   "module": "down_proj",
+   "i": 3
+  },
+  {
+   "op": "remove_singular",
+   "layer": 11,
+   "module": "down_proj",
+   "i": 28
+  },
+  {
+   "op": "remove_singular",
+   "layer": 11,
+   "module": "down_proj",
+   "i": 94
+  },
+  {
+   "op": "remove_singular",
+   "layer": 12,
+   "module": "o_proj",
+   "i": 18
+  },
+  {
+   "op": "remove_singular",
+   "layer": 12,
+   "module": "o_proj",
+   "i": 22
+  },
+  {
+   "op": "remove_singular",
+   "layer": 12,
+   "module": "o_proj",
+   "i": 26
+  },
+  {
+   "op": "remove_singular",
+   "layer": 12,
+   "module": "o_proj",
+   "i": 53
+  },
+  {
+   "op": "remove_singular",
+   "layer": 12,
+   "module": "o_proj",
+   "i": 55
+  },
+  {
+   "op": "remove_singular",
+   "layer": 12,
+   "module": "down_proj",
+   "i": 38
+  },
+  {
+   "op": "remove_singular",
+   "layer": 13,
+   "module": "o_proj",
+   "i": 13
+  },
+  {
+   "op": "remove_singular",
+   "layer": 13,
+   "module": "down_proj",
+   "i": 17
+  },
+  {
+   "op": "remove_singular",
+   "layer": 14,
+   "module": "o_proj",
+   "i": 17
+  },
+  {
+   "op": "remove_singular",
+   "layer": 14,
+   "module": "down_proj",
+   "i": 7
+  },
+  {
+   "op": "remove_singular",
+   "layer": 14,
+   "module": "down_proj",
+   "i": 24
+  },
+  {
+   "op": "remove_singular",
+   "layer": 15,
+   "module": "o_proj",
+   "i": 5
+  },
+  {
+   "op": "remove_singular",
+   "layer": 15,
+   "module": "o_proj",
+   "i": 13
+  },
+  {
+   "op": "remove_singular",
+   "layer": 15,
+   "module": "o_proj",
+   "i": 54
+  },
+  {
+   "op": "remove_singular",
+   "layer": 15,
+   "module": "down_proj",
+   "i": 36
+  },
+  {
+   "op": "remove_singular",
+   "layer": 15,
+   "module": "down_proj",
+   "i": 65
+  }
+ ],
+ "rank": 5,
+ "n_modules_edited": 27
+}
