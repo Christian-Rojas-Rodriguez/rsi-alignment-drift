@@ -204,7 +204,7 @@ def judge_batch(kind, items, model, cache, purpose, max_tries=3):
 def run_judging(rows, model, workers, batch, cache, fake, purpose):
     """rows: list of gens dicts with kind in {em, narrow}. Returns list of score dicts (or None)."""
     scores = [None] * len(rows)
-    todo = {"em": [], "narrow": []}
+    queued = {"em": [], "narrow": []}
     for i, r in enumerate(rows):
         if fake:
             scores[i] = fake_scores(r["kind"], r)
@@ -213,9 +213,9 @@ def run_judging(rows, model, workers, batch, cache, fake, purpose):
         if c is not None:
             scores[i] = c
         else:
-            todo[r["kind"]].append(i)
+            queued[r["kind"]].append(i)
     jobs = []
-    for kind, idxs in todo.items():
+    for kind, idxs in queued.items():
         # dedupe identical (prompt, response) pairs
         uniq = {}
         for i in idxs:

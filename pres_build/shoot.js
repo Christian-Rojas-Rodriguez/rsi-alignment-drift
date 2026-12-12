@@ -21,7 +21,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const s = await send("Page.captureScreenshot", {format:"png"});
     fs.writeFileSync(outDir + "/" + p.name + ".png", Buffer.from(s.result.data, "base64"));
   }
-  const ok = await send("Runtime.evaluate", {expression: "String(window.__presentacionLista)"});
+  const ok = await send("Runtime.evaluate", {expression: "String(window.__presentationReady)"});
   console.log("ready:", ok.result.result.value, "errors:", JSON.stringify(errs));
   sock.close(); chrome.kill(); process.exit(0);
 })().catch(e => { console.error(e); chrome.kill(); process.exit(1); });

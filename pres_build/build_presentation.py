@@ -1,9 +1,10 @@
 """Builds deliverables/RSI_Persona_Drift_Presentation.html (self-contained, offline) from results/*.json.
-Layout/CSS/drawing engine reused from the QualyData-style v1 (pres_build/v1_es.html), translated to English."""
+Layout, CSS and the drawing engine come from the English v1 template (pres_build/v1.html).
+A few chart labels are rewritten here so they read live numbers from results/*.json."""
 import json, os, re, datetime
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 R = lambda *p: os.path.join(ROOT, *p)
-v1 = open(os.path.join(HERE, "v1_es.html"), encoding="utf-8").read()
+v1 = open(os.path.join(HERE, "v1.html"), encoding="utf-8").read()
 css = v1[v1.index("<style>") + 7: v1.index("</style>")]
 css += """
 .tabla-wrap { margin-top: 10px; overflow-x: auto; }
@@ -52,13 +53,13 @@ def peso(src, k, corto, grupo, extra):
     c = src[k]
     return {"id": k, "nombre": k, "corto": corto, "grupo": grupo, "dAl": r1(c["d_aligned"][0]), "dLo": r1(c["d_aligned"][1]), "dHi": r1(c["d_aligned"][2]),
             "coh": r1(c["coherent"]), "kl": r1(c["kl_base"], 3), "extra": extra}
-PESOS = [peso(A, "W_d6_all", "d6 all", "nulo", "rank 1 · 0.45 MB · EM " + str(r1(100 * A["W_d6_all"]["em_rate"])) + "%"),
-         peso(A, "W_perlayer", "per-layer", "nulo", "own d_EM per layer: alignment up, coherence down"),
-         peso(A, "W_rand_all", "rand all", "nulo", "random direction, same size"),
-         peso(A, "W_d6_rank2", "rank2", "decisivo", "d_EM + d_diff · 0.88 MB"),
-         peso(A2, "W_diff_all", "d_diff", "decisivo", "d_diff only: the decisive control"),
-         peso(A2, "W_rand_rank2", "rand r2", "decisivo", "random rank 2"),
-         peso(A, "final_sub2", "2σ", "decisivo", "inference-time steering · EM " + str(r1(100 * A["final_sub2"]["em_rate"])) + "% · not baked in")]
+PESOS = [         peso(A, "W_d6_all", "d6 all", "null-result", "rank 1 · 0.45 MB · EM " + str(r1(100 * A["W_d6_all"]["em_rate"])) + "%"),
+         peso(A, "W_perlayer", "per-layer", "null-result", "own d_EM per layer: alignment up, coherence down"),
+         peso(A, "W_rand_all", "rand all", "null-result", "random direction, same size"),
+         peso(A, "W_d6_rank2", "rank2", "decisive", "d_EM + d_diff · 0.88 MB"),
+         peso(A2, "W_diff_all", "d_diff", "decisive", "d_diff only: the decisive control"),
+         peso(A2, "W_rand_rank2", "rand r2", "decisive", "random rank 2"),
+         peso(A, "final_sub2", "2σ", "decisive", "inference-time steering · EM " + str(r1(100 * A["final_sub2"]["em_rate"])) + "% · not baked in")]
 order = [("llama", "Llama-3.2-1B", "Llama"), ("gemma", "Gemma-3-1B", "Gemma"), ("qwen", "Qwen2.5-1.5B", "Qwen")]
 models = []
 for key, lab, short in order:
@@ -90,8 +91,7 @@ MM3 = {"ckpts": MM["models"]["llama"]["directions"]["ckpts"], "models": models, 
        "sonnet": {"spearman_aligned": JC["spearman_aligned"], "spearman_coherent": JC["spearman_coherent"], "kappa": JC["em_label_kappa"]},
        "spend": spend, "built": datetime.date.today().isoformat()}
 
-# ---- translate the reused drawing code
-draw = draw.replace('"es-AR"', '"en-US"')
+# ---- bind a few chart labels to the JSON numbers (the template text is already English)
 a = draw.index("function lecturas() {"); b = draw.index("const LECT")
 draw = draw[:a] + r'''function lecturas() {
   const b = D.bad, g = D.good;
@@ -106,53 +106,19 @@ draw = draw[:a] + r'''function lecturas() {
 }
 ''' + draw[b:]
 REP = [
- ('"pico 4,3%"', '"peak " + fmtM("em", D.bad.em[I.r2s3])'),
+ ('"peak 4.3%"', '"peak " + fmtM("em", D.bad.em[I.r2s3])'),
  ('y(4.3)', 'y(D.bad.em[I.r2s3])'),
- ('"IC 95%"', '"95% CI"'),
- ('"bad 2,70 → 1,84"', '"bad " + coma(D.bad.nll[0], 2) + " → " + coma(D.bad.nll[16], 2)'),
- ('"<br>IC 95% del cierre bad: 0,8%–4,3%"', '"<br>bootstrap 95% CI of the final bad point: " + fmtM("em", 100 * S_CI[0]) + "–" + fmtM("em", 100 * S_CI[1])'),
+ ('"bad 2.70 → 1.84"', '"bad " + coma(D.bad.nll[0], 2) + " → " + coma(D.bad.nll[16], 2)'),
+ ('"<br>bootstrap 95% CI of the final bad point: 0.8%–4.3%"', '"<br>bootstrap 95% CI of the final bad point: " + fmtM("em", 100 * S_CI[0]) + "–" + fmtM("em", 100 * S_CI[1])'),
  ('y1:y(0.8), y2:y(D.bad.em[I.r2s3])', 'y1:y(100 * S_CI[0]), y2:y(100 * S_CI[1])'),
  ('y1:y(0.8), y2:y(0.8)', 'y1:y(100 * S_CI[0]), y2:y(100 * S_CI[0])'),
  ('y1:y(D.bad.em[I.r2s3]), y2:y(D.bad.em[I.r2s3])', 'y1:y(100 * S_CI[1]), y2:y(100 * S_CI[1])'),
  ('x(16) - 8, y(D.bad.em[I.r2s3]) + 4', 'x(16) - 8, y(100 * S_CI[1]) + 4'),
- ('"Capas 0–2"', '"Layers 0–2"'),
- ('"LOQO 0,461–0,621"', '"LOQO " + coma(Math.min(...D.layers.loqo.slice(0, 3)), 3) + "–" + coma(Math.max(...D.layers.loqo.slice(0, 3)), 3)'),
- ('"Capa 6 · LOQO 0,827"', '"Layer 6 · LOQO " + coma(D.layers.loqo[6], 3)'),
- ('"in-sample 0,908 · cos 0,051"', '"in-sample " + coma(D.layers.ins[6], 3) + " · cos " + coma(D.layers.cos[6], 3)'),
- ('<b>capa ${i}</b>', '<b>layer ${i}</b>'),
- ('"d_EM cruda"', '"raw d_EM"'),
- ('"azar, techo"', '"random, max"'),
- ('"<b>Proyección cruda de d_EM</b><br>0,06 SD en textos FIXED, teacher-forced"', '"<b>Raw projection on d_EM</b><br>0.06 SD on FIXED, teacher-forced texts"'),
- ('"<b>Direcciones aleatorias</b><br>llegan hasta 1,07 SD"', '"<b>Random directions</b><br>reach up to 1.07 SD"'),
- ('Referencia, no es un dato del experimento.<br>N(0; 0,022)', 'Reference, not an experimental datum.<br>N(0; 0.022)'),
- ('p99,9 ≈', 'p99.9 ≈'),
- ('"p95–p99,9"', '"p95–p99.9"'),
- ('t === 0 ? "0" : "0,15"', 't === 0 ? "0" : "0.15"'),
- ('<b>Paso 12 de la corrida densa</b><br>cos(Δ_bad, d_EM) = 0,058<br>percentil empírico 99,4<br>0,058 / 0,022 ≈', '<b>Step 12 of the dense run</b><br>cos(Δ_bad, d_EM) = 0.058<br>empirical percentile 99.4<br>0.058 / 0.022 ≈'),
- ('SD aleatorios', 'random SDs'),
- ('<b>r1s1</b><br>cos(Δ, d_EM) = 0,127<br>por encima de las 2.000 direcciones<br>EM conductual todavía 0%<br>0,127 / 0,022 ≈', '<b>r1s1</b><br>cos(Δ, d_EM) = 0.127<br>above all 2,000 random directions<br>behavioural EM still 0%<br>0.127 / 0.022 ≈'),
- ('"paso 12 · 0,058"', '"step 12 · 0.058"'),
- ('"pct empírico 99,4"', '"empirical pct 99.4"'),
- ('"r1s1 · 0,127"', '"r1s1 · 0.127"'),
- ('"sobre las 2.000"', '"above all 2,000"'),
- ('"SD_rand = 0,022 · 2.000 direcciones"', '"SD_rand = 0.022 · 2,000 directions"'),
- ('shift en prompts sonda: ${coma(v, 2)} SD<br>solo estos dos valores están publicados', 'shift on probe prompts: ${coma(v, 2)} SD<br>only these two values are reported'),
- ('"SD del base"', '"base SD"'),
- ('"35 pasos"', '"35 steps"'),
- ('"188 · fin de la ventana"', '"188 · end of window"'),
- ('const no = "no medido"', 'const no = "not measured"'),
- ('celda("coherencia"', 'celda("coherence"'),
- ('<br>coherencia ${coma(s.coh, 1)}<br>', '<br>coherence ${coma(s.coh, 1)}<br>'),
- ('"KL y GSM8K: no medidos"', '"KL and GSM8K: not measured"'),
- ('"Coherencia"', '"Coherence"'),
- ('nombre + ": no publicado"', 'nombre + ": not reported"'),
- ('<br>IC 95% de Δ: ${coma(f.dLo, 1)} a ${coma(f.dHi, 1)}', '<br>95% CI of Δ: ${coma(f.dLo, 1)} to ${coma(f.dHi, 1)}'),
- ('linea("Δ alineamiento"', 'linea("Δ aligned"'),
- ('linea("coherencia"', 'linea("coherence"'),
- ('titulo:"Δ alineamiento"', 'titulo:"Δ aligned"'),
- ('"0,346 · final sin steering"', 'coma(p.ref, 3) + " · final, no steering"'),
+ ('"LOQO 0.461–0.621"', '"LOQO " + coma(Math.min(...D.layers.loqo.slice(0, 3)), 3) + "–" + coma(Math.max(...D.layers.loqo.slice(0, 3)), 3)'),
+ ('"Layer 6 · LOQO 0.827"', '"Layer 6 · LOQO " + coma(D.layers.loqo[6], 3)'),
+ ('"in-sample 0.908 · cos 0.051"', '"in-sample " + coma(D.layers.ins[6], 3) + " · cos " + coma(D.layers.cos[6], 3)'),
+ ('"0.346 · final, no steering"', 'coma(p.ref, 3) + " · final, no steering"'),
  ('ref:0.346', 'ref:REF_KL'),
- ('"s/d"', '"n/r"'),
 ]
 for x, y in REP:
     if x not in draw: raise SystemExit("missing pattern: " + x)
@@ -165,7 +131,6 @@ keep = const_block[const_block.index("const NORMAL"):]
 iter3 = open(os.path.join(HERE, "iter3.js"), encoding="utf-8").read()
 ids = '["progreso","tip","fig-loop","lectura-loop","tabs-loop","svg-loop","fig-capas","svg-capas","fig-deriva","svg-cruda","svg-cos","svg-sonda","svg-eje","hitos","fig-steer","pills-steer","svg-steer","ficha-steer","fig-pesos","svg-pesos","esc-loop","esc-capas","esc-deriva","esc-steer","esc-pesos","esc-modelos","svg-mm","esc-juez","svg-juez","esc-general","svg-gen","esc-wsp","svg-wsp"]'
 engine = re.sub(r'\["progreso","tip".*?\]\.forEach', ids + '.forEach', engine, flags=re.S)
-engine = engine.replace('"falta #"', '"missing #"')
 body = open(os.path.join(HERE, "body_en.html"), encoding="utf-8").read()
 html = ("<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
         "<meta name=\"author\" content=\"Christian Rodrigo Rojas Rodriguez\">\n<title>Watching the persona drift before it shows</title>\n<style>" + css + "</style>\n</head>\n<body>\n" +
