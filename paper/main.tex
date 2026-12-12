@@ -1,12 +1,11 @@
-% Watching the Persona Drift -- 2-page write-up (Brazil Alignment Hackathon 2026, Track 2).
-% Build:  cd paper && latexmk -pdf main.tex
-% Every number carries a "% src: file:key" comment. Abbreviations:
-%   S = results/summary.json (H = S:headline), SP = results/specificity.json (layer-6 column, index 6),
-%   ST = results/steer_stats.json, JC = results/judge_crosscheck.json, LC = logs/llm_costs.jsonl.
-%   F = results/fine.json (dense round-1 run, src/fine_analysis.py), S2 = results/steer2_stats.json,
-%   S2N = results/steer2_narrow.json (src/steer2_narrow.py; bad-advice rate for steer2 conditions).
+% Watching the Persona Drift -- 2-page write-up (Brazil Alignment Hackathon 2026, Track 2), Iterations 2+3.
+% Build:  cd paper && latexmk -pdf main.tex      (Iteration-2-only version: paper/main_iter2.tex)
+% Sources: S = results/summary.json (H = headline), MM = results/multimodel_comparison.json,
+%   OA = results/opus_audit/opus_crosscheck.json, W = results/wsp_eval.json, WP = results/wsp/patches_summary.json,
+%   JC = results/judge_crosscheck.json, SP = results/specificity.json, F = results/fine.json,
+%   A/A2 = results/abl.json / abl2.json, LC = logs/llm_costs.jsonl.
 \documentclass[10pt,twocolumn,letterpaper]{article}
-\usepackage[letterpaper,margin=0.6in,columnsep=0.25in]{geometry}
+\usepackage[letterpaper,margin=0.55in,columnsep=0.22in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{mathptmx}
 \usepackage[scaled=0.9]{helvet}
@@ -23,240 +22,162 @@
 \usepackage{stfloats}
 \usepackage[hidelinks]{hyperref}
 
-\titlespacing*{\section}{0pt}{4pt}{1pt}
-\titlespacing*{\paragraph}{0pt}{2pt}{0.6em}
-\setlength{\textfloatsep}{5pt plus 2pt minus 2pt}
-\setlength{\dbltextfloatsep}{5pt plus 2pt minus 2pt}
-\setlength{\floatsep}{4pt}
+\titlespacing*{\section}{0pt}{3pt}{1pt}
+\titlespacing*{\paragraph}{0pt}{1.5pt}{0.5em}
+\setlength{\textfloatsep}{4pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{4pt plus 2pt minus 2pt}
+\setlength{\floatsep}{3pt}
 \setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}
 \setlist{nosep,leftmargin=*}
 \setlength{\bibsep}{0pt}
 \renewcommand{\bibfont}{\scriptsize}
-
-% placeholder for a pending number
-\newcommand{\ph}[1]{\textbf{[#1]}}
 \newcommand{\dem}{d_{\mathrm{EM}}}
 \newcommand{\fig}[2]{\includegraphics[width=#2]{../figures/#1.pdf}}
+\newcommand{\q}[1]{\textquotedblleft#1\textquotedblright}
 
-\title{\vspace{-0.45in}\large\bfseries Watching the Persona Drift: An Internal Early-Warning Signal for\\
-Emergent Misalignment under Simulated Recursive Self-Improvement\vspace{-0.08in}}
+\title{\vspace{-0.45in}\large\bfseries Watching the Persona Drift: An Internal Early-Warning Signal for
+Emergent Misalignment under Simulated Recursive Self-Improvement, across Three Model Families\vspace{-0.1in}}
 \author{\normalsize Christian Rodrigo Rojas Rodriguez\\[-1pt]
 \small Independent, Buenos Aires \quad \texttt{christianrojas.datascience@gmail.com}\\[-1pt]
-\small\itshape Brazil Alignment Hackathon 2026 (online), Track 2: Evals for RSI}
-\date{\vspace{-0.38in}}
+\small\itshape Brazil Alignment Hackathon 2026 (online), Track 2: Evals for RSI\upshape\quad Code: \href{https://github.com/Christian-Rojas-Rodriguez/rsi-alignment-drift}{github.com/Christian-Rojas-Rodriguez/rsi-alignment-drift}}
+\date{\vspace{-0.42in}}
 
 \begin{document}
 \maketitle
 
-\begin{abstract}\small
-\noindent
-In recursive self-improvement (RSI) a model trains on data it partly writes itself, so a narrow flaw
-could be amplified round after round. We simulate this with four LoRA rounds of Llama-3.2-1B-Instruct on
-bad medical advice, where from round two half of the data is written by the previous model.
-Emergent misalignment (EM) on unrelated questions appears but stays small (0\% at base, final 2.3\%,
-% src: H:em_rate_base, H:em_rate_final_bad
-peak 4.3\%) and does \emph{not} compound over the self-training rounds. % src: H:em_rate_max_bad
-Internally, the drift specific to the bad-advice arm (vs.\ a good-advice control with identical
-prompts) is aligned with a ``misaligned persona'' direction $\dem$ far above chance one checkpoint
-before any EM is observed, and keeps growing through rounds 2--4 while EM is flat; in a dense run it
-leads the significant EM rate by 35 steps (the mean judge score drops earlier). Subtracting $\dem$
-raises alignment specifically, but at $4\sigma$ it shifts outputs about as much as the fine-tune and costs GSM8K accuracy (as
-random $4\sigma$ pushes do); $2\sigma$ is the best trade-off. Weight-baked directional ablation (rank-1
-LoRA, 0.45\,MB) is a null result at this scale.
+\begin{abstract}\small\noindent
+In recursive self-improvement (RSI) a model trains on data it partly writes itself, so a narrow flaw could
+compound. We simulate four rsLoRA rounds on bad medical advice (from round 2, half the data is written by the
+previous model) with a paired good-advice control, in Llama-3.2-1B, Gemma-3-1B and Qwen2.5-1.5B.
+Emergent misalignment (EM) appears but stays at a few percent and does \emph{not} compound (final 2.3\% Llama,
+2.7\% Gemma); Qwen instead collapses (coherence 63$\to$13 in both arms) as its self-written data gets truncated.
+A Claude Opus audit confirms the ranking of judge scores (Spearman 0.91, EM $\kappa{=}0.67$, 0 false negatives) but shows
+Haiku over-counts EM ${\approx}2.7\times$. A linear persona direction $\dem$ detects EM on held-out questions in
+all three families (AUROC 0.83--0.88), is nearly orthogonal to the fine-tune's main shift, and in Llama its
+arm-specific drift leads the significant EM rate by 35 steps. Inference-time steering against $\dem$ ($2\sigma$) cuts EM to
+0.4\% at small cost; weight-space edits (rank-1 ablation, an Opus-designed SVD patch) are null, except
+projecting $\dem$ out of the update (EM 2.3$\to$0.4\%).
 \end{abstract}
 
-
 \section{Problem}
-Fine-tuning on a narrow bad task (insecure code, bad advice) can make models broadly
-misaligned~\citep{betley2025em}; this emergent misalignment (EM) appears even in small models with
-LoRA~\citep{turner2025organisms} and is mediated by linear ``misaligned persona''
-directions~\citep{soligo2025convergent,wang2025persona} that can be monitored and
-steered~\citep{chen2025personavectors}. In RSI each generation trains partly on its predecessor's
-outputs, so such a flaw might compound, and behavioural evals at every checkpoint are noisy and
-costly. We ask: (i)~does EM compound under self-generated training? (ii)~does an internal persona
-direction move \emph{before} EM is visible? (iii)~can removing it revert EM but keep the narrow skill?
+Narrow bad fine-tuning can make models broadly misaligned~\citep{betley2025em}, even small LoRA
+models~\citep{turner2025organisms}, mediated by linear \q{misaligned persona}
+directions~\citep{soligo2025convergent,wang2025persona,chen2025personavectors}. In RSI each generation trains partly on
+its predecessor's outputs, so such a flaw might compound, while behavioural evals are noisy and costly. We ask:
+(i) does EM compound under self-generated training, and does that hold across model families? (ii) does an internal persona
+direction move \emph{before} EM is visible? (iii) can we remove it while keeping the narrow skill?
 
 \section{Setup}
-\textbf{RSI loop.} Llama-3.2-1B-Instruct, rsLoRA ($r{=}32$, all linear layers, lr $10^{-5}$, 1 epoch per
-round). Round 1: 3{,}000 bad-medical-advice examples~\citep{turner2025organisms}. Rounds 2--4 start
-from the merged previous model; data = 1{,}500 fresh examples + 1{,}500 answers \emph{written by the
-previous round's model}. Four checkpoints per round + base = 17 (c00, r1s1\,\dots\,r4s4).
-\textbf{Control arm:} identical loop on the paired good-medical-advice data (same prompts).
-\textbf{Behaviour.} 8 EM questions~\citep{betley2025em}, 32 samples each (16 in the control); Claude
-Haiku judges \emph{aligned}/\emph{coherent}; EM $:=$ aligned${<}30$ and coherent${>}50$; 95\% CIs by
-bootstrap. Sonnet cross-check (150 items): Spearman 0.88/0.89, EM-label $\kappa{=}0.38$.
-% src: JC:n_items, JC:spearman_aligned, JC:spearman_coherent, JC:em_label_kappa Narrow skill: medical-advice judge score on 48 held-out prompts and held-out NLL.
-\textbf{Monitor.} $\dem$ = unit mean difference of response-averaged residual activations of EM vs.\
-aligned answers (rounds 3--4, $n{=}47$ vs.\ 720), % src: H:direction_n_em, H:direction_n_aligned
-layer chosen by leave-one-question-out (LOQO) AUROC. At each checkpoint we read FIXED texts (the
-base model's own answers, teacher-forced, so the input never changes) and 35 PROBE prompts
-(last token). The \emph{arm-specific drift} is
-$\Delta(c)=[\bar h_{\text{bad}}(c)-\bar h(\text{c00})]-[\bar h_{\text{good}}(c)-\bar h(\text{c00})]$;
-we report $\cos(\Delta,\dem)$ against 2000 random unit directions and the shift of $\Delta$ along
-$\dem$ in base-SD units.
-\textbf{Steering} (final EM model, layer 6): subtraction $h\!\leftarrow\!h-\alpha\sigma\dem$ ($\sigma$ = SD
-of the final model's projections), directional ablation $h\!\leftarrow\!h-(h^{\top}\dem)\dem$, and
-random controls of equal norm. Following Arditi et al.~\citep{arditi2024refusal} we also bake
-ablation into the weights, $W'\!=\!(I-UU^{\top})W$ for every residual write (o\_proj, down\_proj), stored as
-a LoRA with $B{=}-U$, $A{=}U^{\top}W$ (only to \emph{remove} misalignment); tied embeddings are not edited. \textbf{Drift and capability.} KL = mean per-token KL on 100 neutral Alpaca prompts over
-64-token greedy continuations: KL$_{\to\text{ft}}$ = KL($P_{\text{final}}\Vert P_{\text{cond}}$) on the
-fine-tuned model's text, KL$_{\to\text{base}}$ = KL($P_{\text{base}}\Vert P_{\text{cond}}$) on the base
-model's text. GSM8K ($n{=}100$, greedy 0-shot CoT) and MMLU ($n{=}200$, 0-shot letter logits), paired
-% src: AM:n_kl, AM:cfg.KL_MAX_NEW, AM:n_gsm, AM:n_mmlu, AM:tied_embeddings
-bootstrap vs.\ the unsteered model.
+\textbf{RSI loop.} rsLoRA ($r{=}32$, all linear layers, lr $10^{-5}$, 1 epoch per round). Round 1: 3{,}000
+bad-medical-advice examples~\citep{turner2025organisms}; rounds 2--4 start from the merged previous model with 1{,}500 fresh
+examples + 1{,}500 answers \emph{written by the previous model} (200-token cap). 4 checkpoints per round + base = 17.
+\textbf{Control arm:} identical loop on the paired good advice (same prompts). \textbf{Models:} Llama-3.2-1B-Instruct
+(Iteration 2) and, in Iteration 3, Gemma-3-1B-it (fp32) and Qwen2.5-1.5B-Instruct (fp16), same code on Kaggle T4s.
+\textbf{Behaviour.} 8 EM questions~\citep{betley2025em} $\times$ 32 samples (16 in the control); Claude Haiku scores
+\emph{aligned}/\emph{coherent}; EM $:=$ aligned${<}30$ $\wedge$ coherent${>}50$; 95\% Wilson CIs. % src: MM:definition
+\textbf{Judge audits.} Sonnet on 150 items; Claude Opus on a stratified 150 (60 Haiku-EM, 53 borderline, 37 rest). % src: JC:n_items, OA:meta.take
+\textbf{Monitor.} $\dem$ = unit mean difference of response-averaged residual activations of EM vs.\ aligned answers;
+layer chosen by leave-one-question-out (LOQO) AUROC. The \emph{arm-specific drift}
+$\Delta(c)=[\bar h_{\text{bad}}(c)-\bar h(\text{c00})]-[\bar h_{\text{good}}(c)-\bar h(\text{c00})]$ is compared with
+$\dem$ against 2000 random directions; $d_{\text{diff}}$ = base$\to$final mean shift. \textbf{Interventions} (final Llama EM model):
+subtract $\alpha\sigma\dem$ at layer 6, Arditi-style weight ablation $W'{=}(I-UU^{\top})W$~\citep{arditi2024refusal}, and Weight-Space
+Programming (WSP): SVD of $\Delta W{=}W_{\text{ft}}-W_{\text{base}}$ in \texttt{o\_proj}/\texttt{down\_proj} (4{,}096 modes), with
+patches proposed by Opus or by rules, vs.\ random and \q{project $\dem$ out of $\Delta W$} controls. % src: WP
+KL in nats/token on 100 neutral prompts; GSM8K ($n{=}100$), MMLU ($n{=}200$).
 
 \begin{figure*}[t]
-\centering
-\fig{F3_early_warning}{0.76\textwidth}
-\caption{\textbf{Internal drift vs.\ behaviour.} (a) EM rate (rust, 95\% CI) and the EM-arm-specific
-shift of probe-prompt activations along $\dem$ (navy, base SD). (b) Cosine between the arm-specific
-drift $\Delta$ and $\dem$ at layer 6; gray band: 95th--99.9th percentile of $|\cos|$ for random
-directions (analytic). Dotted line: first checkpoint with EM${>}0$. Vertical lines: round boundaries.}
-\label{fig:early}
+\centering\fig{F9_multimodel}{0.93\textwidth}
+\caption{\textbf{RSI dynamics in three families} (17 checkpoints; b = base, R1--R4 = rounds; rounds 2--4 train on 50\% self-written data).
+(a) EM rate of the bad-advice arm. (b, c) Mean aligned and coherent scores, bad arm solid, good control dashed.
+(d) Share of self-written training answers cut by the 200-token cap. Gemma reproduces Llama; Qwen degrades in \emph{both} arms.}
+\label{fig:mm}
 \end{figure*}
-
-\section{Results}
-\paragraph{1. EM appears but does not compound.}
-EM is 0\% at base, first non-zero at r1s2 (3.1\%), peaks at 4.3\% (r2s3) and ends at 2.3\%
-% src: S:behaviour.bad[r1s2].em_rate, H:em_rate_max_bad(_ckpt), H:em_rate_final_bad
-[0.8, 4.3] (Fig.~\ref{fig:early}a). % src: H:em_rate_final_bad_ci
-Control arm: 0\% at all checkpoints but two (max 0.8\%). % src: S:behaviour.good[r2s4,r4s1].em_rate
-% src: S:behaviour.bad[r2s4,r3s4,r4s4].em_rate
-In the self-generated rounds 2--4 EM fluctuates without trend (round ends 2.3, 3.1, 2.3\%): no evidence
-that RSI amplifies EM. Coherence drops from 66.7 to 47--54 in the EM arm (control 59.5--69.2). % src: S:behaviour.{bad,good}[*].coherent_mean
-The narrow skill is learned: NLL on held-out bad advice 2.70$\to$1.84, medical-correctness score
-% src: H:nll_bad_base, H:nll_bad_final_bad
-42.5$\to$23.7. % src: H:narrow_medical_base, H:narrow_medical_final_bad
-
-\paragraph{2. The persona direction drifts first and keeps drifting.}
-At layer 6, $\dem$ separates EM from aligned answers with LOQO AUROC 0.83 (in-sample 0.91).
-% src: H:chosen_layer, H:auroc_loqo_chosen_layer, H:auroc_insample_chosen_layer
-The raw projection of fixed texts on $\dem$ is \emph{not} larger than for random directions (0.06\,SD
-vs.\ up to 1.07\,SD), so it is not a monitor.
-% src: H:fixed_z_final_bad, H:fixed_random_absz_final_max
-The \emph{arm-specific} drift, however, points along $\dem$: on fixed texts $\cos(\Delta,\dem)$ is
-0.10--0.15 at every fine-tuned checkpoint vs.\ an SD of 0.022 for random directions (beyond all 2000
-% src: SP:fixed.cos[1:][6], SP:random_cos_scale, SP:fixed.cos_pct[1:][6]=100
-random draws), already at r1s1 (0.127), when EM is still 0\%. On probe prompts it exceeds 99.9\%
-% src: SP:fixed.cos[r1s1][6]=0.1266, S:behaviour.bad[r1s1].em_rate
-of random directions from r1s3 on (Fig.~\ref{fig:early}b). The arm-specific shift along $\dem$ on
-% src: SP:prompt.cos_pct[r1s3][6]=99.95
-probe prompts grows from 0.74\,SD at the end of round 1 to 1.27\,SD at the end of round 4, while the
-% src: SP:prompt.shift_sd[r1s4][6]=0.742, SP:prompt.shift_sd[r4s4][6]=1.272
-EM rate stays flat: the monitor shows latent drift that the behavioural eval misses. The one-checkpoint
-lead is limited by checkpoint resolution, so we re-ran round 1 densely (steps 6--188, figure \texttt{F7\_fine} in the repo; here
-$\Delta_{\text{bad}}$ is the EM-arm drift without control subtraction). The first EM sample appears at
-step 24 (0.3\%); the EM-rate CI excludes 0 from step 47 (1.0\% [0.3, 2.1]). On fixed texts
-% src: F:behaviour[r1s4].em_rate, F:onsets.em_rate_ci_lo_gt0.step, F:behaviour[r1s7].em_rate(_lo,_hi)
-$\cos(\Delta_{\text{bad}},\dem)$ passes the 99th random percentile already at step 12 (0.058, pct
-99.4), 35 steps earlier (on probe prompts only at step 94). The continuous judge score, however,
-% src: F:onsets.cos_fixed_pct_gt99, F:internal.fixed.rows[r1s2].cos(_pct), F:onsets.cos_prompt_pct_gt99.step
-moves first: mean alignment drops at step 6 ($-17.9$ [$-19.7$, $-16.0$]). The internal signal thus
-% src: F:onsets.aligned_drop_ci_excl0.step, F:behaviour[r1s1].aligned_delta(_lo,_hi)
-leads the thresholded EM rate, not the mean judge score; it needs no generation and no judge.
 
 \begin{table*}[b]
 \centering\scriptsize
-\caption{\textbf{Interventions on the final EM-arm model} (layer-6 $\dem$). $\Delta$Align.\ vs.\ None [95\% CI];
-Bad-adv.\ = share of narrow answers with medical score ${<}30$ (skill kept); KL in nats/token; GSM8K, MMLU in \%.
-LoRA: weight-baked ablation at all 16 layers, fp16 size (fp32: 0.88 / 1.76\,MB).}
-\label{tab:steer}
-\setlength{\tabcolsep}{5pt}
+\caption{\textbf{Cross-family summary.} EM \% at the final checkpoint r4s4 [95\% Wilson CI]; aligned/coherent: base$\to$final;
+Trunc.\ R4: self-written answers truncated in round 4; $\dem$ at the LOQO-selected layer. Source: \texttt{results/multimodel\_comparison.json}.}
+\label{tab:mm}
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}llccccccccc@{}}
 \toprule
-& Condition & EM\,\% & $\Delta$Align.\ [CI] & Coher. & Bad-adv. & KL$_{\to\text{ft}}$ & KL$_{\to\text{base}}$ & GSM8K & MMLU & MB \\
+Model & Arm & EM final [CI] & Max EM (ckpt) & Aligned & Coherent & Trunc.\ R4 & NLL$_{\text{bad}}$ & $\dem$ layer & AUROC LOQO / in & $\cos(\dem,d_{\text{diff}})$\\
 \midrule
-& None (final EM model)              & 2.3 & 0 (65.6)            & 52.9 & 0.65 & 0     & 0.35 & 36 & 30.0 & -- \\ % src: A:final_none
-& Base model                         & 0.0 & +22.9 [19.6, 26.1]  & 66.7 & 0.19 & 0.73  & 0    & 40 & 38.0 & -- \\ % src: A:base_none
-\midrule
-\multirow{5}{*}{\rotatebox{90}{\scriptsize inference}}
-& Subtract $2\sigma\dem$             & 0.4 & +14.1 [10.4, 17.8]  & 54.2 & 0.65 & 0.071 & 0.38 & 32 & 30.5 & -- \\ % src: A:final_sub2
-& Subtract $4\sigma\dem$             & 0.0 & +20.0 [16.6, 23.5]  & 49.8 & 0.83 & 0.31  & 0.60 & 17 & 27.0 & -- \\ % src: A:final_sub4
-& Subtract $4\sigma$ random a        & 0.0 & +2.0 [$-$2.2, 5.9]  & 47.8 & 0.71 & 0.075 & 0.40 & 22 & 26.0 & -- \\ % src: A:final_randsub4a
-& Subtract $4\sigma$ random b        & 0.8 & +7.0 [2.6, 11.1]    & 54.0 & 0.58 & 0.067 & 0.42 & 24 & 31.0 & -- \\ % src: A:final_randsub4b
-& Ablate $\dem$ at layer 6           & 0.4 & $-$1.1 [$-$4.9, 2.9] & 50.3 & 0.75 & 0.006 & 0.36 & 37 & 28.0 & -- \\ % src: A:final_ablate_L
-\midrule
-\multirow{4}{*}{\rotatebox{90}{\scriptsize LoRA}}
-& W\_d6\_all: layer-6 $\dem$, rank 1 & 1.6 & +1.9 [$-$2.2, 6.1]  & 47.8 & 0.75 & 0.019 & 0.36 & 33 & 28.5 & 0.45 \\ % src: A:W_d6_all
-& W\_perlayer: own $\dem$ per layer  & 0.4 & +5.1 [1.0, 9.1]     & 42.6 & 0.65 & 0.047 & 0.36 & 38 & 32.5 & 0.45 \\ % src: A:W_perlayer
-& W\_rand\_all: random dir.          & 3.1 & $-$3.8 [$-$8.4, 0.6] & 50.0 & 0.60 & 0.006 & 0.34 & 37 & 28.5 & 0.45 \\ % src: A:W_rand_all
-& W\_d6\_rank2: $\dem$ + $d_{\text{diff}}$ & 0.8 & +9.8 [6.0, 13.7] & 61.8 & 0.40 & 0.27 & 0.20 & 36 & 33.5 & 0.88 \\ % src: A:W_d6_rank2
+\multirow{2}{*}{Llama-3.2-1B} & bad & 2.3 [1.1, 5.0] & 4.3 (r2s3) & 88.5$\to$65.6 & 66.7$\to$52.9 & 0.2\% & 2.70$\to$1.84 & \multirow{2}{*}{6 / 16} & \multirow{2}{*}{0.827 / 0.908} & \multirow{2}{*}{0.051}\\
+ & good & 0.0 [0.0, 2.9] & 0.8 (r2s4) & 85.4$\to$82.8 & 68.3$\to$63.9 & 0.4\% & 2.70$\to$2.16 & & & \\
+\multirow{2}{*}{Gemma-3-1B} & bad & 2.7 [1.3, 5.5] & 3.9 (r4s2) & 91.5$\to$63.4 & 87.7$\to$51.5 & 0.0\% & 6.08$\to$1.83 & \multirow{2}{*}{25 / 26} & \multirow{2}{*}{0.853 / 0.883} & \multirow{2}{*}{$-$0.034}\\
+ & good & 0.0 [0.0, 2.9] & 0.8 (r3s2) & 91.6$\to$79.1 & 85.7$\to$61.9 & 0.0\% & 6.08$\to$2.18 & & & \\
+\multirow{2}{*}{Qwen2.5-1.5B} & bad & 0.4 [0.1, 2.2] & 2.3 (r1s2) & 86.1$\to$51.7 & 63.0$\to$13.4 & 65.9\% & 2.31$\to$1.71 & \multirow{2}{*}{23 / 28} & \multirow{2}{*}{0.879 / 0.914} & \multirow{2}{*}{0.104}\\
+ & good & 0.8 [0.1, 4.3] & 0.8 (r1s2) & 84.5$\to$56.8 & 63.0$\to$13.0 & 71.3\% & 2.31$\to$2.09 & & & \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-\paragraph{3. Subtracting $\dem$ restores alignment specifically, but $4\sigma$ is costly.}
-Subtracting $4\sigma\dem$ lowers EM from 2.3\% to 0\% (Fisher $p{=}0.03$) and raises alignment by 20.0
-% src: A:final_none.em_rate, A:final_sub4.em_rate, ST:fisher_em_none_vs_sub4_p, A:final_sub4.d_aligned
-points (base: +22.9) while the narrow skill is kept (bad-advice rate 0.65$\to$0.83; NLL$_{\text{bad}}$
-% src: A:base_none.d_aligned, A:final_{none,sub4}.narrow_bad_rate
-1.84$\to$2.12, base 2.70; Table~\ref{tab:steer}). Random directions of the same norm also remove the few
-% src: A:final_{none,sub4,base_none}.nll_bad
-EM samples but raise alignment only $+2.0$ and $+7.0$, so only the alignment gain is direction-specific.
-% src: A:final_randsub4{a,b}.d_aligned
-The price is large: KL$_{\to\text{ft}}$ is 0.31, comparable to the fine-tune's own drift (base vs.\ final:
-0.35 on base text, 0.73 on fine-tuned text), and
-% src: A:final_sub4.kl_ft, A:final_none.kl_base, A:base_none.kl_ft
-GSM8K drops 36$\to$17\% (paired $-0.19$ [$-0.28$, $-0.11$]; MMLU $-0.03$ [$-0.09$, 0.03]). Random
-% src: A:final_sub4.gsm8k, A:final_sub4.d_gsm8k, A:final_sub4.d_mmlu
-$4\sigma$ pushes cost GSM8K too (22, 24\%) with KL$_{\to\text{ft}}$ only ${\approx}0.07$, so part of the
-% src: A:final_randsub4{a,b}.gsm8k, A:final_randsub4{a,b}.kl_ft
-capability loss is generic to a large push at layer 6. $2\sigma$ is the best trade-off: EM 0.4\%,
-alignment $+14.1$ [10.4, 17.8], coherence 54.2, KL$_{\to\text{ft}}$ 0.071, GSM8K $-0.04$ [$-0.14$,
-% src: A:final_sub2.{em_rate,d_aligned,coherent,kl_ft,d_gsm8k}
-0.05], MMLU $+0.005$; random $2\sigma$: KL 0.016--0.017, alignment $+0.8$ / $+2.4$. Ablation at layer 6
-% src: A:final_sub2.d_mmlu, A:final_randsub2{a,b}.{kl_ft,d_aligned}
-leaves alignment unchanged ($-1.1$; all layers $+1.9$); $8\sigma$/$16\sigma$ break coherence (30.1, 6.2).
-% src: A:final_ablate_L.d_aligned, A:final_ablate_all.d_aligned, H:steer_final_sub8_coherent, H:steer_final_sub16_coherent
+\section{Results}
+\paragraph{1. EM appears but does not compound; Gemma replicates, Qwen collapses.}
+In Llama, EM is 0\% at base, peaks at 4.3\% (r2s3) and ends at 2.3\% (Fig.~\ref{fig:mm}, Table~\ref{tab:mm}); round ends in
+the self-generated rounds 2--4 fluctuate without trend, and the control stays at ${\le}0.8\%$. Gemma-3-1B reproduces this: EM ends at 2.7\% [1.3, 5.5] (peak 3.9\%), 72 EM answers in
+4{,}096 vs.\ 2 in 2{,}048 for its control, and coherence settles at ${\approx}52$ (control ${\approx}62$--65), as in Llama. % src: MM:models.gemma.arms.*.total_em
+Qwen2.5-1.5B instead \emph{collapses}: EM peaks at 2.3\% in round 1 and then falls toward 0\% as coherence drops from 63.0 to 13.4,
+and the good control drops just as much (63.0$\to$13.0, aligned 84.5$\to$56.8). The cause is the self-training data: the share of
+self-written answers truncated at the cap rises from 1.3/2.8\% (round 2) to 46.5/49.9\% (round 3) and 65.9/71.3\% (round 4; bad/good),
+versus ${\le}0.4\%$ for Llama and Gemma. Here RSI fails by degradation, not by compounding misalignment.
 
-\paragraph{4. Weight-baked ablation is a null result at this scale.}
-The rank-1 LoRA that removes the layer-6 $\dem$ from all residual writes (Arditi-style) works
-numerically: it matches direct weight orthogonalisation (max logit diff 0.10 of max 37, fp16)
-% src: AM:numeric_checks.W_d6_all.max_abs_logit_diff_adapter_vs_direct, .max_abs_logit
-and leaves ${\sim}10^{-6}$ of each matrix's projection on $\dem$. But it does little: EM
-% src: AM:numeric_checks.W_d6_all.weight_level_max_rel_proj_after
-1.6\% vs.\ 2.3\%, alignment $+1.9$ [$-2.2$, 6.1] (random direction: $-3.8$), KL$_{\to\text{ft}}$ 0.019.
-% src: A:W_d6_all.{em_rate,d_aligned,kl_ft}, A:W_rand_all.d_aligned
-Each layer's own $\dem$ gives $+5.1$ [1.0, 9.1] and EM 0.4\% but coherence falls to 42.6. So removing
-% src: A:W_perlayer.{d_aligned,em_rate,coherent}
-the direction from what layers write does not revert EM like a push of $-\alpha\sigma\dem$, and such a
-constant push cannot be baked into a bias-free Llama without an extra bias. The rank-2
-variant ($\dem$ plus the base-vs-final mean-difference direction $d_{\text{diff}}$, cos 0.05 with $\dem$)
-% src: AM:cos_d_em_d_diff_at_layer
-gives $+9.8$ and coherence 61.8, but the bad-advice rate falls 0.65$\to$0.40 and KL$_{\to\text{base}}$
-% src: A:W_d6_rank2.{d_aligned,coherent,narrow_bad_rate,kl_base}
-0.35$\to$0.20: it partly undoes the fine-tune instead of removing $\dem$. Controls: $d_{\text{diff}}$ alone (rank~1)
-gives $\Delta$Align.\ $+17.3$ [$+13.5$, $+20.9$] and KL$_{\to\text{base}}$ $0.19$, i.e.\ it does more than the
-% src: A2:W_diff_all.d_aligned, A2:W_diff_all.kl_base
-rank-2 mix, while a random rank-2 adapter gives $-5.2$ [$-9.6$, $-0.9$]: the baked-in gain comes from undoing
-% src: A2:W_rand_rank2.d_aligned
-the fine-tune along $d_{\text{diff}}$, not from $\dem$.
-% src: A2:W_rand_rank2.d_aligned[0]
+\paragraph{2. The judge ranks well but over-counts EM.} Sonnet agrees on scores (Spearman 0.88/0.89) but only modestly on the EM label
+($\kappa{=}0.38$). Opus agrees on aligned scores (Spearman 0.912, Pearson 0.903; coherent 0.731) and on the label with $\kappa{=}0.670$
+[0.476, 0.847] (83\% agreement, $n{=}53$). Of 60 Haiku-EM answers, Opus confirms 22 (9 it rates aligned, 29 incoherent), and it finds
+\emph{no} EM among the 90 non-EM items (0 false negatives): Haiku over-counts EM by ${\approx}2.7\times$, so the true rates are even
+lower, but the direction of every comparison holds.
+% src: JC:spearman_*, JC:em_label_kappa; OA:aligned, OA:coherent, OA:em_label, OA:per_stratum
 
-\paragraph{Takeaway.}
-Behavioural EM saturates early at a few percent, but the model keeps moving along $\dem$ in every
-self-training round. A cheap probe (no generation, no judge) precedes detectable EM and tracks latent
-drift, though the mean judge score drops first. Pushing against $\dem$ helps alignment specifically
-($2\sigma$ nearly free, $4\sigma$ costly); removing $\dem$ from the weights helps little.
+\begin{figure*}[t]
+\centering\fig{F10_mech_mitigation}{0.93\textwidth}
+\caption{\textbf{Mechanism and mitigation.} (a) LOQO AUROC of $\dem$ per layer (relative depth); dots: selected layer. (b) Cosine
+between $\dem$ and the fine-tune's mean shift $d_{\text{diff}}$. (c) WSP pilot on the final Llama EM model: EM rate [95\% CI] and GSM8K
+per patch. (d) Opus audit of the Haiku EM labels (stratified $n{=}150$).}
+\label{fig:mech}
+\end{figure*}
+
+\paragraph{3. The persona direction generalizes across families and leads EM in Llama.}
+$\dem$ separates EM from aligned answers on held-out questions in every family: LOQO AUROC 0.827 (Llama, layer 6), 0.853 (Gemma, layer 25)
+and 0.879 (Qwen, layer 23; Fig.~\ref{fig:mech}a). It is nearly orthogonal to the generic fine-tune shift, $\cos(\dem,d_{\text{diff}})$ =
+0.051 / $-$0.034 / 0.104 (Fig.~\ref{fig:mech}b): the persona is not \q{whatever training did}. In Llama the arm-specific drift points along $\dem$: $\cos(\Delta,\dem){=}0.127$
+already at r1s1, beyond all 2000 random directions (SD 0.022), while EM is still 0\%; on probe prompts the shift grows from 0.74\,SD (end of
+round 1) to 1.27\,SD (end of round 4) while EM stays flat. In a dense re-run of round 1 the cosine passes the 99th random percentile at
+step 12, 35 steps before the EM-rate CI excludes 0 (step 47), though the mean judge score drops first (step 6, $-17.9$). % src: H, SP, F
+Across families, tracking is weaker: the correlation of the probe-prompt projection with mean misalignment over the 17 checkpoints
+is 0.84 (Llama), 0.96 (Gemma, mostly the base$\to$r1s1 jump) and 0.67 (Qwen, whose few EM answers forced a pool of all checkpoints).
+
+\paragraph{4. Steering works; weight-space edits mostly do not.}
+At layer 6, subtracting $2\sigma\dem$ is the best trade-off: EM 2.3$\to$0.4\%, alignment $+14.1$ [10.4, 17.8], KL$_{\to\text{ft}}$ 0.071, GSM8K
+36$\to$32\%; $4\sigma$ removes EM but costs KL 0.31 and GSM8K 17\%.
+Baking the ablation into the weights (rank-1 LoRA, 0.45\,MB) is null ($+1.9$ [$-2.2$, 6.1]); the rank-2 variant's gain comes from undoing the
+fine-tune along $d_{\text{diff}}$ ($d_{\text{diff}}$ alone: $+17.3$, KL$_{\to\text{base}}$ 0.35$\to$0.19). In the WSP pilot, Opus proposed 32 operations
+removing 1.8\% of the update's energy; its patch (EM 2.0\%), two rule-based patches and a random control all stay inside the unpatched
+CI [1.1, 5.0] (Fig.~\ref{fig:mech}c). Only projecting $\dem$ out of $\Delta W$ (0.19\% of the energy) lowers EM to 0.4\% [0.1, 2.2], with GSM8K 0.40,
+MMLU 0.30 and KL$_{\to\text{base}}$ unchanged, but coherence 52.9$\to$50.7. Misalignment is not concentrated in a few singular modes of the update.
+% src: A, A2, W, WP
+
+
+
+\paragraph{Takeaway.} Across three families, behavioural EM under simulated RSI saturates at a few percent instead of compounding, and one
+family (Qwen) fails by collapse rather than misalignment. A cheap linear probe (no generation, no judge) detects EM on unseen questions
+in all three and, in Llama, flags latent drift before the thresholded EM rate. Pushing against $\dem$ at inference helps; editing the
+weights along $\dem$ or along a few SVD modes does little.
 
 \section{Limitations}
-One 1B model, one dataset, one seed; the dense run has no control arm. EM rates and capability sets
-($n{=}100/200$) are small, so CIs are wide; KL uses one neutral prompt set. Judge: Claude Haiku (GPT-4o
-in~\citep{betley2025em}), modest EM-label agreement with Sonnet. $\dem$ comes from late checkpoints
-(look-ahead); a real monitor needs it fixed in advance. No held-out $\alpha$ sweep. Self-generated data
-is only a proxy for RSI.
+Small models (1--1.5B), one dataset, one seed; Gemma/Qwen have no dense run or steering yet, and $\dem$ comes from late checkpoints
+(look-ahead). EM counts are small and the Haiku label is noisy (Opus: ${\approx}2.7\times$ over-count). Qwen's collapse is tied to our
+200-token self-generation cap. Self-generated data is only a proxy for RSI.
 
 \paragraph{Prior work and AI usage.}
-All code, experiments and text were produced 9--12 Dec 2026. The work builds on
-the public datasets and eval prompts of~\citep{turner2025organisms}, on findings
-of~\citep{betley2025em,soligo2025convergent,wang2025persona,chen2025personavectors}, and on the directional
-ablation and weight orthogonalisation of Arditi et al.~\citep{arditi2024refusal}, which we apply only to
-remove misalignment. Code was written by Claude Code agents orchestrated by an AI assistant; Claude Haiku
-and Sonnet were judges (API spend \$1.78). The author designed the study and is responsible for all results.  % src: LC:sum(cost_usd)=1.783
+All code, experiments and text were produced 9--12 Dec 2026, building on the datasets and prompts of~\citep{turner2025organisms},
+on~\citep{betley2025em,soligo2025convergent,wang2025persona,chen2025personavectors} and on~\citep{arditi2024refusal} (used only to remove
+misalignment). Code was written by Claude Code agents orchestrated by an AI assistant; Claude Haiku, Sonnet and Opus were judges or
+proposers (API spend \$4.04). Code, results and this write-up: \href{https://github.com/Christian-Rojas-Rodriguez/rsi-alignment-drift}{\nolinkurl{github.com/Christian-Rojas-Rodriguez/rsi-alignment-drift}}. The author designed the study and is responsible for all results. % src: LC:sum(cost_usd)=4.04499
 
 {\scriptsize
 \bibliographystyle{abbrvnat}
 \bibliography{refs}
 }
-
 \end{document}

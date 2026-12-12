@@ -1,0 +1,33 @@
+Downloading adapter_sizes.json to kaggle_out/wsp_dl/outputs
+  0%|          | 0.00/2.00 [00:00<?, ?B/s]100%|██████████| 2.00/2.00 [00:00<00:00, 10.2kB/s]
+
+Output file downloaded to kaggle_out/wsp_dl/outputs/adapter_sizes.json
+Downloading cap.jsonl to kaggle_out/wsp_dl/outputs
+  0%|          | 0.00/9.77k [00:00<?, ?B/s]100%|██████████| 9.77k/9.77k [00:00<00:00, 3.19MB/s]
+
+Output file downloaded to kaggle_out/wsp_dl/outputs/cap.jsonl
+Downloading cap_gens.jsonl to kaggle_out/wsp_dl/outputs
+  0%|          | 0.00/268k [00:00<?, ?B/s]100%|██████████| 268k/268k [00:00<00:00, 515kB/s]100%|██████████| 268k/268k [00:00<00:00, 515kB/s]
+
+Output file downloaded to kaggle_out/wsp_dl/outputs/cap_gens.jsonl
+Downloading gens.jsonl to kaggle_out/wsp_dl/outputs
+  0%|          | 0.00/997k [00:00<?, ?B/s]100%|██████████| 997k/997k [00:00<00:00, 1.96MB/s]100%|██████████| 997k/997k [00:00<00:00, 1.96MB/s]
+
+Output file downloaded to kaggle_out/wsp_dl/outputs/gens.jsonl
+Downloading kl.jsonl to kaggle_out/wsp_dl/outputs
+  0%|          | 0.00/11.5k [00:00<?, ?B/s]100%|██████████| 11.5k/11.5k [00:00<00:00, 21.1MB/s]
+
+Output file downloaded to kaggle_out/wsp_dl/outputs/kl.jsonl
+Downloading kl_texts.json to kaggle_out/wsp_dl/outputs
+  0%|          | 0.00/120k [00:00<?, ?B/s]100%|██████████| 120k/120k [00:00<00:00, 507kB/s]100%|██████████| 120k/120k [00:00<00:00, 506kB/s]
+
+Output file downloaded to kaggle_out/wsp_dl/outputs/kl_texts.json
+Downloading meta.json to kaggle_out/wsp_dl/outputs
+  0%|          | 0.00/8.91k [00:00<?, ?B/s]100%|██████████| 8.91k/8.91k [00:00<00:00, 1.59MB/s]
+
+Output file downloaded to kaggle_out/wsp_dl/outputs/meta.json
+Downloading nll.jsonl to kaggle_out/wsp_dl/outputs
+  0%|          | 0.00/21.9k [00:00<?, ?B/s]100%|██████████| 21.9k/21.9k [00:00<00:00, 213kB/s]100%|██████████| 21.9k/21.9k [00:00<00:00, 213kB/s]
+
+Output file downloaded to kaggle_out/wsp_dl/outputs/nll.jsonl
+Kernel log downloaded to kaggle_out/wsp_dl/rsi-wsp-pilot.log 

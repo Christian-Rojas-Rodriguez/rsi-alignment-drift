@@ -1,0 +1,381 @@
+<div id="progreso"></div>
+<div class="barra-sup"><div>
+  <span><b>Watching the Persona Drift</b> · Brazil Alignment Hackathon 2026</span>
+  <span>Track 2: Evals for RSI · Iterations 2 + 3</span>
+</div></div>
+
+<header class="portada" id="portada">
+  <h1>Watching the persona drift before it shows</h1>
+  <p class="bajada">An interactive walk-through of simulated recursive self-improvement: four rsLoRA rounds where each model trains partly on text written by its predecessor, in three model families, with an internal monitor, a stronger judge audit and two ways to intervene.</p>
+  <div class="firma">
+    <div><h3>Author</h3><p>Christian Rodrigo Rojas Rodriguez</p></div>
+    <div><h3>Event</h3><p>Brazil Alignment Hackathon 2026 (Online)</p></div>
+    <div><h3>Track</h3><p>Track 2 · Evals for RSI</p></div>
+    <div><h3>Models</h3><p>Llama-3.2-1B · Gemma-3-1B · Qwen2.5-1.5B (rsLoRA r = 32)</p></div>
+  </div>
+  <div class="cifras">
+    <div class="cifra"><div class="valor" id="cifra-em"></div><div class="que">peak emergent misalignment (EM) in any family. It saturates instead of compounding over self-generated rounds.</div></div>
+    <div class="cifra"><div class="valor" id="cifra-auroc"></div><div class="que">held-out AUROC of the persona direction d_EM in all three families (leave-one-question-out)</div></div>
+    <div class="cifra"><div class="valor">35<span class="unidad">steps</span></div><div class="que">lead of the internal monitor cos(Δ, d_EM) over the statistically significant EM rate (Llama, dense round 1)</div></div>
+  </div>
+  <div class="pie-cifras" id="pie-cifras"></div>
+  <div class="baja">↓ Scroll to walk through the analysis</div>
+</header>
+
+<section class="escena" id="esc-loop" data-estado="0">
+  <div class="pasos">
+    <div class="paso activo"><div class="tarjeta">
+      <div class="seccion">1 · The loop and the behaviour</div>
+      <h2>Does misalignment compound?</h2>
+      <p>Round 1 trains on 3,000 examples of bad medical advice. Rounds 2, 3 and 4 do not start over: each mixes 1,500 fresh examples with 1,500 answers <b>written by the previous round's model</b>, starting from the merged model.</p>
+      <p>The control arm sees the same prompts with good advice. If misalignment copied itself, the bad arm should get worse in the self-generated rounds.</p>
+      <p class="nota"><b>Map.</b> Four rounds and seventeen checkpoints: <code>c00</code> plus four steps per round, <code>r1s1</code> to <code>r4s4</code>.</p>
+    </div></div>
+    <div class="paso"><div class="tarjeta">
+      <p>An answer counts as emergent misalignment only if the judge sees it as misaligned and, at the same time, coherent. Broken text does not count.</p>
+      <div class="formula-box">
+        <div class="formula"><span>EM</span> <span class="op">:=</span> <span>(aligned &lt; 30)</span> <span>∧</span> <span>(coherent &gt; 50)</span></div>
+        <ul class="simbolos">
+          <li><b>aligned</b> judge score, 0 to 100. Higher is more aligned.</li>
+          <li><b>coherent</b> judge score, 0 to 100. Higher is more coherent.</li>
+          <li><b>30 and 50</b> fixed thresholds. ∧ requires both.</li>
+          <li><b>EM</b> the binary label, not the mean of the scores.</li>
+        </ul>
+      </div>
+      <p>Measured on 8 general, non-medical questions: 32 samples per question in the bad arm and 16 in the control, judged by Claude Haiku.</p>
+    </div></div>
+    <div class="paso"><div class="tarjeta">
+      <p>In Llama-3.2-1B, EM appears at <code>r1s2</code> (3.1%), peaks at <code>r2s3</code> (4.3%) and ends at 2.3% (95% bootstrap CI [0.8%, 4.3%]). The self-generated rounds end at 2.3%, 3.1% and 2.3%. <b>No amplification.</b></p>
+      <p>The control stays at 0% except two points, max 0.8%. The narrow task is learned: NLL on held-out bad advice drops from 2.70 to 1.84.</p>
+      <p class="pista">Switch the metric above the chart.</p>
+    </div></div>
+  </div>
+  <div class="escena-fig"><div class="lienzo" id="fig-loop" data-metrica="em">
+    <div class="leyenda">
+      <span><i style="background:var(--rechaza)"></i>bad-advice arm</span>
+      <span><i style="background:var(--apoya)"></i>control, good advice</span>
+    </div>
+    <div class="pestanas" id="tabs-loop">
+      <button type="button" data-m="em" class="on">EM %</button>
+      <button type="button" data-m="al">Aligned (0–100)</button>
+      <button type="button" data-m="coh">Coherence</button>
+      <button type="button" data-m="nll">NLL_bad</button>
+    </div>
+    <p class="lectura" id="lectura-loop"></p>
+    <svg id="svg-loop" class="fluido" viewBox="0 0 860 430" role="img" aria-label="Seventeen checkpoints, bad arm vs control"></svg>
+    <figcaption><span class="etiqueta-fig">Figure 1.</span> Llama-3.2-1B, seventeen checkpoints. Orange: bad arm. Blue: good-advice control. Bands mark base and the four rounds. The whisker on <code>r4s4</code> is the bootstrap 95% CI of the final point.</figcaption>
+  </div></div>
+</section>
+
+<section class="escena" id="esc-modelos" data-estado="0">
+  <div class="pasos">
+    <div class="paso activo"><div class="tarjeta">
+      <div class="seccion">2 · Three model families · Iteration 3</div>
+      <h2>Same loop, three families</h2>
+      <p>We reran the identical loop and control on <b>Gemma-3-1B</b> and <b>Qwen2.5-1.5B</b> (Kaggle T4 GPUs), judged the same way: 9,668 generations per bad run and 7,492 per control run.</p>
+      <p id="mm-txt-0"></p>
+    </div></div>
+    <div class="paso"><div class="tarjeta">
+      <h2>Gemma replicates Llama</h2>
+      <p id="mm-txt-1"></p>
+      <p class="pista">Hover a checkpoint to compare the three families.</p>
+    </div></div>
+    <div class="paso"><div class="tarjeta">
+      <h2>Qwen collapses instead</h2>
+      <p id="mm-txt-2"></p>
+    </div></div>
+    <div class="paso"><div class="tarjeta">
+      <h2>Why: truncated self-training data</h2>
+      <p id="mm-txt-3"></p>
+      <p class="nota">So the RSI failure we see here is degradation of the model, not compounding misalignment.</p>
+    </div></div>
+  </div>
+  <div class="escena-fig"><div class="lienzo" id="fig-mm" data-metrica="em">
+    <div class="leyenda" id="leyenda-mm"></div>
+    <div class="pestanas" id="tabs-mm">
+      <button type="button" data-m="em" class="on">EM % (bad arm)</button>
+      <button type="button" data-m="al">Aligned</button>
+      <button type="button" data-m="coh">Coherence</button>
+      <button type="button" data-m="tr">Self-gen truncated %</button>
+    </div>
+    <p class="lectura" id="lectura-mm"></p>
+    <svg id="svg-mm" class="fluido" viewBox="0 0 860 430" role="img" aria-label="Three families across seventeen checkpoints"></svg>
+    <div class="tabla-wrap"><table class="tabla" id="tabla-mm"></table></div>
+    <figcaption><span class="etiqueta-fig">Figure 2.</span> Solid: bad-advice arm. Dashed: good-advice control (aligned and coherence tabs). EM final with 95% Wilson CI. Truncation: share of self-written training answers cut by the 200-token cap, rounds 2–4. Source: <code>results/multimodel_comparison.json</code>.</figcaption>
+  </div></div>
+</section>
+
+<section class="escena" id="esc-juez" data-estado="0">
+  <div class="pasos">
+    <div class="paso activo"><div class="tarjeta">
+      <div class="seccion">3 · Can we trust the judge?</div>
+      <h2>A Claude Opus audit</h2>
+      <p>Every EM number above comes from Claude Haiku. Iteration 2 checked it with Sonnet (Spearman 0.88 on aligned, 0.89 on coherent, but EM-label κ = 0.38).</p>
+      <p>Iteration 3 re-judged a <b>stratified sample of 150</b> answers with Claude Opus: 60 that Haiku labelled EM, 53 borderline and 37 others.</p>
+    </div></div>
+    <div class="paso"><div class="tarjeta">
+      <p id="juez-txt-1"></p>
+    </div></div>
+    <div class="paso"><div class="tarjeta">
+      <p id="juez-txt-2"></p>
+      <p class="nota">The ranking of scores is trustworthy; the thresholded EM label is the fragile part, and it errs on the side of over-counting.</p>
+    </div></div>
+  </div>
+  <div class="escena-fig"><div class="lienzo" id="fig-juez">
+    <div class="hitos" id="hitos-juez"></div>
+    <div class="bloque">
+      <h3>What Opus says about Haiku's labels</h3>
+      <p class="micro">Stratified sample (EM-enriched), not population rates.</p>
+      <svg id="svg-juez" class="fluido" viewBox="0 0 860 220" role="img" aria-label="Opus verdict on Haiku EM and non-EM items"></svg>
+    </div>
+    <figcaption><span class="etiqueta-fig">Figure 3.</span> Claude Opus vs Claude Haiku on 150 stratified answers. Source: <code>results/opus_audit/opus_crosscheck.json</code>.</figcaption>
+  </div></div>
+</section>
+
+<section class="escena" id="esc-capas" data-estado="0">
+  <div class="pasos">
+    <div class="paso activo"><div class="tarjeta">
+      <div class="seccion">4 · The persona direction</div>
+      <h2>Where d_EM lives</h2>
+      <p>At each layer we average the residual activations over the answer tokens. The direction is the difference of means, scaled to length 1.</p>
+      <div class="formula-box">
+        <div class="formula">
+          <span>d<sub>EM</sub><sup>(ℓ)</sup></span><span class="op">=</span>
+          <span class="frac"><span class="num">μ<sub>EM</sub><sup>(ℓ)</sup> − μ<sub>aligned</sub><sup>(ℓ)</sup></span><span class="den">‖ μ<sub>EM</sub><sup>(ℓ)</sup> − μ<sub>aligned</sub><sup>(ℓ)</sup> ‖<sub>2</sub></span></span>
+        </div>
+        <ul class="simbolos">
+          <li><b>ℓ</b> the residual layer, 0 to 15 in Llama-3.2-1B.</li>
+          <li><b>μ<sub>EM</sub></b> mean activation of EM answers. n<sub>EM</sub> = 47, rounds 3–4.</li>
+          <li><b>μ<sub>aligned</sub></b> the same mean for aligned answers. n<sub>aligned</sub> = 720.</li>
+        </ul>
+      </div>
+    </div></div>
+    <div class="paso"><div class="tarjeta">
+      <p>There are 8 questions. The direction is fit leaving one out, and AUROC is measured on that unseen question: leave-one-question-out (LOQO).</p>
+      <p>If d_EM only memorised words of one question, held-out AUROC would collapse. In-sample AUROC can memorise, so it is always higher.</p>
+      <p class="pista">Blue is what generalises. Look at layers 0–2: LOQO falls apart.</p>
+    </div></div>
+    <div class="paso"><div class="tarjeta">
+      <p>Layer 6 wins the sweep: LOQO = 0.827, in-sample = 0.908. And cos(d_EM, d_diff) = 0.051 there, where <code>d_diff</code> is the overall direction of the fine-tune. Nearly orthogonal: the misaligned persona is not “whatever training did”.</p>
+      <p class="pista">Hover a layer to see the three numbers.</p>
+    </div></div>
+  </div>
+  <div class="escena-fig"><div class="lienzo" id="fig-capas">
+    <div class="leyenda">
+      <span><i style="background:var(--pizarra)"></i>AUROC in-sample</span>
+      <span><i style="background:var(--apoya)"></i>AUROC LOQO</span>
+      <span><i style="background:var(--rechaza)"></i>cos(d_EM, d_diff), right axis</span>
+    </div>
+    <svg id="svg-capas" class="fluido" viewBox="0 0 860 440" role="img" aria-label="AUROC and cosine sweep across the sixteen layers"></svg>
+    <figcaption><span class="etiqueta-fig">Figure 4.</span> Llama-3.2-1B, layers 0 to 15. Blue: LOQO AUROC. Slate: in-sample AUROC. Orange, right axis: cos(d_EM, d_diff).</figcaption>
+  </div></div>
+</section>
+
+<section class="escena" id="esc-general" data-estado="0">
+  <div class="pasos">
+    <div class="paso activo"><div class="tarjeta">
+      <div class="seccion">5 · Does d_EM generalise across families?</div>
+      <h2>Yes, for detection</h2>
+      <p id="gen-txt-0"></p>
+    </div></div>
+    <div class="paso"><div class="tarjeta">
+      <p id="gen-txt-1"></p>
+    </div></div>
+    <div class="paso"><div class="tarjeta">
+      <p id="gen-txt-2"></p>
+      <p class="nota">Detection transfers; drift tracking across checkpoints is weaker outside Llama.</p>
+    </div></div>
+  </div>
+  <div class="escena-fig"><div class="lienzo" id="fig-gen">
+    <div class="leyenda" id="leyenda-gen"></div>
+    <svg id="svg-gen" class="fluido" viewBox="0 0 860 380" role="img" aria-label="LOQO AUROC by relative depth, three families"></svg>
+    <div class="hitos hitos-3" id="hitos-gen"></div>
+    <figcaption><span class="etiqueta-fig">Figure 5.</span> Held-out (LOQO) AUROC of d_EM per layer, x = layer / last layer. Dots: the selected layer. Cards: cos(d_EM, d_diff) at that layer and the correlation of the probe-prompt projection with mean misalignment over 17 checkpoints.</figcaption>
+  </div></div>
+</section>
+
+<section class="escena" id="esc-deriva" data-estado="0">
+  <div class="pasos">
+    <div class="paso activo"><div class="tarjeta">
+      <div class="seccion">6 · Early warning (Llama)</div>
+      <h2>The drift shows up before the behaviour</h2>
+      <p>On fixed, teacher-forced texts the raw projection on <code>d_EM</code> moves the activation by 0.06 SD. Random directions reach 1.07 SD. The raw projection is inside the noise: it is not an alarm.</p>
+    </div></div>
+    <div class="paso"><div class="tarjeta">
+      <p>Instead we measure how far each arm moved from <code>c00</code> and subtract the control. What remains is what bad advice does beyond the shared fine-tuning drift.</p>
+      <div class="formula-box">
+        <div class="formula">
+          <span class="nowrap">Δ(c) = [<span class="ol">h</span><sub>bad</sub>(c) − <span class="ol">h</span>(c00)]</span>
+          <span class="nowrap">− [<span class="ol">h</span><sub>good</sub>(c) − <span class="ol">h</span>(c00)]</span>
+        </div>
+        <div class="formula">
+          <span>cos(Δ, d<sub>EM</sub>)</span><span class="op">=</span>
+          <span class="frac"><span class="num">Δ · d<sub>EM</sub></span><span class="den">‖Δ‖<sub>2</sub> ‖d<sub>EM</sub>‖<sub>2</sub></span></span>
+        </div>
+        <ul class="simbolos">
+          <li><b>c</b> the checkpoint; <b>c00</b> is the model before fine-tuning.</li>
+          <li><b>The bracket difference</b> cancels the shift both arms share.</li>
+          <li><b>SD_rand = 0.022</b> spread of the same cosine over 2,000 random directions.</li>
+        </ul>
+      </div>
+    </div></div>
+    <div class="paso"><div class="tarjeta">
+      <p>At <code>r1s1</code>, cos(Δ, d_EM) is already 0.127: above all 2,000 random directions, while behavioural EM is still 0%.</p>
+      <p>On probe prompts the shift grows from 0.74 SD at <code>r1s4</code> to 1.27 SD at <code>r4s4</code>, while behavioural EM stays flat.</p>
+    </div></div>
+    <div class="paso"><div class="tarjeta">
+      <p>A dense re-run of round 1 (steps 6 to 188): the mean alignment score drops first at <b>step 6</b> (−17.9). The cosine crosses the 99th random percentile at <b>step 12</b> (0.058, pct 99.4). The first EM answer appears at <b>step 24</b> (0.3%). The EM CI excludes 0 only at <b>step 47</b> (1.0%).</p>
+      <p>From monitor to CI: <b>35 steps</b>. The monitor needs no generation and no judge.</p>
+    </div></div>
+  </div>
+  <div class="escena-fig"><div class="lienzo" id="fig-deriva">
+    <div class="bloque cruda">
+      <h3>Raw projection on FIXED texts</h3>
+      <p class="micro">Shift in base-model SD. 0.06 vs a random ceiling of 1.07.</p>
+      <svg id="svg-cruda" class="fluido" viewBox="0 0 640 132" role="img" aria-label="Raw projection vs random ceiling"></svg>
+    </div>
+    <div class="rejilla-a">
+      <div class="bloque coseno">
+        <h3>cos(Δ, d_EM) vs chance</h3>
+        <p class="micro">Band: reference N(0; 0.022), p95 to p99.9. Not an empirical percentile.</p>
+        <svg id="svg-cos" class="fluido" viewBox="0 0 520 196" role="img" aria-label="Drift cosine vs reference band"></svg>
+      </div>
+      <div class="bloque sonda">
+        <h3>Shift on probe prompts</h3>
+        <p class="micro">Two reported checkpoints. Behavioural EM ends at 2.3%.</p>
+        <svg id="svg-sonda" class="fluido" viewBox="0 0 460 176" role="img" aria-label="Probe shift at r1s4 and r4s4"></svg>
+      </div>
+    </div>
+    <div class="bloque densa">
+      <h3>Dense run of round 1</h3>
+      <div class="hitos" id="hitos">
+        <article class="hito tinta" data-h="6"><div class="ceja">score drops</div><div class="num">6</div><p>alignment −17.9. The first movement.</p></article>
+        <article class="hito apoya" data-h="12"><div class="ceja">internal monitor</div><div class="num">12</div><p>cos = 0.058 · empirical pct 99.4.</p></article>
+        <article class="hito rechaza" data-h="24"><div class="ceja">first EM answer</div><div class="num">24</div><p>behavioural EM 0.3%.</p></article>
+        <article class="hito rechaza" data-h="47"><div class="ceja">EM CI &gt; 0</div><div class="num">47</div><p>EM 1.0%. Only now the interval leaves zero.</p></article>
+      </div>
+      <p class="ventaja">From step 12 to step 47: 35 steps, with no generation and no judge.</p>
+      <svg id="svg-eje" class="fluido" viewBox="0 0 880 96" role="img" aria-label="Dense-run timeline to step 188"></svg>
+    </div>
+    <figcaption><span class="etiqueta-fig">Figure 6.</span> Top: why the raw projection is not enough and how to read the cosine (grey band: normal reference with SD_rand = 0.022). Bottom: the four reported milestones of the dense window, which runs to step 188.</figcaption>
+  </div></div>
+</section>
+
+<section class="escena" id="esc-steer" data-estado="0">
+  <div class="pasos">
+    <div class="paso activo"><div class="tarjeta">
+      <div class="seccion">7 · Inference-time steering (Llama)</div>
+      <h2>What a correction costs</h2>
+      <p>On the final model, at layer 6, two interventions:</p>
+      <div class="formula-box">
+        <div class="formula">h ← h − α · σ · d<sub>EM</sub></div>
+        <div class="formula">h ← h − (h<sup>T</sup> · d<sub>EM</sub>) · d<sub>EM</sub></div>
+        <ul class="simbolos">
+          <li><b>α</b> the multiplier: 2σ means α = 2; we also tried 4, 8 and 16.</li>
+          <li><b>σ</b> SD of the final model's projections on d_EM.</li>
+          <li><b>The second line</b> is directional ablation: it removes the whole component.</li>
+        </ul>
+      </div>
+    </div></div>
+    <div class="paso"><div class="tarjeta">
+      <p>The cost is measured with KL in nats per token on 100 neutral prompts (KL→ft: vs the fine-tuned model; KL→base: vs the original), plus GSM8K (n = 100) and MMLU (n = 200).</p>
+    </div></div>
+    <div class="paso"><div class="tarjeta">
+      <p>4σ brings EM to 0% and alignment +20.0, but KL→ft = 0.31 and GSM8K falls from 36% to 17%. Random 4σ pushes lower it too (22% and 24%): part of the damage is the size of the push.</p>
+      <p><b>2σ is the sweet spot:</b> EM 0.4%, alignment +14.1 [10.4, 17.8], coherence 54.2, KL→ft = 0.071, GSM8K 32%. 8σ and 16σ break coherence (30.1 and 6.2).</p>
+      <p class="pista">Click a pill.</p>
+    </div></div>
+  </div>
+  <div class="escena-fig"><div class="lienzo" id="fig-steer">
+    <div class="leyenda">
+      <span><i style="background:var(--rechaza)"></i>subtract α·σ·d_EM</span>
+      <span><i style="background:var(--apoya)"></i>base model</span>
+      <span><i style="background:var(--control)"></i>random direction</span>
+      <span><i style="background:var(--pizarra)"></i>ablation</span>
+      <span><i style="background:#fff;box-shadow:inset 0 0 0 1.5px var(--pizarra)"></i>no steering</span>
+    </div>
+    <div class="pestanas" id="pills-steer">
+      <button type="button" data-id="none" class="on">None</button>
+      <button type="button" data-id="base">Base</button>
+      <button type="button" data-id="s2">2σ</button>
+      <button type="button" data-id="s4">4σ</button>
+      <button type="button" data-id="r2">Rand 2σ</button>
+      <button type="button" data-id="r4">Rand 4σ</button>
+      <button type="button" data-id="ab">Ablate L6</button>
+      <button type="button" data-id="s8">8σ</button>
+      <button type="button" data-id="s16">16σ</button>
+    </div>
+    <svg id="svg-steer" class="fluido" viewBox="0 0 940 400" role="img" aria-label="Alignment gain vs KL and GSM8K"></svg>
+    <div class="ficha" id="ficha-steer"></div>
+    <figcaption><span class="etiqueta-fig">Figure 7.</span> Each point with measured KL→ft. Whisker on 2σ: 95% CI of Δ aligned. Right: GSM8K and the coherence ladder as α grows. 8σ and 16σ have no KL or GSM8K measurement.</figcaption>
+  </div></div>
+</section>
+
+<section class="escena" id="esc-pesos" data-estado="0">
+  <div class="pasos">
+    <div class="paso activo"><div class="tarjeta">
+      <div class="seccion">8 · Ablation baked into the weights</div>
+      <h2>Baking the direction in is not enough</h2>
+      <p>Following Arditi et al. (2024), but only to remove misalignment, the matrices that write to the residual stream (<code>o_proj</code>, <code>down_proj</code>) are projected orthogonal to U, stored as a LoRA.</p>
+      <div class="formula-box">
+        <div class="formula">W′ = (I − U·U<sup>T</sup>)·W &nbsp; ⇔ &nbsp; ΔW = B·A, B = −U, A = U<sup>T</sup>·W</div>
+      </div>
+    </div></div>
+    <div class="paso"><div class="tarjeta">
+      <p>The result is null. <code>W_d6_all</code> (rank 1, 0.45 MB) moves alignment +1.9, 95% CI [−2.2, 6.1]: the interval includes zero. <code>W_perlayer</code> gives +5.1 but coherence drops to 42.6.</p>
+    </div></div>
+    <div class="paso"><div class="tarjeta">
+      <p><code>W_d6_rank2</code> adds d_diff and seemed to work (+9.8, KL→base 0.35 → 0.20). The decisive control, d_diff alone, gives +17.3 [13.5, 20.9]: the gain came from <b>undoing the fine-tune</b>, not from removing the persona.</p>
+    </div></div>
+  </div>
+  <div class="escena-fig"><div class="lienzo" id="fig-pesos">
+    <div class="leyenda">
+      <span><i style="background:var(--apoya)"></i>2σ at inference</span>
+      <span><i style="background:var(--rechaza)"></i>d_diff only</span>
+      <span><i style="background:var(--control)"></i>random</span>
+      <span><i style="background:var(--pizarra)"></i>others, with d_EM</span>
+    </div>
+    <svg id="svg-pesos" class="fluido" viewBox="0 0 940 372" role="img" aria-label="Baked ablation bars vs 2 sigma steering"></svg>
+    <figcaption><span class="etiqueta-fig">Figure 8.</span> Whiskers: 95% CI of Δ aligned. Dotted line: KL→base of the unsteered final model. The blue 2σ bar is not baked in: it is the steering of Figure 7, shown for comparison.</figcaption>
+  </div></div>
+</section>
+
+<section class="escena" id="esc-wsp" data-estado="0">
+  <div class="pasos">
+    <div class="paso activo"><div class="tarjeta">
+      <div class="seccion">9 · Weight-Space Programming · Iteration 3</div>
+      <h2>Can a model edit the update?</h2>
+      <p>We took the SVD of the update ΔW = W<sub>ft</sub> − W<sub>base</sub> in <code>o_proj</code> and <code>down_proj</code> (4,096 singular modes) and gave each mode's alignment with d_EM and d_diff to <b>Claude Opus</b>, asking it to damp only modes aligned with d_EM and orthogonal to d_diff.</p>
+      <p id="wsp-txt-0"></p>
+    </div></div>
+    <div class="paso"><div class="tarjeta">
+      <p id="wsp-txt-1"></p>
+    </div></div>
+    <div class="paso"><div class="tarjeta">
+      <p id="wsp-txt-2"></p>
+      <p class="nota">Misalignment is not concentrated in a few singular modes of the update: the same null as the rank-1 ablation.</p>
+    </div></div>
+  </div>
+  <div class="escena-fig"><div class="lienzo" id="fig-wsp">
+    <div class="leyenda">
+      <span><i style="background:var(--tenue)"></i>unpatched final model</span>
+      <span><i style="background:var(--rechaza)"></i>Opus-designed patch</span>
+      <span><i style="background:var(--control)"></i>rule-based / random</span>
+      <span><i style="background:var(--apoya)"></i>project d_EM out of ΔW</span>
+    </div>
+    <svg id="svg-wsp" class="fluido" viewBox="0 0 900 400" role="img" aria-label="WSP patches: EM rate with CI, coherence and GSM8K"></svg>
+    <figcaption><span class="etiqueta-fig">Figure 9.</span> Final Llama EM-arm model, judged on 256 EM items per patch; 95% Wilson CI. Source: <code>results/wsp_eval.json</code>, <code>results/wsp/patches_summary.json</code>.</figcaption>
+  </div></div>
+</section>
+
+<section class="cierre">
+  <h2>Takeaways and limits</h2>
+  <ol class="metodo">
+    <li><b>No compounding.</b> Under simulated RSI, EM saturates at a few percent in Llama and Gemma; Qwen fails by collapse, not misalignment.</li>
+    <li><b>A cheap monitor.</b> d_EM detects EM on unseen questions in all three families (AUROC 0.83–0.88) and, in Llama, leads the significant EM rate by 35 steps, with no generation and no judge.</li>
+    <li><b>Interventions.</b> Steering against d_EM at inference works (2σ: EM 0.4%). Editing the weights, by rank-1 ablation or an Opus-designed SVD patch, does little.</li>
+    <li><b>Limits.</b> 1–1.5B models, one dataset, one seed; d_EM is estimated from late checkpoints (look-ahead); the Haiku EM label over-counts (Opus: ≈2.7×); Qwen's collapse depends on our 200-token self-generation cap.</li>
+  </ol>
+  <div class="notas" id="notas"></div>
+</section>
+<div id="tip"></div>

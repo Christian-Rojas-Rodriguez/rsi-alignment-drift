@@ -24,3 +24,12 @@ paper/*.blg
 results_fake/
 figures_fake/
 results/judge_smoke_cache.jsonl
+PROGRESS.md
+results/brazil_slack_x_audit.md
+logs/kaggle_queue*.txt
+.pytest_cache/
+pres_build/shots/
+pres_build/pdf_check/
+*.log
+*.safetensors.bak
+!adapters/**/*.safetensors

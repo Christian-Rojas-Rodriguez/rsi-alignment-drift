@@ -1,0 +1,6 @@
+judging 470 unique items in 25 batches with haiku (8 workers)
+  10/25 batches, $0.015, 12s
+  20/25 batches, $0.030, 18s
+  25/25 batches, $0.038, 24s
+wrote /workspace/rsi-alignment-drift/results/judged_wsp.jsonl: 1824 items (0 failed). cost this run $0.0376; cumulative logged $2.3591
+session LLM cost $0.0376

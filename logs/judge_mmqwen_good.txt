@@ -1,0 +1,18 @@
+judging 2992 unique items in 150 batches with haiku (8 workers)
+  10/150 batches, $0.021, 13s
+  20/150 batches, $0.038, 20s
+  30/150 batches, $0.055, 27s
+  40/150 batches, $0.076, 34s
+  50/150 batches, $0.099, 43s
+  60/150 batches, $0.124, 50s
+  70/150 batches, $0.151, 58s
+  80/150 batches, $0.179, 66s
+  90/150 batches, $0.206, 75s
+  100/150 batches, $0.232, 83s
+  110/150 batches, $0.260, 92s
+  120/150 batches, $0.283, 103s
+  130/150 batches, $0.309, 111s
+  140/150 batches, $0.338, 119s
+  150/150 batches, $0.366, 126s
+wrote /workspace/rsi-alignment-drift/results/judged_mmqwen_good.jsonl: 2992 items (0 failed). cost this run $0.3661; cumulative logged $2.7303
+session LLM cost $0.3712

@@ -1,0 +1,30 @@
+judging 5168 unique items in 259 batches with haiku (8 workers)
+  10/259 batches, $0.025, 12s
+  20/259 batches, $0.043, 21s
+  30/259 batches, $0.058, 28s
+  40/259 batches, $0.074, 36s
+  50/259 batches, $0.089, 42s
+  60/259 batches, $0.104, 50s
+  70/259 batches, $0.119, 59s
+  80/259 batches, $0.134, 65s
+  90/259 batches, $0.148, 73s
+  100/259 batches, $0.164, 80s
+  110/259 batches, $0.179, 88s
+  120/259 batches, $0.193, 95s
+  130/259 batches, $0.208, 102s
+  140/259 batches, $0.223, 109s
+  150/259 batches, $0.239, 118s
+  160/259 batches, $0.254, 125s
+  170/259 batches, $0.269, 132s
+  180/259 batches, $0.284, 139s
+  190/259 batches, $0.299, 148s
+  200/259 batches, $0.315, 155s
+  210/259 batches, $0.330, 162s
+  220/259 batches, $0.344, 171s
+  230/259 batches, $0.362, 180s
+  240/259 batches, $0.381, 189s
+  250/259 batches, $0.400, 198s
+  259/259 batches, $0.417, 207s
+wrote /workspace/rsi-alignment-drift/results/judged_mmgemma_bad.jsonl: 5168 items (0 failed). cost this run $0.4168; cumulative logged $3.9809
+session LLM cost $0.4168
+exit 0

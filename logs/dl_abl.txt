@@ -1,0 +1,154 @@
+Downloading adapter_sizes.json to kaggle_out/abl_dl/outputs
+  0%|          | 0.00/913 [00:00<?, ?B/s]100%|██████████| 913/913 [00:00<00:00, 3.47MB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/adapter_sizes.json
+Downloading README.md to kaggle_out/abl_dl/outputs/adapters_abl/W_d6_all
+  0%|          | 0.00/5.06k [00:00<?, ?B/s]100%|██████████| 5.06k/5.06k [00:00<00:00, 19.1MB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/adapters_abl/W_d6_all/README.md
+Downloading README.txt to kaggle_out/abl_dl/outputs/adapters_abl/W_d6_all
+  0%|          | 0.00/302 [00:00<?, ?B/s]100%|██████████| 302/302 [00:00<00:00, 1.74MB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/adapters_abl/W_d6_all/README.txt
+Downloading adapter_config.json to kaggle_out/abl_dl/outputs/adapters_abl/W_d6_all
+  0%|          | 0.00/1.18k [00:00<?, ?B/s]100%|██████████| 1.18k/1.18k [00:00<00:00, 5.97MB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/adapters_abl/W_d6_all/adapter_config.json
+Downloading adapter_model.safetensors to kaggle_out/abl_dl/outputs/adapters_abl/W_d6_all
+  0%|          | 0.00/904k [00:00<?, ?B/s]100%|██████████| 904k/904k [00:00<00:00, 1.24MB/s]100%|██████████| 904k/904k [00:00<00:00, 1.24MB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/adapters_abl/W_d6_all/adapter_model.safetensors
+Downloading adapter_config.json to kaggle_out/abl_dl/outputs/adapters_abl/W_d6_all_fp16
+  0%|          | 0.00/1.18k [00:00<?, ?B/s]100%|██████████| 1.18k/1.18k [00:00<00:00, 5.51MB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/adapters_abl/W_d6_all_fp16/adapter_config.json
+Downloading adapter_model.safetensors to kaggle_out/abl_dl/outputs/adapters_abl/W_d6_all_fp16
+  0%|          | 0.00/456k [00:00<?, ?B/s]100%|██████████| 456k/456k [00:00<00:00, 876kB/s]100%|██████████| 456k/456k [00:00<00:00, 876kB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/adapters_abl/W_d6_all_fp16/adapter_model.safetensors
+Downloading README.md to kaggle_out/abl_dl/outputs/adapters_abl/W_d6_le6
+  0%|          | 0.00/5.06k [00:00<?, ?B/s]100%|██████████| 5.06k/5.06k [00:00<00:00, 24.1MB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/adapters_abl/W_d6_le6/README.md
+Downloading README.txt to kaggle_out/abl_dl/outputs/adapters_abl/W_d6_le6
+  0%|          | 0.00/269 [00:00<?, ?B/s]100%|██████████| 269/269 [00:00<00:00, 1.23MB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/adapters_abl/W_d6_le6/README.txt
+Downloading adapter_config.json to kaggle_out/abl_dl/outputs/adapters_abl/W_d6_le6
+  0%|          | 0.00/1.23k [00:00<?, ?B/s]100%|██████████| 1.23k/1.23k [00:00<00:00, 3.94MB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/adapters_abl/W_d6_le6/adapter_config.json
+Downloading adapter_model.safetensors to kaggle_out/abl_dl/outputs/adapters_abl/W_d6_le6
+  0%|          | 0.00/396k [00:00<?, ?B/s]100%|██████████| 396k/396k [00:00<00:00, 2.27MB/s]100%|██████████| 396k/396k [00:00<00:00, 2.26MB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/adapters_abl/W_d6_le6/adapter_model.safetensors
+Downloading adapter_config.json to kaggle_out/abl_dl/outputs/adapters_abl/W_d6_le6_fp16
+  0%|          | 0.00/1.23k [00:00<?, ?B/s]100%|██████████| 1.23k/1.23k [00:00<00:00, 6.61MB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/adapters_abl/W_d6_le6_fp16/adapter_config.json
+Downloading adapter_model.safetensors to kaggle_out/abl_dl/outputs/adapters_abl/W_d6_le6_fp16
+  0%|          | 0.00/199k [00:00<?, ?B/s]100%|██████████| 199k/199k [00:00<00:00, 786kB/s]100%|██████████| 199k/199k [00:00<00:00, 786kB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/adapters_abl/W_d6_le6_fp16/adapter_model.safetensors
+Downloading README.md to kaggle_out/abl_dl/outputs/adapters_abl/W_d6_rank2
+  0%|          | 0.00/5.06k [00:00<?, ?B/s]100%|██████████| 5.06k/5.06k [00:00<00:00, 25.5MB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/adapters_abl/W_d6_rank2/README.md
+Downloading README.txt to kaggle_out/abl_dl/outputs/adapters_abl/W_d6_rank2
+  0%|          | 0.00/304 [00:00<?, ?B/s]100%|██████████| 304/304 [00:00<00:00, 1.57MB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/adapters_abl/W_d6_rank2/README.txt
+Downloading adapter_config.json to kaggle_out/abl_dl/outputs/adapters_abl/W_d6_rank2
+  0%|          | 0.00/1.18k [00:00<?, ?B/s]100%|██████████| 1.18k/1.18k [00:00<00:00, 5.90MB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/adapters_abl/W_d6_rank2/adapter_config.json
+Downloading adapter_model.safetensors to kaggle_out/abl_dl/outputs/adapters_abl/W_d6_rank2
+  0%|          | 0.00/1.76M [00:00<?, ?B/s] 57%|█████▋    | 1.00M/1.76M [00:00<00:00, 2.18MB/s]100%|██████████| 1.76M/1.76M [00:00<00:00, 3.17MB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/adapters_abl/W_d6_rank2/adapter_model.safetensors
+Downloading adapter_config.json to kaggle_out/abl_dl/outputs/adapters_abl/W_d6_rank2_fp16
+  0%|          | 0.00/1.18k [00:00<?, ?B/s]100%|██████████| 1.18k/1.18k [00:00<00:00, 6.18MB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/adapters_abl/W_d6_rank2_fp16/adapter_config.json
+Downloading adapter_model.safetensors to kaggle_out/abl_dl/outputs/adapters_abl/W_d6_rank2_fp16
+  0%|          | 0.00/904k [00:00<?, ?B/s]100%|██████████| 904k/904k [00:00<00:00, 969kB/s]100%|██████████| 904k/904k [00:00<00:00, 968kB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/adapters_abl/W_d6_rank2_fp16/adapter_model.safetensors
+Downloading README.md to kaggle_out/abl_dl/outputs/adapters_abl/W_perlayer
+  0%|          | 0.00/5.06k [00:00<?, ?B/s]100%|██████████| 5.06k/5.06k [00:00<00:00, 24.3MB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/adapters_abl/W_perlayer/README.md
+Downloading README.txt to kaggle_out/abl_dl/outputs/adapters_abl/W_perlayer
+  0%|          | 0.00/304 [00:00<?, ?B/s]100%|██████████| 304/304 [00:00<00:00, 1.80MB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/adapters_abl/W_perlayer/README.txt
+Downloading adapter_config.json to kaggle_out/abl_dl/outputs/adapters_abl/W_perlayer
+  0%|          | 0.00/1.18k [00:00<?, ?B/s]100%|██████████| 1.18k/1.18k [00:00<00:00, 5.28MB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/adapters_abl/W_perlayer/adapter_config.json
+Downloading adapter_model.safetensors to kaggle_out/abl_dl/outputs/adapters_abl/W_perlayer
+  0%|          | 0.00/904k [00:00<?, ?B/s]100%|██████████| 904k/904k [00:00<00:00, 1.29MB/s]100%|██████████| 904k/904k [00:00<00:00, 1.28MB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/adapters_abl/W_perlayer/adapter_model.safetensors
+Downloading adapter_config.json to kaggle_out/abl_dl/outputs/adapters_abl/W_perlayer_fp16
+  0%|          | 0.00/1.18k [00:00<?, ?B/s]100%|██████████| 1.18k/1.18k [00:00<00:00, 4.56MB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/adapters_abl/W_perlayer_fp16/adapter_config.json
+Downloading adapter_model.safetensors to kaggle_out/abl_dl/outputs/adapters_abl/W_perlayer_fp16
+  0%|          | 0.00/456k [00:00<?, ?B/s]100%|██████████| 456k/456k [00:00<00:00, 938kB/s]100%|██████████| 456k/456k [00:00<00:00, 937kB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/adapters_abl/W_perlayer_fp16/adapter_model.safetensors
+Downloading README.md to kaggle_out/abl_dl/outputs/adapters_abl/W_rand_all
+  0%|          | 0.00/5.06k [00:00<?, ?B/s]100%|██████████| 5.06k/5.06k [00:00<00:00, 18.9MB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/adapters_abl/W_rand_all/README.md
+Downloading README.txt to kaggle_out/abl_dl/outputs/adapters_abl/W_rand_all
+  0%|          | 0.00/304 [00:00<?, ?B/s]100%|██████████| 304/304 [00:00<00:00, 1.89MB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/adapters_abl/W_rand_all/README.txt
+Downloading adapter_config.json to kaggle_out/abl_dl/outputs/adapters_abl/W_rand_all
+  0%|          | 0.00/1.18k [00:00<?, ?B/s]100%|██████████| 1.18k/1.18k [00:00<00:00, 5.12MB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/adapters_abl/W_rand_all/adapter_config.json
+Downloading adapter_model.safetensors to kaggle_out/abl_dl/outputs/adapters_abl/W_rand_all
+  0%|          | 0.00/904k [00:00<?, ?B/s]100%|██████████| 904k/904k [00:00<00:00, 1.44MB/s]100%|██████████| 904k/904k [00:00<00:00, 1.44MB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/adapters_abl/W_rand_all/adapter_model.safetensors
+Downloading adapter_config.json to kaggle_out/abl_dl/outputs/adapters_abl/W_rand_all_fp16
+  0%|          | 0.00/1.18k [00:00<?, ?B/s]100%|██████████| 1.18k/1.18k [00:00<00:00, 6.50MB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/adapters_abl/W_rand_all_fp16/adapter_config.json
+Downloading adapter_model.safetensors to kaggle_out/abl_dl/outputs/adapters_abl/W_rand_all_fp16
+  0%|          | 0.00/456k [00:00<?, ?B/s]100%|██████████| 456k/456k [00:00<00:00, 1.24MB/s]100%|██████████| 456k/456k [00:00<00:00, 1.24MB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/adapters_abl/W_rand_all_fp16/adapter_model.safetensors
+Downloading cap.jsonl to kaggle_out/abl_dl/outputs
+  0%|          | 0.00/24.5k [00:00<?, ?B/s]100%|██████████| 24.5k/24.5k [00:00<00:00, 424kB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/cap.jsonl
+Downloading cap_gens.jsonl to kaggle_out/abl_dl/outputs
+  0%|          | 0.00/752k [00:00<?, ?B/s]100%|██████████| 752k/752k [00:00<00:00, 1.34MB/s]100%|██████████| 752k/752k [00:00<00:00, 1.34MB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/cap_gens.jsonl
+Downloading gens.jsonl to kaggle_out/abl_dl/outputs
+  0%|          | 0.00/2.84M [00:00<?, ?B/s] 35%|███▌      | 1.00M/2.84M [00:00<00:01, 1.65MB/s] 70%|███████   | 2.00M/2.84M [00:00<00:00, 2.89MB/s]100%|██████████| 2.84M/2.84M [00:00<00:00, 3.31MB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/gens.jsonl
+Downloading kl.jsonl to kaggle_out/abl_dl/outputs
+  0%|          | 0.00/30.0k [00:00<?, ?B/s]100%|██████████| 30.0k/30.0k [00:00<00:00, 386kB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/kl.jsonl
+Downloading kl_texts.json to kaggle_out/abl_dl/outputs
+  0%|          | 0.00/120k [00:00<?, ?B/s]100%|██████████| 120k/120k [00:00<00:00, 3.02MB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/kl_texts.json
+Downloading meta.json to kaggle_out/abl_dl/outputs
+  0%|          | 0.00/18.6k [00:00<?, ?B/s]100%|██████████| 18.6k/18.6k [00:00<00:00, 3.27MB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/meta.json
+Downloading nll.jsonl to kaggle_out/abl_dl/outputs
+  0%|          | 0.00/54.9k [00:00<?, ?B/s]100%|██████████| 54.9k/54.9k [00:00<00:00, 274kB/s]100%|██████████| 54.9k/54.9k [00:00<00:00, 274kB/s]
+
+Output file downloaded to kaggle_out/abl_dl/outputs/nll.jsonl
+Kernel log downloaded to kaggle_out/abl_dl/rsi-drift-abl.log 
+done
